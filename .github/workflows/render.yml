@@ -1,0 +1,77 @@
+name: render
+on:
+  workflow_dispatch:
+    inputs:
+      composition: {description: "Composition id", default: "P01", required: true}
+      parts: {description: "Parallel parts (1-20)", default: "16", required: true}
+      frames: {description: "Optional frame range for a test, e.g. 0-299 (empty = whole video)", default: "", required: false}
+
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      matrix: ${{ steps.p.outputs.matrix }}
+      total: ${{ steps.p.outputs.total }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: 22}
+      - id: p
+        run: |
+          TOTAL=$(node -p 'require("./src/lessons/${{ inputs.composition }}/timing.json").total')
+          echo "total frames: $TOTAL"
+          node -e '
+            const total = +process.argv[1], n = Math.max(1, Math.min(20, +process.argv[2])), r = process.argv[3];
+            let lo = 0, hi = total - 1;
+            if (r) { [lo, hi] = r.split("-").map(Number); }
+            const len = hi - lo + 1, size = Math.ceil(len / n), parts = [];
+            for (let i = 0; i < n; i++) { const a = lo + i * size, b = Math.min(hi, a + size - 1); if (a <= b) parts.push({i: String(i).padStart(2, "0"), range: a + "-" + b}); }
+            require("fs").appendFileSync(process.env.GITHUB_OUTPUT, "matrix=" + JSON.stringify({include: parts}) + "\ntotal=" + total + "\n");
+            console.log(parts);
+          ' "$TOTAL" "${{ inputs.parts }}" "${{ inputs.frames }}"
+
+  part:
+    needs: plan
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: true
+      matrix: ${{ fromJson(needs.plan.outputs.matrix) }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: 22, cache: npm}
+      - run: npm ci
+      - name: colour emoji font (👍 ✅ in code lines and badges; without it they draw as boxes)
+        run: |
+          # a third-party apt source on the runner image can break 'apt-get update' (403 on packages.microsoft.com, 2026-12-21): drop those, ignore update errors
+          sudo rm -f /etc/apt/sources.list.d/*microsoft* /etc/apt/sources.list.d/*azure* || true
+          sudo apt-get update -qq || true
+          sudo apt-get install -y -qq fonts-noto-color-emoji
+          fc-cache -f && fc-list | grep -qi 'Noto Color Emoji'
+      - name: placeholder voice (the real voice is added after the render; the picture is rendered muted)
+        run: |
+          mkdir -p public/lessons/${{ inputs.composition }}
+          python3 -c "import wave; w=wave.open('public/lessons/${{ inputs.composition }}/voice.wav','wb'); w.setnchannels(1); w.setsampwidth(2); w.setframerate(48000); w.writeframes(bytes(96000)); w.close()"
+      - name: render part ${{ matrix.i }} (frames ${{ matrix.range }})
+        run: |
+          nproc
+          npx remotion render src/index.ts ${{ inputs.composition }} out/part-${{ matrix.i }}.mp4 \
+            --frames=${{ matrix.range }} --muted --codec=h264 --crf=16 --pixel-format=yuv420p \
+            --concurrency=$(nproc) --log=error
+      - uses: actions/upload-artifact@v4
+        with: {name: "part-${{ matrix.i }}", path: "out/part-${{ matrix.i }}.mp4", retention-days: 3, compression-level: 0}
+
+  join:
+    needs: part
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with: {pattern: "part-*", path: parts, merge-multiple: true}
+      - run: |
+          sudo apt-get -qq update && sudo apt-get -qq install -y ffmpeg >/dev/null
+          ls parts | sort | sed "s/^/file 'parts\//; s/$/'/" > list.txt
+          cat list.txt
+          ffmpeg -y -loglevel error -f concat -safe 0 -i list.txt -c copy "${{ inputs.composition }}-video-only.mp4"
+          ffprobe -v error -show_entries format=duration:stream=nb_frames,width,height,r_frame_rate -of compact "${{ inputs.composition }}-video-only.mp4"
+      - uses: actions/upload-artifact@v4
+        with: {name: "${{ inputs.composition }}-video-only", path: "${{ inputs.composition }}-video-only.mp4", retention-days: 7, compression-level: 0}

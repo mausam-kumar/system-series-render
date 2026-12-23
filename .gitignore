@@ -1,0 +1,8 @@
+node_modules/
+out/
+audio/
+tools/
+public/lessons/
+*.wav
+*.mp4
+.DS_Store
