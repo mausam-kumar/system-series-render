@@ -148,7 +148,7 @@ export const TerminalWindow: React.FC<{title: string; steps: TermStep[]; f: numb
       {['#FF5F57', '#FEBC2E', '#28C840'].map((c) => (
         <span key={c} style={{width: 14, height: 14, borderRadius: 7, background: c, opacity: 0.85}} />
       ))}
-      <span style={{flex: 1, textAlign: 'center', color: K.dim, fontSize: 20, marginRight: 60}}>{title}</span>
+      <span style={{flex: 1, textAlign: 'center', color: K.dim, fontSize: 26, marginRight: 60}}>{title}</span>
     </div>
     <TerminalView steps={steps} f={f} width={w} height={h - 44} fontSize={SIZE.term} lineHeight={42} focus={focus} />
   </div>
