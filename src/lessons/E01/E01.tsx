@@ -481,7 +481,8 @@ const Split = ({f}: {f: number}) => {
   // the fetch row's two traced lines: S20b b1
   const hiLines = f >= at('S20b', 1) && f < at('S21', 0);
   const focus = pick<string>(f, [[at('S20b', 0), mid('S20b', 0, 0.5), 'ShowList'], [mid('S20b', 0, 0.5), at('S20b', 1), 'FilterBar']]);
-  const pFocus = pick<string[] | 'all'>(f, [[at('S20', 3), at('S20', 4), 'all'], // "every request goes all the way to the server" (G7 v2 polish 6) [at('S20b', 1), at('S21', 0), ['Fetch']],
+  const pFocus = pick<string[] | 'all'>(f, [[at('S20', 3), at('S20', 4), 'all'], // "every request goes all the way to the server" (G7 v2 polish 6)
+    [at('S20b', 1), at('S21', 0), ['Fetch']],
     [at('S21', 1), at('S21', 2), 'all'], [at('S21', 4), T.split[1], ['total']]]);
   const link = (id: string, from: number, rowId: string, dashed = false) => {
     const r = nodeR(id);
