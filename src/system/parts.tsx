@@ -32,12 +32,12 @@ export type Rect = {x: number; y: number; w: number; h: number};
 /** A diagram part: its name (≥ 34 px) and at most one short sub-name (≥ 26 px, ≤ 3 words). `outline` = the 2 px white
  * unfilled owner box (URL, storage); `grey` = inactive. */
 export const Part: React.FC<{r: Rect; color?: string; name: React.ReactNode; sub?: React.ReactNode; o: number; focus?: boolean; grey?: boolean; outline?: boolean;
-  nameSize?: number; align?: 'center' | 'left'; mono?: boolean; children?: React.ReactNode}> = ({r, color = '#FFFFFF', name, sub, o, focus, grey, outline, nameSize = SYS.partName, align = 'center', mono, children}) => {
+  nameSize?: number; align?: 'center' | 'left'; mono?: boolean; tint?: boolean /* "chosen": a light fill with a thin border, never read as the focus */; children?: React.ReactNode}> = ({r, color = '#FFFFFF', name, sub, o, focus, grey, outline, nameSize = SYS.partName, align = 'center', mono, tint, children}) => {
   if (o <= 0) return null;
   const c = grey ? LANE.idle : color;
   return (
     <div style={{position: 'absolute', left: r.x, top: r.y, width: r.w, height: r.h, opacity: o, borderRadius: 18, boxSizing: 'border-box',
-      border: outline ? '2px solid #FFFFFF' : `4px solid ${c}`, background: outline ? 'transparent' : `${c}1F`, boxShadow: focus ? FOCUS_RING : undefined,
+      border: outline ? '2px solid #FFFFFF' : tint ? '2px solid rgba(255,255,255,0.5)' : `4px solid ${c}`, background: outline ? 'transparent' : tint ? 'rgba(255,255,255,0.12)' : `${c}1F`, boxShadow: focus ? FOCUS_RING : undefined,
       display: 'flex', flexDirection: 'column', alignItems: align === 'center' ? 'center' : 'flex-start', justifyContent: 'center', gap: 4,
       padding: align === 'left' ? '0 26px' : 0, transform: `translateY(${(1 - o) * 10}px)`}}>
       <div style={{fontFamily: mono ? "'JetBrains Mono', monospace" : FONT, fontSize: nameSize, fontWeight: 700, color: grey ? SYS.dim : SYS.text, whiteSpace: 'nowrap'}}>{name}</div>

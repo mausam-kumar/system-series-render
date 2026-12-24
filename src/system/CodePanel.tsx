@@ -69,3 +69,30 @@ export const CodePanel: React.FC<{f: number; x: number; y: number; w: number; fi
 export const codePanelHeight = (n: number) => 70 + n * LH + 40;
 /** The characters a typed span of `chars` needs at 14 cps, squeezed to fit before `latest` but never faster than 25 cps. */
 export const typeEnd = (from: number, chars: number, latest: number) => from + Math.max(Math.ceil((chars / 25) * 30), Math.min(Math.ceil((chars / 14) * 30), latest - from));
+
+/**
+ * A captured JSON value, pretty-printed (2-space indent) in the code style (30 px JetBrains Mono, line height 46 px), with
+ * no title or file bar: only the captured text. Focus = the soft band on lines; `dim` = lines shown at half strength.
+ */
+export const JSON_LH = LH, JSON_PAD = 30, JSON_CHW = CHW;
+export const jsonPanelSize = (lines: string[]) => ({w: Math.max(...lines.map((l) => l.length)) * CHW + 2 * JSON_PAD + 8, h: lines.length * LH + 2 * JSON_PAD});
+export const JsonPanel: React.FC<{x: number; y: number; lines: string[]; band?: [number, number] | null; dim?: number[]; o?: number}> = ({x, y, lines, band = null, dim = [], o = 1}) => {
+  if (o <= 0) return null;
+  const sz = jsonPanelSize(lines);
+  const col = (t: string, isKey: boolean) => (/^"/.test(t) ? (isKey ? K.text : K.str) : /^\d/.test(t) ? K.num : K.punct);
+  const toks = (ln: string) => [...ln.matchAll(/"(?:[^"\\]|\\.)*"|\s+|[^"\s]+/g)].map((m) => ({t: m[0], key: /^"/.test(m[0]) && /^\s*:/.test(ln.slice((m.index ?? 0) + m[0].length))}));
+  return (
+    <div style={{position: 'absolute', left: x, top: y, width: sz.w, height: sz.h, opacity: o, borderRadius: 16, background: '#1E1E1E', border: '1px solid rgba(255,255,255,0.12)',
+      boxShadow: '0 30px 80px rgba(0,0,0,0.6)', fontFamily: MONO, fontSize: SIZE, fontVariantLigatures: 'none', fontFeatureSettings: '"liga" 0, "calt" 0'}}>
+      {lines.map((ln, i) => {
+        const inBand = band && i >= band[0] && i <= band[1];
+        return (
+          <div key={i} style={{position: 'absolute', left: 0, right: 0, top: JSON_PAD + i * LH, height: LH, lineHeight: `${LH}px`, paddingLeft: JSON_PAD, whiteSpace: 'pre',
+            background: inBand ? BAND.bg : undefined, boxShadow: inBand ? `inset 6px 0 0 ${BAND.bar}` : undefined, opacity: dim.includes(i) ? 0.4 : 1}}>
+            {toks(ln).map((tk, k) => <span key={k} style={{color: col(tk.t, tk.key)}}>{tk.t}</span>)}
+          </div>
+        );
+      })}
+    </div>
+  );
+};

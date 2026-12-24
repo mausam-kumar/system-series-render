@@ -23,8 +23,8 @@ export const NumberPanel: React.FC<{f: number; x: number; y: number; w: number; 
       return (
         <div key={i} style={{opacity: o * dim, transform: `translateY(${(1 - o) * 12}px)`, padding: '26px 34px', borderRadius: 20,
           background: hi ? `rgba(79,140,255,${focusTint})` : SYS.panel, borderLeft: `8px solid ${r.color}`}}>
-          <div style={{fontFamily: FONT, fontSize: SYS.caption, fontWeight: 600, color: SYS.dim}}>{r.caption}</div>
-          <div style={{fontFamily: FONT, fontWeight: 800, color: SYS.text, marginTop: 6, display: 'flex', alignItems: 'baseline', gap: 16}}>
+          {r.caption ? <div style={{fontFamily: FONT, fontSize: SYS.caption, fontWeight: 600, color: SYS.dim}}>{r.caption}</div> : null}
+          <div style={{fontFamily: FONT, fontWeight: 800, color: SYS.text, marginTop: r.caption ? 6 : 0, display: 'flex', alignItems: 'baseline', gap: 16}}>
             <span style={{fontSize: SYS.number, fontVariantNumeric: 'tabular-nums'}}>{r.value}</span>
             <span style={{fontSize: SYS.numberUnit, fontWeight: 600, color: SYS.dim}}>{r.unit}</span>
           </div>
@@ -44,9 +44,10 @@ export const COUNT_ROW = 98;
 export const countRowY = (y: number, i: number) => y + 24 + i * COUNT_ROW + COUNT_ROW / 2;
 export const countPanelHeight = (n: number) => 48 + (n + 1) * COUNT_ROW + 12;
 export const CountPanel: React.FC<{f: number; x: number; y: number; w: number; rows: CountRow[]; total?: {caption: string; value: number | string; at: number};
-  focus?: string[] | 'all' | null; totalPulse?: number; opacity?: number}> = ({f, x, y, w, rows, total, focus = null, totalPulse, opacity = 1}) => {
+  focus?: string[] | 'all' | null; totalPulse?: number; rowPulse?: {id: string; at: number}; opacity?: number}> = ({f, x, y, w, rows, total, focus = null, totalPulse, rowPulse, opacity = 1}) => {
   if (opacity <= 0) return null;
-  const tp = totalPulse === undefined ? 0 : interpolate(f, [totalPulse, totalPulse + 8, totalPulse + 24], [0, 1, 0], CL);
+  const pz = (at?: number) => (at === undefined ? 0 : interpolate(f, [at, at + 8, at + 24], [0, 1, 0], CL));
+  const tp = pz(totalPulse);
   const line = (key: string, caption: string, value: number | string, at: number, bold: boolean, hi: boolean, extra = 0) => (
     <div key={key} style={{height: COUNT_ROW, display: 'flex', alignItems: 'center', padding: '0 34px', opacity: interpolate(f, [at, at + 15], [0, 1], CL), borderRadius: 16,
       background: hi ? BAND.bg : undefined, boxShadow: hi ? `inset 6px 0 0 ${BAND.bar}` : undefined, // neutral band; a pulse is the number growing once, not a second ring
@@ -59,7 +60,7 @@ export const CountPanel: React.FC<{f: number; x: number; y: number; w: number; r
   return (
     <div style={{position: 'absolute', left: x, top: y, width: w, opacity, padding: '24px 0', borderRadius: 22, background: SYS.panel, border: '2px solid rgba(255,255,255,0.10)',
       boxShadow: focus === 'all' ? '0 0 0 6px #FFFFFF, 0 0 34px 10px rgba(255,255,255,0.35)' : undefined}}>
-      {rows.map((r) => line(r.id, r.caption, r.value, r.at, false, Array.isArray(focus) && focus.includes(r.id)))}
+      {rows.map((r) => line(r.id, r.caption, r.value, r.at, false, Array.isArray(focus) && focus.includes(r.id), rowPulse && rowPulse.id === r.id ? pz(rowPulse.at) : 0))}
       {total ? line('total', total.caption, total.value, total.at, true, Array.isArray(focus) && focus.includes('total'), tp) : null}
     </div>
   );

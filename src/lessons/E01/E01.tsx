@@ -10,17 +10,21 @@
  * source name), the [CODE] range, the title card and the prerequisites card. Every number, header, href and line of
  * output comes from ./captures (exact copies of lessons/E01/captures) or the copied lab file.
  *
- * Diagrams (FORMAT-SYSTEM §10): SD1 REQUEST-PATH (S02–S06), SD10 TRADE-OFF (S07–S14), SD6 COMPONENT-TREE (S16–S21,
- * S34), SD13 NUMBER-PANEL (S20–S21), SD7 STATE-MAP (S22–S25, S35), SD9 STATE-MACHINE (S27), SD12 DESIGN-BOARD (S30–S42),
- * SD10 TRADE-OFF #2 (S43–S47). Labs: page.png (S15), the request list (S19), the address-bar pairs (S23–S24), the four
- * states (S28–S29), the real curl (S36–S37) and the code panel (S37–S38).
+ * Script v2: scene ids are kept, not renumbered (S12–S14 and S46 were cut; S11b, S20b, S24b, S42b are new).
+ *
+ * Diagrams (FORMAT-SYSTEM §10): SD1 REQUEST-PATH (S03–S06), SD10 TRADE-OFF (S07–S11), SD12 DESIGN-BOARD (the five-step
+ * strip S11b; the board S30–S42b), SD6 COMPONENT-TREE (S16–S21, S34), SD13 NUMBER-PANEL (S02 count, S20–S21), SD7 STATE-MAP
+ * (S22–S25, S35), SD9 STATE-MACHINE (S27), SD10 TRADE-OFF #2 (S43–S47). Labs: page.png + the wrong-day link (S02 hook),
+ * page.png (S15), the request list (S19), the address-bar pairs (S23–S24b), the four states (S28–S29), the real curl and
+ * the first show pretty-printed beside the first card (S36–S37) and the code panel (S38).
  */
 import React from 'react';
 import {Audio, staticFile, useCurrentFrame} from 'remotion';
 import {Desk, TitleCard, TerminalWindow, TermStep, Timing, makeClock} from '../../codealong';
 import {
-  Ask, BoardPanel, BoardSlots, BoardStrip, BoardTitles, CodePanel, ComponentTree, Connector, CountPanel, CTNode, DrawnHeading, FocusBox, GhostTree,
-  BAND, LANE, LabelSpan, Part, PhoneFrame, PhoneOutline, PrereqCard, PulseBox, Rect, RequestList, RequestPath, RPDot, SourceOverlay, StateMachine, StateMap,
+  Ask, BoardPanel, BoardSlots, BoardStrip, CaptureCrop, CodePanel, ComponentTree, Connector, CountPanel, CropBox, CTNode, DrawnHeading, FocusBox, GhostTree,
+  BAND, JsonPanel, JSON_LH, JSON_PAD, LANE, LabelSpan, NumberPanel, Part, PhoneFrame, PhoneOutline, PrereqCard, PulseBox, Rect, RequestList, RequestPath, RPDot, SourceOverlay, StateMachine, StateMap,
+  cropPartRect, jsonPanelSize,
   SMRow, StripLabel, SYS, FONT, MONO, Tag, TradeOff, TORow, centreTop, codePanelHeight, countPanelHeight, countRowY, ctHeight, ctRect, glideKeys, machineHeight,
   ease, on, phoneSize, pulse, smHeight, span, stripRect, toGeom, typeEnd, CT_INDENT, CT_BOX, CT_ROW, PANEL_TOP, STRIP_H, STRIP_Y,
 } from '../../system';
@@ -94,6 +98,7 @@ each((s, b, n) => {
   // placements measured on the beat stills, so the overlay covers no part that is on screen in that beat
   const POS: Record<string, {top: number; left?: number}> = {
     S05: {top: 20},
+    S17: {top: 30, left: 1400}, // right of the whole-tree focus (S17 b0 @0.75), which reaches x ≈ 1350
     S23: {top: 10}, // above the SD7 frame's top border (G7 r2 #5)
     S38: {top: 10, left: 1100}, // right third, 760 wide so the quote wraps to 3 lines and ends above the code panel (G7 r2 #6) // above the SD1 boxes (SD1 is centred in y 160–990)
     S07: {top: 770, left: 400}, // under the table (G7 r1 #10)
@@ -140,9 +145,13 @@ const ST = statesJson;
 
 // ---------------------------------------------------------------- each part's own window on the clock
 const T = {
-  sd1: [at('S02', 0), at('S07', 0)], // the prereq card cross-fades straight into the phone box (G7 r2 #1: card ≤ 6 s)
-  to1: [at('S07', 0), at('S15', 1)], // stays (focus off) through S15 b0, then cross-fades into the page: no empty desk
-  page: [at('S15', 1), layoutAfter('S16', 'diagram')], // page.png arrives on b1, as the note says (G7 r1 #1)
+  hook: [at('S02', 0), layoutAfter('S03', 'diagram')], // the prereq card cross-fades straight into page.png (G7 r2 #1: card ≤ 6 s)
+  sd1: [layoutAfter('S03', 'diagram'), at('S07', 0)], // SD1 starts fresh on "Let's picture it"
+  to1: [at('S07', 0), at('S11b', 0)],
+  // the five-step strip. S15 b0's note fades it to the empty desk on b0; held (focus off) through b0 and cross-faded into the
+  // page on b1 instead, because an empty desk for a whole beat is a blank screen (G7)
+  five: [at('S11b', 0), at('S15', 1)],
+  page: [at('S15', 1), layoutAfter('S16', 'diagram')], // page.png arrives on b1, "Back to the lab" (G7 r1 #1)
   tree: [layoutAfter('S16', 'diagram'), layoutAfter('S19', 'lab')],
   reqs: [layoutAfter('S19', 'lab'), layoutAfter('S20', 'split')],
   split: [layoutAfter('S20', 'split'), layoutAfter('S22', 'diagram')],
@@ -157,9 +166,10 @@ const T = {
   p2: [at('S34', 0), at('S35', 0)],
   p3: [at('S35', 0), at('S36', 0)],
   p4: [at('S36', 0), layoutAfter('S36', 'term')],
-  term: [layoutAfter('S36', 'term'), layoutAfter('S37', 'code')],
-  code: [layoutAfter('S37', 'code'), layoutAfter('S39', 'diagram')],
-  p5: [at('S39', 0), at('S43', 0)],
+  term: [layoutAfter('S36', 'term'), layoutAfter('S38', 'code')],
+  code: [layoutAfter('S38', 'code'), layoutAfter('S39', 'diagram')],
+  p5: [at('S39', 0), at('S42b', 0)],
+  answer: [at('S42b', 0), timing.total + 30], // the sample answer's strip (S42b), which moves up to the top on S43 and stays
   to2: [at('S43', 0), timing.total + 30],
 } as const;
 const STEPS = ['Scope', 'Building blocks', 'Data', 'API', 'Deep dives'];
@@ -170,15 +180,56 @@ const STRIP_ITEMS = [
   {n: 2, title: STEPS[1], at: at('S35', 0)},
   {n: 3, title: STEPS[2], at: at('S36', 0)},
   {n: 4, title: STEPS[3], at: at('S39', 0)},
-  {n: 5, title: STEPS[4], at: at('S43', 0)},
 ];
 /** Spans [a, b) → the current value. */
 const pick = <V,>(f: number, spans: [number, number, V][]): V | null => spans.find(([a, b]) => f >= a && f < b)?.[2] ?? null;
 const RING = '0 0 0 6px #FFFFFF, 0 0 34px 10px rgba(255,255,255,0.35)';
 
-// ================================================================= SD1 REQUEST-PATH (S02–S06)
+// ================================================================= the hook on the real page (S02)
+const PAGE_W_HOOK = 440, PAGE_CROP_HOOK = 780; // the same size as S15's page (body text ≥ 16 px)
+const SHARED_W = 390, SHARED_CROP = 284; // the wrong-day link: heading, chips, first card (ends under the first card)
+const HOOK = (() => {
+  const main = phoneSize(PAGE_W_HOOK, PAGE_CROP_HOOK, false);
+  const side = phoneSize(SHARED_W, SHARED_CROP, true);
+  const gap = 120;
+  const x0 = (1920 - (main.w + gap + side.w)) / 2;
+  return {main, side, mainX: x0, mainY: centreTop(main.h), sideX: x0 + main.w + gap, sideY: centreTop(side.h)};
+})();
+const Hook = ({f}: {f: number}) => {
+  const o = span(f, T.hook[0], T.hook[1]);
+  if (o <= 0) return null;
+  // bands in page.png's own CSS px (390 × 844): header 0–52, filter rows 56–142, first card 150–280
+  const band = pick(f, [
+    [at('S02', 1), mid('S02', 2, 0.35), {y0: 0, y1: 52}],
+    [mid('S02', 2, 0.35), mid('S02', 2, 0.7), {y0: 56, y1: 142}],
+    [mid('S02', 2, 0.7), at('S02', 3), {y0: 150, y1: 280}],
+    [at('S02', 5), T.hook[1], {y0: 0, y1: PAGE_CROP_HOOK}],
+  ]);
+  const count = span(f, at('S02', 3), at('S02', 4));
+  const shared = on(f, at('S02', 4));
+  const red = on(f, mid('S02', 4, 0.6));
+  const dim = on(f, at('S02', 5));
+  const npH = 2 * 26 + 104;
+  return (
+    <div style={{position: 'absolute', inset: 0, opacity: o}}>
+      <PhoneFrame x={HOOK.mainX} y={HOOK.mainY} w={PAGE_W_HOOK} cropH={PAGE_CROP_HOOK} src={pagePng} band={band} />
+      <NumberPanel f={f} x={HOOK.sideX} y={centreTop(npH)} w={HOOK.side.w} opacity={count}
+        rows={[{caption: '', value: String(requestsJson.total), unit: 'requests', at: at('S02', 3), color: 'rgba(255,255,255,0.6)'}]} />
+      {shared > 0 ? (
+        <>
+          <PhoneFrame x={HOOK.sideX} y={HOOK.sideY} w={SHARED_W} cropH={SHARED_CROP} address={{host: HOST, path: urlJson.off.sharedLink.opened}} src={urlOffShared} o={shared} dim={dim}
+            outline={{r: CHIP.Today, color: LANE.error, o: red * (1 - 0.5 * dim)}} />
+          {/* red = discarded, with its word */}
+          <Tag x={HOOK.sideX + 14 + CHIP.Today.x0 * (SHARED_W / 390)} y={HOOK.sideY + HOOK.side.h + 18} text="wrong day" color={LANE.error} o={red * shared * (1 - 0.5 * dim)} />
+        </>
+      ) : null}
+    </div>
+  );
+};
+
+// ================================================================= SD1 REQUEST-PATH (S03–S06)
 const sd1Dots = (): RPDot[] => [
-  {path: 'req', from: at('S03', 0) + 8, to: mid('S03', 0, 0.6), color: LANE.wait},
+  {path: 'req', from: mid('S03', 0, 0.45) + 4, to: mid('S03', 0, 0.75), color: LANE.wait},
   {path: 'ans', from: at('S03', 1) + 4, to: mid('S03', 1, 0.6), color: LANE.server},
   {path: 'req', from: at('S05', 2) + 4, to: mid('S05', 2, 0.28), color: LANE.wait},
   {path: 'ans', from: mid('S05', 2, 0.3), to: mid('S05', 2, 0.5), color: LANE.server},
@@ -195,7 +246,6 @@ const SD1 = ({f}: {f: number}) => {
   const left = (1920 - 1420 * k) / 2 - 170 * k;
   const cost = [at('S03', 4), mid('S03', 4, 0.5), mid('S03', 4, 0.8)];
   const focus = pick<string>(f, [
-    [at('S02', 3), at('S03', 0), 'phone'],
     [at('S03', 2), at('S03', 3), 'arrows'],
     [at('S04', 0), at('S04', 1), 'cost'],
     [at('S04', 1), at('S04', 2), 'all'],
@@ -209,12 +259,10 @@ const SD1 = ({f}: {f: number}) => {
     <div style={{position: 'absolute', inset: 0, opacity: o * (1 - 0.55 * slide), filter: slide > 0 ? `grayscale(${slide})` : undefined}}>
       <div style={{position: 'absolute', left, top, width: 1760, height: 700, transform: `scale(${k})`, transformOrigin: '0 0'}}>
       <RequestPath f={f} w={1760} y0={0} namesTop names={{browser: 'Your phone', browserSub: 'movie listing', server: 'Server'}}
-        show={{browser: at('S02', 0), server: at('S03', 0), req: at('S03', 0), ans: at('S03', 1)}} dots={sd1Dots()} focus={focus === 'phone' ? 'browser' : null}
+        show={{browser: T.sd1[0], server: mid('S03', 0, 0.45), req: mid('S03', 0, 0.45), ans: at('S03', 1)}} dots={sd1Dots()}
         slot={(g) => {
           const b = g.browser;
           const cx = (g.x0 + g.x1) / 2;
-          const frame: Rect = {x: b.x + 50, y: b.y + 170, w: b.w - 100, h: 300};
-          const posters = [0, 1, 2, 3, 4, 5].map((i) => on(f, mid('S02', 2, 0.6) + i * 7, 8));
           const p1: Rect = {x: cx - 220, y: g.reqY - 100, w: 440, h: 60};
           const p2: Rect = {x: cx - 220, y: g.ansY + 34, w: 440, h: 60};
           const r: Record<string, Rect> = {
@@ -228,11 +276,6 @@ const SD1 = ({f}: {f: number}) => {
           };
           return (
             <>
-              <div style={{position: 'absolute', left: frame.x, top: frame.y, width: frame.w, height: frame.h, borderRadius: 14, border: '3px solid rgba(255,255,255,0.35)', opacity: on(f, at('S02', 2))}}>
-                {posters.map((p, i) => (
-                  <div key={i} style={{position: 'absolute', left: 22 + (i % 3) * 112, top: 22 + Math.floor(i / 3) * 136, width: 92, height: 120, borderRadius: 8, background: LANE.idle, opacity: p}} />
-                ))}
-              </div>
               <Tag x={cx} y={p1.y} anchor="center" text="all at once · bit by bit" o={on(f, at('S03', 3))} />
               <Tag x={cx} y={p2.y} anchor="center" text="keep a copy · ask again" o={on(f, mid('S03', 3, 0.5))} />
               <PulseBox r={r.pairs} p={pp} />
@@ -240,7 +283,7 @@ const SD1 = ({f}: {f: number}) => {
                 <Tag key={t} x={b.x + [0, 136, 272][i]} y={b.y + b.h + 32} text={t} o={on(f, cost[i])} />
               ))}
               <div style={{position: 'absolute', left: cx - 90, width: 180, top: (g.reqY + g.ansY) / 2 - 30, textAlign: 'center', fontFamily: FONT, fontSize: SYS.partName, fontWeight: 800, color: SYS.text, opacity: on(f, at('S05', 1))}}>API</div>
-              <FocusBox r={focus && focus !== 'phone' ? r[focus] : null} />
+              <FocusBox r={focus ? r[focus] : null} />
             </>
           );
         }} />
@@ -276,27 +319,21 @@ const Engineers = ({f}: {f: number}) => {
   );
 };
 
-// ================================================================= SD10 TRADE-OFF #1 (S07–S14)
-const TO_X = 150, TO_COLS = [290, 520, 560], TO_ROWH = 76, TO_HEADH = 88, B2_HEADH = 72, B2_ROWH = 66, DRAW_ROW = 58;
-const DRAWS = ['pieces', 'data', 'requests', 'waiting', 'failure', 'keyboard', 'speed'];
+// ================================================================= SD10 TRADE-OFF #1 (S07–S11)
+const TO_COLS = [290, 520, 560], TO_ROWH = 76, TO_HEADH = 88, DRAW_ROW = 58;
+const DRAWS = ['pieces', 'data', 'requests', 'waiting', 'failure'];
 const TradeOff1 = ({f}: {f: number}) => {
   const o = span(f, T.to1[0], T.to1[1]);
   if (o <= 0) return null;
-  // the table is centred alone; when the tags right of it arrive (S14 b1) the group re-centres (≤ 0.5 s)
-  const TX = glideKeys([[at('S07', 0), (1920 - 1370) / 2], [at('S14', 1), TO_X]], f);
-  // final layout, top → bottom: table (head + 5 rows), the "draws" list (3 rows), a divider, block 2 (head + 2 rows)
+  const TX = (1920 - TO_COLS.reduce((a, w) => a + w, 0)) / 2; // the table alone, centred
+  // final layout, top → bottom: table (head + 5 rows), then the "draws" list (2 rows); re-centred (≤ 0.5 s) when the list arrives
   const tableH = TO_HEADH + 5 * TO_ROWH + 16;
-  const drawsH = 40 + 3 * DRAW_ROW;
-  const block2H = B2_HEADH + 2 * B2_ROWH + 16;
-  const H = glideKeys([[at('S07', 0), tableH], [at('S09', 0), tableH + 20 + drawsH], [at('S12', 0), tableH + 20 + drawsH + 36 + block2H]], f);
+  const drawsH = 40 + 2 * DRAW_ROW;
+  const H = glideKeys([[at('S07', 0), tableH], [at('S09', 0), tableH + 20 + drawsH]], f);
   const y = centreTop(H);
   const g = toGeom({x: TX, y, cols: TO_COLS, rowH: TO_ROWH, headH: TO_HEADH});
   const fx = g.colX(2);
   const drawsY = y + tableH + 20;
-  const divY = drawsY + drawsH + 14;
-  const b2y = divY + 22;
-  const g2 = toGeom({x: TX, y: b2y, cols: TO_COLS, rowH: B2_ROWH, headH: B2_HEADH});
-  const gutterX = TX + g.w + 30;
   const rows: TORow[] = [
     {label: 'main parts', cells: ['servers', 'components'], at: at('S07', 1)},
     {label: 'where it runs', cells: ['web server', 'your browser'], at: at('S07', 2)},
@@ -306,65 +343,40 @@ const TradeOff1 = ({f}: {f: number}) => {
   ];
   const focus = pick<string>(f, [
     [at('S08', 1), at('S09', 0), 'col:2'],
-    [at('S10', 0), at('S10', 1), 'api'],
+    [at('S10', 0), at('S11', 0), 'api'],
     [at('S11', 0), mid('S11', 0, 0.6), 'col:2'],
     [mid('S11', 0, 0.6), at('S11', 1), 'api'],
   ]);
-  const pulses = [{key: 'cell:2:2', at: mid('S08', 2, 0.5)}, {key: 'cell:4:2', at: mid('S08', 2, 0.5)}, {key: 'cell:0:2', at: mid('S10', 1, 0.5)}];
+  const pulses = [{key: 'cell:2:2', at: mid('S08', 2, 0.5)}, {key: 'cell:4:2', at: mid('S08', 2, 0.5)}, {key: 'cell:0:2', at: mid('S10', 0, 0.7)}];
   const adv = (k: number) => DRAWS[k].length * 17 + 66;
-  const colsW = [0, 1, 2].map((c) => Math.max(...[[0, 1, 2], [3, 4, 5], [6]].map((r) => (r[c] === undefined ? 0 : adv(r[c]))))); // a fixed 3-column grid (G7 r2 polish)
+  const rowsOf = [[0, 1, 2], [3, 4]];
+  const colsW = [0, 1, 2].map((c) => Math.max(...rowsOf.map((r) => (r[c] === undefined ? 0 : adv(r[c]))))); // a fixed 3-column grid (G7 r2 polish)
   const drawW = colsW.reduce((a, w) => a + w, 0) - 16;
   const drawX = fx + TO_COLS[2] / 2 - drawW / 2; // centred under the frontend column (G7 r1 #19)
-  const da = [at('S09', 1), mid('S09', 1, 0.5), at('S09', 2), mid('S09', 2, 0.5), at('S09', 3), mid('S09', 3, 0.35), mid('S09', 3, 0.7)];
-  const rowsOf = [[0, 1, 2], [3, 4, 5], [6]];
-  const starAt = at('S12', 0);
-  // the star sketch sits where its cell will be (under the divider, under the table) from S12 on
-  const starAt2 = {x: g2.colX(2) + 230, y: b2y + B2_HEADH + 4};
-  const b2rows: TORow[] = [
-    {label: 'example', cells: ['movie listing', ''], at: at('S13', 1)},
-    {label: 'goes deep on', cells: ['data · network · states', 'props · keyboard · edge cases'], at: at('S13', 3), cellAt: [at('S13', 3), mid('S13', 3, 0.5)]},
-  ];
-  const b2focus = pick<string>(f, [[at('S14', 0), at('S14', 1), 'col:2'], [at('S14', 3), at('S15', 0), 'heads']]);
+  const da = [at('S09', 1), mid('S09', 1, 0.35), mid('S09', 1, 0.7), at('S09', 2), mid('S09', 2, 0.6)];
   const apiBar: Rect = {x: fx - 80, y: y + 16, w: 160, h: 56};
-  // the whole group at 0.93 about its own centre, so it stays inside y 40–970 once block 2 is reserved (G7 r2 #2)
   return (
-    <div style={{position: 'absolute', inset: 0, opacity: o, transform: 'scale(0.93)', transformOrigin: `960px ${y + H / 2}px`}}>
+    <div style={{position: 'absolute', inset: 0, opacity: o}}>
       <TradeOff f={f} x={TX} y={y} cols={TO_COLS} rowH={TO_ROWH} headH={TO_HEADH} frameAt={at('S07', 0)}
         heads={[{text: 'backend', color: LANE.server, at: at('S07', 0)}, {text: 'frontend', color: LANE.client, at: at('S07', 0)}]}
         rows={rows} focus={focus === 'api' ? null : focus} greyCol={{c: 1, at: at('S11', 1)}} pulses={pulses} cellSize={36} />
       <div style={{position: 'absolute', left: drawX, top: drawsY, opacity: on(f, at('S09', 0)), fontFamily: FONT, fontSize: 32, fontWeight: 700, color: SYS.dim}}>draws</div>
-      {rowsOf.map((row, ri) => {
-        return row.map((k, ci) => <Tag key={k} x={drawX + colsW.slice(0, ci).reduce((a, w) => a + w, 0)} y={drawsY + 40 + ri * DRAW_ROW} text={DRAWS[k]} o={on(f, da[k])} color={LANE.client} size={30} />);
-      })}
+      {rowsOf.map((row, ri) => row.map((k, ci) => <Tag key={k} x={drawX + colsW.slice(0, ci).reduce((a, w) => a + w, 0)} y={drawsY + 40 + ri * DRAW_ROW} text={DRAWS[k]} o={on(f, da[k])} color={LANE.client} size={30} />))}
       <div style={{position: 'absolute', left: apiBar.x, top: apiBar.y, width: apiBar.w, height: apiBar.h, borderRadius: 12, border: '3px solid rgba(255,255,255,0.7)', background: '#1B2030',
         display: 'flex', alignItems: 'center', justifyContent: 'center', fontFamily: FONT, fontSize: 34, fontWeight: 800, color: SYS.text, opacity: on(f, at('S10', 0))}}>API</div>
       <FocusBox r={focus === 'api' ? apiBar : null} radius={14} />
-      <div style={{position: 'absolute', left: TX, top: divY, width: g.w, height: 3, background: 'rgba(255,255,255,0.25)', opacity: on(f, starAt)}} />
-      <TradeOff f={f} x={TX} y={b2y} cols={TO_COLS} rowH={B2_ROWH} headH={B2_HEADH} frameAt={at('S13', 0)}
-        heads={[{text: 'application', at: at('S13', 0)}, {text: 'component', at: at('S13', 0)}]} rows={b2rows} focus={b2focus} cellSize={32} />
-      <div style={{position: 'absolute', left: g2.colX(2) + 40, top: b2y + B2_HEADH, height: B2_ROWH, display: 'flex', alignItems: 'center', fontFamily: FONT, fontSize: 34, fontWeight: 600, color: SYS.text, opacity: on(f, at('S13', 2))}}>star rating</div>
-      <Stars x={starAt2.x} y={starAt2.y} o={on(f, starAt)} />
-      <Ask x={starAt2.x + 278} y={starAt2.y - 12} o={span(f, at('S12', 1), at('S13', 0))} size={80} />
-      {/* one column right of the star cell, all above y 980 */}
-      <Tag x={gutterX} y={b2y + 6} text="half a star?" o={on(f, at('S14', 1))} />
-      <Tag x={gutterX} y={b2y + 68} text="keyboard?" o={on(f, mid('S14', 1, 0.6))} />
-      <Tag x={gutterX} y={b2y + 130} text="next episode" o={on(f, at('S14', 2))} />
     </div>
   );
 };
-/** Five star outlines (white: no colour meaning). */
-const Stars: React.FC<{x: number; y: number; o: number}> = ({x, y, o}) => {
+
+// ================================================================= SD12 the five-step strip, first appearance (S11b)
+/** The same five slots as the ch3 board (BoardSlots), without its frame: each title appears as it is named, with the focus. */
+const FiveSteps = ({f}: {f: number}) => {
+  const o = span(f, T.five[0], T.five[1]);
   if (o <= 0) return null;
-  const pts = (cx: number) => Array.from({length: 10}, (_, i) => {
-    const r = i % 2 === 0 ? 24 : 10;
-    const a = -Math.PI / 2 + (i * Math.PI) / 5;
-    return `${cx + r * Math.cos(a)},${28 + r * Math.sin(a)}`;
-  }).join(' ');
-  return (
-    <svg style={{position: 'absolute', left: x, top: y, opacity: o}} width={270} height={58}>
-      {[0, 1, 2, 3, 4].map((i) => <polygon key={i} points={pts(27 + i * 54)} fill="none" stroke="#FFFFFF" strokeWidth={3.5} strokeLinejoin="round" />)}
-    </svg>
-  );
+  const tAt = [1, 2, 3, 4, 5].map((b) => at('S11b', b));
+  const focus = pick<number>(f, [0, 1, 2, 3, 4].map((i): [number, number, number] => [tAt[i], i < 4 ? tAt[i + 1] : mid('S11b', 5, 0.8), i]));
+  return <BoardSlots f={f} at={T.five[0]} o={o} frame={false} lit={tAt} titles={STEPS.map((t, i) => ({text: t, at: tAt[i]}))} focus={focus} />;
 };
 
 // ================================================================= the lab page (S15–S16) and SD6 COMPONENT-TREE (S16–S21)
@@ -375,10 +387,10 @@ const PageLab = ({f}: {f: number}) => {
   const o = span(f, T.page[0], T.page[1]);
   if (o <= 0) return null;
   const band = pick(f, [
-    [at('S15', 2), at('S15', 3), {y0: 0, y1: PAGE_CROP}],
-    [at('S15', 3), at('S15', 4), {y0: 0, y1: 52}],
-    [at('S15', 4), mid('S15', 4, 0.5), {y0: 150, y1: 418}],
-    [mid('S15', 4, 0.5), at('S16', 0), {y0: 56, y1: 142}],
+    [at('S15', 2), mid('S15', 2, 0.6), {y0: 0, y1: 52}], // the header row
+    [mid('S15', 2, 0.6), at('S15', 3), {y0: 150, y1: 418}], // the first two movie cards
+    [at('S15', 3), mid('S15', 3, 0.5), {y0: 0, y1: PAGE_CROP}], // the whole screenshot
+    [mid('S15', 3, 0.5), at('S16', 0), {y0: 56, y1: 142}], // the filter rows
   ]);
   return (
     <PhoneFrame x={pb.x} y={pb.y} w={PAGE_W} cropH={PAGE_CROP} src={pagePng} band={band} o={o} />
@@ -407,7 +419,7 @@ const TreeFull = ({f}: {f: number}) => {
   const x0 = glideKeys([[T.tree[0], (1920 - TREE_W) / 2], [mid('S18', 1, 0.5), (1920 - TREE_W) / 2 - 130]], f);
   const top = treeTop(f, times);
   const focus = pick<string>(f, [
-    [at('S17', 0), at('S17', 1), 'ListingPage'],
+    [at('S17', 0), mid('S17', 0, 0.75), 'ListingPage'],
     [at('S17', 1), at('S17', 2), 'MovieCard'],
     [at('S17', 2), at('S17', 3), 'lines'],
   ]);
@@ -417,6 +429,8 @@ const TreeFull = ({f}: {f: number}) => {
   return (
     <div style={{position: 'absolute', inset: 0, opacity: o}}>
       <ComponentTree f={f} x0={x0} top={top} nodes={nodes} focus={focus} subFocus={sub} linesPulse={mid('S17', 2, 0.5)} />
+      {/* S17 b0 @0.75: the focus widens to the whole tree on "building blocks" */}
+      <FocusBox r={f >= mid('S17', 0, 0.75) && f < at('S17', 1) ? {x: x0 - 24, y: top - 24, w: TREE_W + 48, h: ctHeight(TREE.length) + 48} : null} />
       <GhostTree x={ghostX} y={centreTop(360)} n={1} o={span(f, at('S17', 3), mid('S17', 3, 0.5), 10)} />
       <GhostTree x={ghostX} y={centreTop(360)} n={12} o={span(f, mid('S17', 3, 0.5), at('S17', 4), 10)} />
       <Ask x={root.x + root.w + 50} y={root.y} o={span(f, at('S18', 2), T.tree[1])} />
@@ -464,9 +478,11 @@ const Split = ({f}: {f: number}) => {
   // which component started each fetch, from the trace (requests.json#initiators)
   const fetchBy = requestsJson.initiators.filter((r) => r.type === 'Fetch' && r.component).map((r) => r.component as string);
   const lineAt: Record<string, number> = {ShowList: at('S20', 1), FilterBar: at('S20', 2)};
-  const hiLines = f >= at('S20', 3) && f < at('S20', 4);
-  const focus = pick<string>(f, [[at('S20', 4), mid('S20', 4, 0.5), 'ShowList'], [mid('S20', 4, 0.5), at('S21', 0), 'FilterBar']]);
-  const pFocus = pick<string[] | 'all'>(f, [[at('S20', 3), at('S20', 4), ['Fetch']], [at('S21', 1), at('S21', 2), 'all'], [at('S21', 4), T.split[1], ['total']]]);
+  // the fetch row's two traced lines: S20b b1
+  const hiLines = f >= at('S20b', 1) && f < at('S21', 0);
+  const focus = pick<string>(f, [[at('S20b', 0), mid('S20b', 0, 0.5), 'ShowList'], [mid('S20b', 0, 0.5), at('S20b', 1), 'FilterBar']]);
+  const pFocus = pick<string[] | 'all'>(f, [[at('S20', 3), at('S20', 4), 'all'], // "every request goes all the way to the server" (G7 v2 polish 6) [at('S20b', 1), at('S21', 0), ['Fetch']],
+    [at('S21', 1), at('S21', 2), 'all'], [at('S21', 4), T.split[1], ['total']]]);
   const link = (id: string, from: number, rowId: string, dashed = false) => {
     const r = nodeR(id);
     const y1 = rowY(rowId);
@@ -477,7 +493,7 @@ const Split = ({f}: {f: number}) => {
   return (
     <div style={{position: 'absolute', inset: 0, opacity: o}}>
       <ComponentTree f={f} x0={x0} top={top} nodes={nodes} focus={focus} />
-      <CountPanel f={f} x={PX} y={py} w={PW} rows={rows} total={{caption: 'total', value: requestsJson.total, at: T.split[0] + 26}} focus={pFocus} totalPulse={mid('S21', 4, 0.5)} />
+      <CountPanel f={f} x={PX} y={py} w={PW} rows={rows} total={{caption: 'total', value: requestsJson.total, at: T.split[0] + 26}} focus={pFocus} totalPulse={mid('S21', 4, 0.5)} rowPulse={{id: 'Image', at: mid('S20', 4, 0.5)}} />
       {fetchBy.map((c) => (lineAt[c] !== undefined ? link(c, lineAt[c], 'Fetch') : null))}
       {link('MovieCard', at('S21', 0), 'Image', true)}
     </div>
@@ -512,6 +528,7 @@ const StateMap1 = ({f}: {f: number}) => {
 
 // ================================================================= the address-bar pairs (S23–S24)
 const URL_W = 760, URL_CROP = 160 /* the kit-drawn after-click panel: only its heading and chips were captured */, SHOT_CROP = 290 /* the shots: status row and first card (G7 r1 #7) */;
+const COL_CROP = 146; // the shots in the S24 b4 column end at the filter rows' bottom divider (no sliver of the card, G7 v2 polish 5)
 const BROKEN_W = 456; // the broken pair when it returns (S24 b4): 0.6 × (page text still ≥ 16 px: scale 1.17)
 // the lab page's day chips, in its own CSS px (page.png is 390 × 844 CSS px at 3×)
 const CHIP = {Today: {x0: 12, x1: 80, y0: 60, y1: 98}, Tomorrow: {x0: 84, x1: 178, y0: 60, y1: 98}};
@@ -530,7 +547,8 @@ const UrlLab = ({f}: {f: number}) => {
   const fixX = colX + bs.w + 100;
   const fixY = [(990 - 2 * s1.h - 40) / 2, (990 - 2 * s1.h - 40) / 2 + s1.h + 40];
   const brY = [(990 - 2 * bs.h - 40) / 2, (990 - 2 * bs.h - 40) / 2 + bs.h + 40];
-  const m = ease(on(f, at('S24', 4), 15));
+  // S24 b4 moves the pair into the column; S24b b0 brings the fixed pair back to full size in the centre
+  const m = ease(on(f, at('S24', 4), 15)) * (1 - ease(on(f, at('S24b', 0), 15)));
   const back = ease(on(f, at('S24', 5) + 15, 15)); // once the broken pair has faded, the fixed column re-centres
   const fixXc = fixX + ((1920 - s1.w) / 2 - fixX) * back;
   const broken = span(f, at('S24', 4), at('S24', 5), 15); // fades in ≤ 0.5 s, and out on b5 in ≤ 0.5 s
@@ -539,23 +557,28 @@ const UrlLab = ({f}: {f: number}) => {
   const p1 = fixed ? onv.afterClick : off.afterClick;
   const s2 = !fixed ? (f >= at('S23', 3) ? {src: urlOffShared, path: off.sharedLink.opened} : null) : f >= at('S24', 1) ? {src: urlOnShared, path: onv.sharedLink.opened} : null;
   const swap = fixed ? on(f, at('S24', 0), 12) : on(f, T.url[0]);
-  const band1 = pick<'address' | 'chip'>(f, [[at('S23', 2), mid('S23', 2, 0.5), 'address'], [mid('S23', 2, 0.5), at('S23', 3), 'chip'], [at('S24', 0), at('S24', 1), 'address']]);
+  // S24b: the band on the address text "day=tomorrow" only (host + path, as the bar draws it)
+  const dayAt = (HOST + onv.afterClick.href).indexOf('day=tomorrow');
+  const dayChars = {chars: [dayAt, dayAt + 'day=tomorrow'.length] as [number, number]};
+  const band1 = pick<'address' | 'chip' | 'day'>(f, [[at('S23', 2), mid('S23', 2, 0.5), 'address'], [mid('S23', 2, 0.5), at('S23', 3), 'chip'], [at('S24', 0), at('S24', 1), 'address'],
+    [at('S24b', 0), mid('S24b', 1, 0.6), 'day'], [at('S24b', 2), mid('S24b', 2, 0.6), 'day']]);
   const band2 = pick<'address' | B>(f, [[at('S23', 4), at('S24', 0), CHIP.Today], [at('S24', 2), at('S24', 3), 'address'], [at('S24', 3), mid('S24', 3, 0.5), {y0: 0, y1: 52}],
-    [mid('S24', 3, 0.5), at('S24', 4), {y0: 146, y1: 282}]]); // the status area: the first card (tonight vs tomorrow)
+    [mid('S24', 3, 0.5), at('S24', 4), {y0: 146, y1: 282}], // the status area: the first card (tonight vs tomorrow)
+    [mid('S24b', 1, 0.6), at('S24b', 2), CHIP.Tomorrow]]); // S24b b1: the second panel's Tomorrow chip
   const drawn = (d: {heading: string; activeDay: string}, focusDay?: string | null) => (sc: number) =>
     <DrawnHeading s={sc} heading={d.heading} days={['Today', 'Tomorrow']} active={cap(d.activeDay)} focusDay={focusDay} />;
   const redAt = mid('S24', 4, 0.5);
   return (
     <div style={{position: 'absolute', inset: 0, opacity: o}}>
-      <PhoneFrame x={lerp(pairX[0], fixXc, m)} y={lerp(pairY, fixY[0], m)} w={URL_W} cropH={URL_CROP} address={{host: HOST, path: p1.href}} band={band1 === 'address' ? 'address' : null} o={swap}>
+      <PhoneFrame x={lerp(pairX[0], fixXc, m)} y={lerp(pairY, fixY[0], m)} w={URL_W} cropH={URL_CROP} address={{host: HOST, path: p1.href}} band={band1 === 'address' ? 'address' : band1 === 'day' ? dayChars : null} o={swap}>
         {drawn(p1, band1 === 'chip' ? 'Tomorrow' : null)}
       </PhoneFrame>
-      {s2 ? <PhoneFrame x={lerp(pairX[1], fixXc, m)} y={lerp(pairY, fixY[1], m)} w={URL_W} cropH={lerp(SHOT_CROP, URL_CROP, m)} address={{host: HOST, path: s2.path}} src={s2.src} band={m > 0 ? null : band2}
+      {s2 ? <PhoneFrame x={lerp(pairX[1], fixXc, m)} y={lerp(pairY, fixY[1], m)} w={URL_W} cropH={lerp(SHOT_CROP, COL_CROP, m)} address={{host: HOST, path: s2.path}} src={s2.src} band={m > 0 ? null : band2}
         o={on(f, fixed ? at('S24', 1) : at('S23', 3))} /> : null}
       {broken > 0 ? (
         <>
           <PhoneFrame x={colX} y={brY[0]} w={BROKEN_W} cropH={URL_CROP} address={{host: HOST, path: off.afterClick.href}} o={broken}>{drawn(off.afterClick)}</PhoneFrame>
-          <PhoneFrame x={colX} y={brY[1]} w={BROKEN_W} cropH={URL_CROP} address={{host: HOST, path: off.sharedLink.opened}} src={urlOffShared} o={broken}
+          <PhoneFrame x={colX} y={brY[1]} w={BROKEN_W} cropH={COL_CROP} address={{host: HOST, path: off.sharedLink.opened}} src={urlOffShared} o={broken}
             outline={{r: {x0: CHIP.Today.x0, x1: CHIP.Today.x1, y0: CHIP.Today.y0, y1: CHIP.Today.y1}, color: LANE.error, o: on(f, redAt)}} />
           {/* red = discarded, with its word */}
           <Tag x={colX + 14 + CHIP.Today.x0 * (BROKEN_W / 390)} y={brY[1] + bs.h + 14} text="wrong day" color={LANE.error} o={on(f, redAt) * broken} />
@@ -592,7 +615,7 @@ const Failing = ({f}: {f: number}) => {
 const Machine = ({f}: {f: number}) => {
   const o = span(f, T.sm[0], T.sm[1]);
   if (o <= 0) return null;
-  const focus = pick<string>(f, [[at('S27', 3), at('S27', 4), 'retry'], [at('S27', 4), at('S28', 0), 'all']]);
+  const focus = pick<string>(f, [[at('S27', 3), at('S27', 4), 'retry'], [at('S27', 4), mid('S27', 4, 0.65), 'all']]);
   return (
     <StateMachine f={f} x={260} y={centreTop(machineHeight(3)) + 10} w={1400} frameAt={at('S27', 0)} o={o} focus={focus}
       start={{id: 'loading', name: 'loading', color: LANE.wait, at: at('S27', 1), litAt: at('S27', 1)}}
@@ -619,7 +642,7 @@ const StatesLab = ({f}: {f: number}) => {
   const shots = [stLoading, stEmpty, stError, stRetryLoading];
   const fills = [at('S28', 1), at('S28', 2), at('S28', 3), at('S28', 4)];
   const ready = on(f, mid('S28', 4, 0.6), 12);
-  const dim = on(f, at('S30', 0));
+  const dim = Math.max(0.4 * on(f, mid('S29', 5, 0.5)), on(f, at('S30', 0))); // S29 b5: the frames dim slightly; S30 b0: they dim
   const bands: [number, number, number, B][] = [
     [0, at('S29', 0), mid('S29', 0, 0.6), STATUS], [2, mid('S29', 0, 0.6), at('S29', 1), STATUS], [2, at('S29', 1), at('S29', 2), RETRY_BTN],
     [1, at('S29', 3), mid('S29', 3, 0.5), STATUS], [2, mid('S29', 3, 0.5), at('S29', 4), RETRY_BTN],
@@ -664,18 +687,18 @@ const ListBox: React.FC<{r: Rect; title: string; items: {t: string; at: number}[
   ) : null;
 
 const Board = ({f}: {f: number}) => {
-  const inBoard = (f >= at('S34', 0) && f < T.term[0] + 15) || f >= T.p5[0] - 15;
-  const stripO = inBoard ? (f >= T.term[0] && f < T.p5[0] ? 1 - on(f, T.term[0]) : on(f, at('S34', 0))) : 0;
-  const stripFocus = pick<'all' | number>(f, [
-    ...TITLE_BEATS.map(([a, b]): [number, number, 'all'] => [a, b, 'all']), // the earlier titles light up in the strip
-    [at('S43', 1), at('S44', 0), 5],
-    [mid('S47', 0, 0.6), at('S47', 1), 'all'],
-  ]);
+  // the top strip of finished titles: panels 2–4 (until the terminal), then panel 5 (until the sample answer, S42b)
+  const inBoard = (f >= at('S34', 0) && f < T.term[0] + 15) || (f >= T.p5[0] - 15 && f < T.answer[0] + 15);
+  const stripO = !inBoard ? 0 : f >= T.term[0] && f < T.p5[0] ? 1 - on(f, T.term[0]) : f >= T.answer[0] ? 1 - on(f, T.answer[0]) : on(f, at('S34', 0));
+  const stripFocus = pick<'all' | number>(f, TITLE_BEATS.map(([a, b]): [number, number, 'all'] => [a, b, 'all'])); // the earlier titles light up in the strip
+  const lit30 = [at('S30', 3), mid('S30', 3, 0.25), mid('S30', 3, 0.5), mid('S30', 3, 0.65), mid('S30', 3, 0.8)];
   return (
     <>
+      {/* the board from S11b returns (same slots): titles not shown until each slot lights on S30 b3 */}
       <BoardSlots f={f} at={T.slots[0]} o={span(f, T.slots[0], T.slots[1])} prompt={{text: PROMPT_TEXT, at: at('S30', 2)}}
-        lit={[at('S30', 3), mid('S30', 3, 0.25), mid('S30', 3, 0.5), mid('S30', 3, 0.65), mid('S30', 3, 0.8)]} focus={f >= at('S31', 0) && f < at('S32', 0) ? 0 : null} />
+        lit={lit30} titles={STEPS.map((t, i) => ({text: t, at: lit30[i]}))} focus={f >= at('S31', 0) && f < at('S32', 0) ? 0 : null} />
       <BoardStrip f={f} items={STRIP_ITEMS} o={stripO} focus={stripFocus} />
+      <Answer f={f} />
       <Panel1 f={f} />
       <Panel2 f={f} />
       <Panel3 f={f} />
@@ -683,6 +706,20 @@ const Board = ({f}: {f: number}) => {
       <Panel5 f={f} />
     </>
   );
+};
+
+/** S42b: panel 5 gives way to the five titles as one strip across the middle (as S11b), all dim; each lights with the
+ * focus as the sample answer reaches its step. S43: the strip moves up to the top as the small strip of titles, to the end. */
+const Answer = ({f}: {f: number}) => {
+  const o = on(f, T.answer[0]);
+  if (o <= 0) return null;
+  const lit = [1, 2, 3, 4, 5].map((b) => at('S42b', b));
+  const focus = pick<number | 'all'>(f, [
+    ...[0, 1, 2, 3].map((i): [number, number, number] => [lit[i], lit[i + 1], i]),
+    [lit[4], mid('S42b', 6, 0.8), 4], // b6: the focus stays on "Deep dives", then off
+    [mid('S47', 0, 0.6), at('S47', 1), 'all'], // the recap ends on the strip's five titles
+  ]);
+  return <BoardSlots f={f} at={T.answer[0]} o={o} frame={false} lit={lit} titles={STEPS.map((t) => ({text: t, at: T.answer[0]}))} focus={focus} toStrip={ease(on(f, at('S43', 0), 20))} />;
 };
 
 const Panel1 = ({f}: {f: number}) => {
@@ -768,6 +805,7 @@ const Panel5 = ({f}: {f: number}) => {
   const names = ['posters, slow network', 'long list', 'stale seats'];
   const nAt = [at('S40', 1), mid('S40', 1, 0.4), mid('S40', 1, 0.75)];
   const chosen = f >= at('S40', 2);
+  const settled = f >= at('S40', 3); // once the focus moves on, "chosen" is a light tint with a thin border, not a second white outline (G7 v2 polish 7)
   const greyLong = f >= at('S41', 1);
   const pairs: [string, string][] = [['fast', 'less data'], ['fresh', 'fewer requests']];
   const pairAt = [at('S40', 2), mid('S40', 2, 0.6)];
@@ -781,7 +819,7 @@ const Panel5 = ({f}: {f: number}) => {
     [at('S41', 0), mid('S41', 0, 0.4), 'pair1'], [mid('S41', 0, 0.4), at('S41', 1), 's11'],
     [at('S42', 0), mid('S42', 0, 0.35), 'c0'], [mid('S42', 0, 0.35), mid('S42', 0, 0.7), 'c2'],
     [mid('S42', 0, 0.7), at('S42', 1), 'titles'],
-    [at('S42', 1), at('S43', 0), 'arrow'],
+    [at('S42', 1), mid('S42', 1, 0.5), 'c0'], [mid('S42', 1, 0.5), at('S42b', 0), 'c2'], // "images or live seats" (G7 v2 polish 8); the arrow stays drawn
   ]);
   const api = stripRect(4);
   const A: [number, number] = [xs[2] + W / 2, Y - 6];
@@ -795,7 +833,7 @@ const Panel5 = ({f}: {f: number}) => {
     c2: {x: xs[2] - 12, y: Y - 12, w: W + 24, h: PY + 110 - Y + 24},
     titles: (() => {
       const a = stripRect(1), b = stripRect(4);
-      return {x: Math.min(a.x, 90) - 12, y: STRIP_Y - 12, w: Math.max(b.x + b.w, 560) - Math.min(a.x, 90) + 24, h: PANEL_TOP + 110 - STRIP_Y};
+      return {x: a.x - 12, y: STRIP_Y - 10, w: b.x + b.w - a.x + 24, h: STRIP_H + 20}; // the strip only, not the panel's title badge (G7 v2 polish 4)
     })(),
     arrow: {x: Bp[0] - 50, y: Bp[1] - 6, w: bend[0] - Bp[0] + 90, h: Y - Bp[1] + 12},
   };
@@ -804,7 +842,8 @@ const Panel5 = ({f}: {f: number}) => {
       {xs.map((x, i) => (
         <React.Fragment key={i}>
           <div style={{position: 'absolute', left: x, top: Y, width: W, height: 130, borderRadius: 20, border: '4px dashed rgba(255,255,255,0.3)', boxSizing: 'border-box', opacity: on(f, at('S40', 0)) * (1 - on(f, nAt[i]))}} />
-          <Part r={{x, y: Y, w: W, h: 130}} name={names[i]} o={on(f, nAt[i])} grey={i === 1 && greyLong} nameSize={40} color={chosen && i !== 1 ? '#FFFFFF' : 'rgba(255,255,255,0.45)'} />
+          <Part r={{x, y: Y, w: W, h: 130}} name={names[i]} o={on(f, nAt[i])} grey={i === 1 && greyLong} nameSize={40}
+            color={chosen && i !== 1 && !settled ? '#FFFFFF' : 'rgba(255,255,255,0.45)'} tint={chosen && i !== 1 && settled} />
         </React.Fragment>
       ))}
       {pairs.map((pr, p) => pr.map((t, s) => <Part key={t} r={side(p, s)} name={t} o={on(f, pairAt[p])} nameSize={36} color="rgba(255,255,255,0.45)" />))}
@@ -815,7 +854,7 @@ const Panel5 = ({f}: {f: number}) => {
   );
 };
 
-// ================================================================= the real curl (S36–S37) and the code panel (S37–S38)
+// ================================================================= the real curl (S36–S37), the first show pretty-printed (S37), the code panel (S38)
 const PROMPT = 'e01-listing $ ';
 const TERM_W = 1400, TERM_X = 70;
 const COLS = Math.floor((TERM_W - 52) / (28 * 0.6));
@@ -827,6 +866,18 @@ const FIRST_SHOW = (() => {
   return [a, apiJson.output.indexOf('}', a) + 1];
 })();
 const DAY_AT = apiJson.output.indexOf('"day"');
+/** S37 b1: the first show object, pretty-printed from the captured output (exact values), beside the first card cropped from page.png. */
+const SHOW0 = (JSON.parse(apiJson.output) as {shows: Record<string, unknown>[]}).shows[0];
+const SHOW0_LINES = JSON.stringify(SHOW0, null, 2).split('\n');
+const lineOf = (key: string) => SHOW0_LINES.findIndex((l) => l.trimStart().startsWith(`"${key}"`));
+const SHOW_END = SHOW0_LINES.length - 1;
+// page.png CSS px (390 wide): the first card, and its heading, poster and two time buttons
+const CARD: CropBox = {x0: 14, x1: 376, y0: 150, y1: 282};
+const CARD_PARTS: Record<'title' | 'poster' | 'times' | 't1' | 't2', CropBox> = {
+  title: {x0: 106, x1: 282, y0: 158, y1: 186}, poster: {x0: 25, x1: 97, y0: 161, y1: 268}, times: {x0: 107, x1: 221, y0: 207, y1: 235},
+  t1: {x0: 107, x1: 161, y0: 207, y1: 235}, t2: {x0: 166, x1: 221, y0: 207, y1: 235}, // the 18:30 and 21:15 buttons
+};
+const CARD_S = 1.7; // card text ≥ 16 CSS px × 1.7 ≈ 27 px on screen
 const Term = ({f}: {f: number}) => {
   const o = span(f, T.term[0], T.term[1]);
   if (o <= 0) return null;
@@ -841,7 +892,7 @@ const Term = ({f}: {f: number}) => {
   const DAY_END = DAY_AT + '"day":"today"'.length;
   const spanSel = pick<[number, number]>(f, [
     [at('S37', 0), mid('S37', 0, 0.5), [DAY_AT, DAY_END]],
-    [mid('S37', 0, 0.5), at('S37', 2), [FIRST_SHOW[0], FIRST_SHOW[1]]],
+    [mid('S37', 0, 0.5), at('S37', 1), [FIRST_SHOW[0], FIRST_SHOW[1]]],
   ]);
   const h = 44 + 52 + (1 + OUT.length) * 42 + 20;
   const y = centreTop(h);
@@ -850,14 +901,46 @@ const Term = ({f}: {f: number}) => {
     const a = Math.max(spanSel[0], r * COLS), b = Math.min(spanSel[1], (r + 1) * COLS);
     return b > a ? {x: TX + (a - r * COLS) * CHW, y: TY + r * 42 + 2, w: (b - a) * CHW + 3, h: 38} : null;
   }).filter((b): b is Rect => !!b) : [];
+  // the overlay (S37 b1–b3): cross-fades in over the right half of the terminal (0.5 s, no movement); the terminal dims behind it
+  const ov = span(f, at('S37', 1), at('S37', 4));
+  const js = jsonPanelSize(SHOW0_LINES);
+  const cardW = (CARD.x1 - CARD.x0) * CARD_S, cardH = (CARD.y1 - CARD.y0) * CARD_S;
+  const cardX = 1920 - 40 - cardW, jx = cardX - 64 - js.w, jy = Math.max(centreTop(js.h), TY + 6); // at or below the first output row: never cuts the curl line (G7 v2 #1)
+  const lineY = (i: number) => jy + JSON_PAD + i * JSON_LH + JSON_LH / 2;
+  const cardY = lineY(lineOf('title')) - 40;
+  const part = (k: keyof typeof CARD_PARTS) => cropPartRect(cardX, cardY, CARD_S, CARD, CARD_PARTS[k]);
+  const field = pick<'title' | 'poster' | 'times'>(f, [[at('S37', 2), mid('S37', 2, 0.45), 'title'], [mid('S37', 2, 0.45), mid('S37', 2, 0.75), 'poster'], [mid('S37', 2, 0.75), at('S37', 3), 'times']]);
+  const fieldLines: Record<'title' | 'poster' | 'times', [number, number]> = {title: [lineOf('title'), lineOf('title')], poster: [lineOf('poster'), lineOf('poster')], times: [lineOf('showtimes'), SHOW_END - 1]};
+  const jBand = field ? fieldLines[field] : f >= at('S37', 3) && f < at('S37', 4) ? ([0, SHOW_END] as [number, number]) : null;
+  const jDim = f >= at('S37', 2) ? [lineOf('id'), lineOf('lang')] : [];
+  const fieldFrom = field === 'title' ? at('S37', 2) : field === 'poster' ? mid('S37', 2, 0.45) : mid('S37', 2, 0.75);
+  const link = (() => {
+    if (!field) return null;
+    const [l0, l1] = fieldLines[field];
+    const a: [number, number] = [jx + js.w + 6, (lineY(l0) + lineY(l1)) / 2];
+    const r = part(field);
+    if (field === 'title') return [{a, b: [r.x + r.w / 2, r.y - 6] as [number, number], bend: [r.x - 30, r.y - 50] as [number, number]}]; // over the poster, into the heading from above
+    if (field === 'poster') return [{a, b: [r.x - 8, r.y + r.h / 2] as [number, number], bend: undefined}];
+    // the showtimes fork to both time buttons, each ending on its button with a head (G7 v2 polish 2)
+    return (['t1', 't2'] as const).map((k) => {
+      const t = part(k);
+      return {a, b: [t.x + t.w / 2, t.y + t.h + 6] as [number, number], bend: [t.x + t.w / 2 - 40, a[1] + 30] as [number, number]};
+    });
+  })();
   return (
     <div style={{position: 'absolute', inset: 0, opacity: o}}>
-      <div style={{position: 'absolute', left: TERM_X, top: y}}>
-        <TerminalWindow title="Terminal" steps={steps} f={f} w={TERM_W} h={h} />
+      {/* behind the overlay the terminal drops to ~10 % and blurs, so the pretty-printed copy is the only text layer (G7 v2 #1) */}
+      <div style={{position: 'absolute', inset: 0, opacity: 1 - 0.9 * ov, filter: ov > 0 ? `blur(${3 * ov}px)` : undefined}}>
+        <div style={{position: 'absolute', left: TERM_X, top: y}}>
+          <TerminalWindow title="Terminal" steps={steps} f={f} w={TERM_W} h={h} />
+        </div>
+        {bands.map((b, i) => <div key={i} style={{position: 'absolute', left: b.x, top: b.y, width: b.w, height: b.h, borderRadius: 6, background: BAND.bg, boxShadow: BAND.edge}} />)}
       </div>
-      {bands.map((b, i) => <div key={i} style={{position: 'absolute', left: b.x, top: b.y, width: b.w, height: b.h, borderRadius: 6, background: BAND.bg, boxShadow: BAND.edge}} />)}
-      <Tag x={TERM_X + TERM_W + 40} y={y + 120} text={`${ST.empty.request.shows} shows`} o={on(f, at('S37', 2))} />
-      <Tag x={TERM_X + TERM_W + 40} y={y + 210} text={`${ST.error.request.status}`} color={LANE.error} o={on(f, mid('S37', 2, 0.6))} />
+      <JsonPanel x={jx} y={jy} lines={SHOW0_LINES} band={jBand} dim={jDim} o={ov} />
+      <CaptureCrop x={cardX} y={cardY} s={CARD_S} src={pagePng} box={CARD} o={ov} />
+      {link && ov > 0 ? link.map((l, i) => <Connector key={`${field}${i}`} a={l.a} b={l.b} bend={l.bend} p={on(f, fieldFrom, 8)} head color="#FFFFFF" width={4} o={ov} />) : null}
+      <Tag x={TERM_X + TERM_W + 40} y={y + 120} text={`${ST.empty.request.shows} shows`} o={on(f, at('S37', 4))} />
+      <Tag x={TERM_X + TERM_W + 40} y={y + 210} text={`${ST.error.request.status}`} color={LANE.error} o={on(f, mid('S37', 4, 0.6))} />
     </div>
   );
 };
@@ -867,14 +950,13 @@ const Code = ({f}: {f: number}) => {
   if (o <= 0) return null;
   const chars = CODE.lines.reduce((a, l) => a + l.length + 1, 0);
   const from = T.code[0] + 15;
-  const to = typeEnd(from, chars, beatEnd('S38', 0));
+  const to = typeEnd(from, chars, at('S38', 2) - 6); // typed by the time the voice points inside it (S38 b2)
   const hLine = CODE.lines[41 - CODE.a] ?? '';
   const hCol = hLine.indexOf('h(');
   const focus = pick<{lines: [number, number]} | {line: number; from: number; to: number}>(f, [
-    [T.code[0], at('S38', 1), {lines: [38, 38]}],
-    [at('S38', 1), at('S38', 2), {line: 41, from: hCol, to: hCol + 2}],
-    [at('S38', 2), at('S38', 3), {lines: [42, 42]}],
-    [at('S38', 3), at('S38', 4), {lines: [38, 38]}],
+    [T.code[0], at('S38', 2), {lines: [38, 38]}], // b0, b1: the function's props
+    [at('S38', 2), at('S38', 3), {line: 41, from: hCol, to: hCol + 2}],
+    [at('S38', 3), at('S38', 4), {lines: [42, 42]}],
     [at('S38', 4), T.code[1], {lines: [41, 46]}],
   ]);
   const h = codePanelHeight(CODE.lines.length);
@@ -891,16 +973,17 @@ const TradeOff2 = ({f}: {f: number}) => {
   const q = at('S44', 0);
   const real: [string, string, number][] = [
     ['how pages load · E03–E09', 'Deep dives', at('S45', 1)],
-    ['components and state · E10–E13', 'Building blocks, Data, API', at('S45', 2)],
-    ['the component round · E14–E22', 'all five steps', at('S45', 3)],
-    ['speed, copies, real-time · E23–E33', 'Deep dives', at('S45', 4)],
-    ['security, scale · E34–E45', 'Scope, Deep dives', at('S46', 0)],
-    ['case studies, practice · E46–E58', 'all five steps', at('S46', 1)],
+    ['components and state · E10–E13', 'Building blocks, Data, API', mid('S45', 1, 0.45)],
+    ['the component round · E14–E22', 'all five steps', mid('S45', 1, 0.8)],
+    ['speed, copies, real-time · E23–E33', 'Deep dives', at('S45', 2)],
+    ['security, scale · E34–E45', 'Scope, Deep dives', mid('S45', 2, 0.8)],
+    ['case studies, practice · E46–E58', 'all five steps', at('S45', 3)],
   ];
   const rows: TORow[] = real.map(([a, b, t], i) => (i < 2 && f >= q && f < t ? {label: '', cells: ['?', '?'], at: q} : {label: '', cells: [a, b], at: t}));
   const g = toGeom({x, y, cols, rowH: 104, headH: 90});
-  const b2 = at('S46', 2);
-  const down = f >= b2 && f < at('S46', 3) ? Math.min(5, Math.floor(((f - b2) / Math.max(1, mid('S46', 2, 0.5) - b2)) * 5)) : -1;
+  // S45 b3 follows the voice (G7 v2 #2): row 6 as it arrives ("case studies and practice interviews"), row 1 at @0.5
+  // ("learn how it works first"), back to row 6 at @0.8 ("then practise"), until the scene ends
+  const down = pick<number>(f, [[at('S45', 3), mid('S45', 3, 0.5), 5], [mid('S45', 3, 0.5), mid('S45', 3, 0.8), 0], [mid('S45', 3, 0.8), at('S47', 0), 5]]) ?? -1;
   return (
     <div style={{position: 'absolute', inset: 0, opacity: o}}>
       <TradeOff f={f} x={x} y={y} cols={cols} rowH={104} headH={90} frameAt={T.to2[0]} frameH={g.height(6)} cellSize={36}
@@ -917,9 +1000,11 @@ export const E01: React.FC = () => {
   return (
     <Desk>
       {!timing.provisional && !timing.stub ? <Audio src={staticFile('lessons/E01/voice.wav')} /> : null}
+      <Hook f={f} />
       <SD1 f={f} />
       <Engineers f={f} />
       <TradeOff1 f={f} />
+      <FiveSteps f={f} />
       <PageLab f={f} />
       <TreeFull f={f} />
       <Requests f={f} />

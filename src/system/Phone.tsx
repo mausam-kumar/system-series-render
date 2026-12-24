@@ -14,7 +14,9 @@ export const CSS_W = 390;
 export const ADDR_H = 70;
 const BEZEL = 14;
 
-export type Band = {y0: number; y1: number; x0?: number; x1?: number} | 'address';
+/** A band on the page (CSS px), on the whole address bar, or on characters [a, b) of the address text (host + path). */
+export type Band = {y0: number; y1: number; x0?: number; x1?: number} | 'address' | {chars: [number, number]};
+const ADDR_CHW = 30 * 0.6, ADDR_X = 14 + 20; // the address text: 30 px mono, from the bar's inner padding
 export type PhoneProps = {
   x: number; y: number; w: number; // screen width of the page (px); scale = w / 390
   cropTop?: number; cropH: number; // CSS px of the page shown
@@ -39,7 +41,8 @@ export const PhoneFrame: React.FC<PhoneProps> = ({x, y, w, cropTop = 0, cropH, s
   const ah = address ? ADDR_H : 0;
   const pageTop = BEZEL + ah;
   const bandRect = (b: Band): Rect =>
-    b === 'address' ? {x: BEZEL, y: BEZEL, w, h: ah} : {x: BEZEL + (b.x0 ?? 0) * s, y: pageTop + (b.y0 - cropTop) * s, w: ((b.x1 ?? CSS_W) - (b.x0 ?? 0)) * s, h: (b.y1 - b.y0) * s};
+    b === 'address' ? {x: BEZEL, y: BEZEL, w, h: ah} :
+    'chars' in b ? {x: BEZEL + ADDR_X + b.chars[0] * ADDR_CHW, y: BEZEL + (ah - 50) / 2, w: (b.chars[1] - b.chars[0]) * ADDR_CHW, h: 50} : {x: BEZEL + (b.x0 ?? 0) * s, y: pageTop + (b.y0 - cropTop) * s, w: ((b.x1 ?? CSS_W) - (b.x0 ?? 0)) * s, h: (b.y1 - b.y0) * s};
   const size = phoneSize(w, cropH, !!address);
   return (
     <div style={{position: 'absolute', left: x, top: y, width: size.w, height: size.h, opacity: o}}>
@@ -66,7 +69,8 @@ export const PhoneFrame: React.FC<PhoneProps> = ({x, y, w, cropTop = 0, cropH, s
       </div>
       {band ? (() => {
         const r = bandRect(band);
-        return <div style={{position: 'absolute', left: r.x - 6, top: r.y - 4, width: r.w + 12, height: r.h + 8, borderRadius: 12, background: BAND.bg, boxShadow: BAND.edge}} />;
+        const m = typeof band === 'object' && 'chars' in band ? 2 : 6; // a band on address characters hugs them: it must not cut the glyph either side (G7 v2 polish 1)
+        return <div style={{position: 'absolute', left: r.x - m, top: r.y - 4, width: r.w + 2 * m, height: r.h + 8, borderRadius: 12, background: BAND.bg, boxShadow: BAND.edge}} />;
       })() : null}
       {outline && outline.o > 0 ? (() => {
         const r = bandRect(outline.r);
@@ -109,3 +113,16 @@ export const CaptureCaption: React.FC<{x: number; y: number; w: number; text: st
   o > 0 ? <div style={{position: 'absolute', left: x, top: y, width: w, textAlign: 'center', opacity: o, fontFamily: FONT, fontSize: 36, fontWeight: 700, color: SYS.text}}>
     <span style={{padding: '4px 18px', borderRadius: 12, border: color ? `3px solid ${color}` : undefined}}>{text}</span></div> : null;
 export {on as captureOn};
+
+/** A crop of one part of a phone screenshot (CSS px box [x0, x1) × [y0, y1) of a 390-CSS-px-wide shot), at `s` screen px per CSS px,
+ * in a plain rounded frame. `partRect` gives a part's screen rectangle, so the lesson can point a line at it. */
+export type CropBox = {x0: number; x1: number; y0: number; y1: number};
+export const cropPartRect = (x: number, y: number, s: number, box: CropBox, part: CropBox): Rect =>
+  ({x: x + (part.x0 - box.x0) * s, y: y + (part.y0 - box.y0) * s, w: (part.x1 - part.x0) * s, h: (part.y1 - part.y0) * s});
+export const CaptureCrop: React.FC<{x: number; y: number; s: number; src: string; box: CropBox; o: number}> = ({x, y, s, src, box, o}) =>
+  o > 0 ? (
+    <div style={{position: 'absolute', left: x, top: y, width: (box.x1 - box.x0) * s, height: (box.y1 - box.y0) * s, opacity: o, overflow: 'hidden', borderRadius: 18,
+      border: '2px solid rgba(255,255,255,0.18)', boxShadow: '0 30px 80px rgba(0,0,0,0.5)', background: '#0F1626'}}>
+      <Img src={src} style={{position: 'absolute', left: -box.x0 * s, top: -box.y0 * s, width: CSS_W * s}} />
+    </div>
+  ) : null;
