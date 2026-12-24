@@ -47,7 +47,7 @@ export const StateMap: React.FC<SMProps> = ({f, x, top, w = 1240, rows, frameAt,
         const ro = on(f, r.at);
         if (ro <= 0) return null;
         const rr = smRowRect(x, top, w, i);
-        const hi = focus === r.id || focus === `owner:${r.owner}`;
+        const hi = focus === r.id; // 'owner:<x>' is one ring around the group (below)
         const pp = pulseRow && pulseRow.id === r.id ? pulse(f, pulseRow.at) : 0;
         return (
           <div key={r.id} style={{position: 'absolute', left: rr.x, top: rr.y, width: rr.w, height: rr.h, opacity: ro, transform: `translateY(${(1 - ro) * 10}px)`,
@@ -59,6 +59,12 @@ export const StateMap: React.FC<SMProps> = ({f, x, top, w = 1240, rows, frameAt,
           </div>
         );
       })}
+      {focus && focus.startsWith('owner:') ? (() => {
+        const idx = rows.map((r, i) => (r.owner === focus.slice(6) && on(f, r.at) > 0 ? i : -1)).filter((i) => i >= 0);
+        if (!idx.length) return null;
+        const a = smRowRect(x, top, w, idx[0]), b = smRowRect(x, top, w, idx[idx.length - 1]);
+        return <div style={{position: 'absolute', left: a.x + 14, top: a.y + 8, width: a.w - 28, height: b.y + b.h - a.y - 16, borderRadius: 16, boxShadow: FOCUS_RING}} />;
+      })() : null}
     </div>
   );
 };

@@ -51,7 +51,8 @@ export const stripRect = (n: number): Rect => {
 export const BoardStrip: React.FC<{f: number; items: StripItem[]; focus?: 'all' | number | null; pulseAt?: number; o?: number}> = ({f, items, focus = null, pulseAt, o = 1}) => {
   if (o <= 0) return null;
   const pp = pulse(f, pulseAt);
-  const a = stripRect(1), b = stripRect(5);
+  const shown = items.filter((it) => f >= it.at).map((it) => it.n);
+  const a = stripRect(1), b = stripRect(Math.max(1, ...shown)); // the ring spans the titles on screen only
   return (
     <div style={{position: 'absolute', left: 0, top: 0, opacity: o}}>
       {items.map((it) => {

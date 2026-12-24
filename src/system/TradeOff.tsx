@@ -41,7 +41,7 @@ export const TradeOff: React.FC<TOProps> = (p) => {
         const r = g.head(c);
         const gr = grey(c);
         const color = h.color ? mix(h.color, LANE.idle, gr) : 'rgba(255,255,255,0.5)';
-        const hi = focus === `head:${c}` || focus === 'heads';
+        const hi = focus === `head:${c}`;
         return (
           <div key={k} style={{position: 'absolute', ...pos(r), display: 'flex', alignItems: 'center', justifyContent: 'center', opacity: on(f, h.at)}}>
             <div style={{fontFamily: FONT, fontSize: 40, fontWeight: 700, color: gr > 0.5 ? SYS.dim : SYS.text, padding: '6px 26px', borderRadius: 14, border: `4px solid ${color}`, background: h.color ? `${color}1F` : 'transparent',
@@ -68,8 +68,9 @@ export const TradeOff: React.FC<TOProps> = (p) => {
               return (
                 <div key={k} style={{position: 'absolute', ...pos(cr), display: 'flex', alignItems: 'center', justifyContent: 'center', opacity: co}}>
                   <span style={{fontFamily: FONT, fontSize: cellSize, fontWeight: 600, color: grey(c) > 0.5 ? SYS.dim : SYS.text, padding: '4px 16px', borderRadius: 12,
-                    boxShadow: hi || pp > 0 ? FOCUS_RING : undefined, opacity: grey(c) > 0.5 ? 0.7 : 1, whiteSpace: 'nowrap'}}>{t}</span>
-                  {pp > 0 ? <span style={{position: 'absolute', inset: 6, borderRadius: 14, boxShadow: FOCUS_RING, opacity: pp}} /> : null}
+                    boxShadow: hi ? FOCUS_RING : undefined, opacity: grey(c) > 0.5 ? 0.7 : 1, whiteSpace: 'nowrap',
+                    // a pulse is not a focus: the text grows and brightens once (no second ring)
+                    transform: pp > 0 ? `scale(${1 + 0.14 * pp})` : undefined, textShadow: pp > 0 ? `0 0 ${18 * pp}px rgba(255,255,255,${0.85 * pp})` : undefined}}>{t}</span>
                 </div>
               );
             })}
@@ -77,6 +78,10 @@ export const TradeOff: React.FC<TOProps> = (p) => {
           </React.Fragment>
         );
       })}
+      {focus === 'heads' && heads.length ? (() => {
+        const a = g.head(1), b = g.head(heads.length);
+        return <div style={{position: 'absolute', left: a.x + 8, top: a.y + 4, width: b.x + b.w - a.x - 16, height: g.headH - 8, borderRadius: 18, boxShadow: FOCUS_RING}} />;
+      })() : null}
       {heads.map((_, k) => {
         const c = k + 1;
         if (!colFocus(c)) return null;

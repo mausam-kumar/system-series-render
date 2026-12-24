@@ -5,7 +5,7 @@
  * lines, or an outline round a few characters of one line.
  */
 import React from 'react';
-import {FONT, MONO, SYS} from './tokens';
+import {FONT, MONO, SYS, BAND} from './tokens';
 
 const SIZE = 30, LH = 46, CHW = SIZE * 0.6;
 const K = {kw: '#C586C0', str: '#CE9178', fn: '#DCDCAA', text: '#D4D4D4', num: '#B5CEA8', punct: '#9AA3B5'};
@@ -45,10 +45,10 @@ export const CodePanel: React.FC<{f: number; x: number; y: number; w: number; fi
           const dim = focus && !inBand && !area;
           let acc = 0;
           return (
-            <div key={i} style={{height: LH, lineHeight: `${LH}px`, display: 'flex', position: 'relative', background: inBand ? 'rgba(79,140,255,0.20)' : undefined, boxShadow: inBand ? 'inset 6px 0 0 #4F8CFF' : undefined}}>
+            <div key={i} style={{height: LH, lineHeight: `${LH}px`, display: 'flex', position: 'relative', background: inBand ? BAND.bg : undefined, boxShadow: inBand ? `inset 6px 0 0 ${BAND.bar}` : undefined}}>
               <span style={{width: gutter, flex: 'none', textAlign: 'right', paddingRight: 30, boxSizing: 'border-box', color: inBand ? '#C6CAD3' : '#6E7681', opacity: dim ? 0.5 : 1}}>{n}</span>
               <span style={{position: 'relative', whiteSpace: 'pre', opacity: dim ? 0.45 : 1}}>
-                {area ? <span style={{position: 'absolute', left: area.from * CHW - 6, width: (area.to - area.from) * CHW + 12, top: 2, bottom: 2, borderRadius: 8, border: '3px solid #4F8CFF', background: 'rgba(79,140,255,0.20)', boxSizing: 'border-box'}} /> : null}
+                {area ? <span style={{position: 'absolute', left: area.from * CHW - 6, width: (area.to - area.from) * CHW + 12, top: 2, bottom: 2, borderRadius: 8, border: `3px solid ${BAND.bar}`, background: BAND.bg, boxSizing: 'border-box'}} /> : null}
                 <span style={{position: 'relative'}}>
                   {tokens(ln).map((tk, k) => {
                     const a = acc;

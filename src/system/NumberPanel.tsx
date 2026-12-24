@@ -5,7 +5,7 @@
  */
 import React from 'react';
 import {interpolate} from 'remotion';
-import {FONT, SYS} from './tokens';
+import {FONT, SYS, BAND} from './tokens';
 
 const CL = {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'} as const;
 
@@ -49,10 +49,11 @@ export const CountPanel: React.FC<{f: number; x: number; y: number; w: number; r
   const tp = totalPulse === undefined ? 0 : interpolate(f, [totalPulse, totalPulse + 8, totalPulse + 24], [0, 1, 0], CL);
   const line = (key: string, caption: string, value: number | string, at: number, bold: boolean, hi: boolean, extra = 0) => (
     <div key={key} style={{height: COUNT_ROW, display: 'flex', alignItems: 'center', padding: '0 34px', opacity: interpolate(f, [at, at + 15], [0, 1], CL), borderRadius: 16,
-      background: hi ? 'rgba(79,140,255,0.20)' : undefined, boxShadow: extra > 0 ? `0 0 0 6px rgba(255,255,255,${extra}), 0 0 34px 10px rgba(255,255,255,${0.35 * extra})` : hi ? 'inset 6px 0 0 #4F8CFF' : undefined,
+      background: hi ? BAND.bg : undefined, boxShadow: hi ? `inset 6px 0 0 ${BAND.bar}` : undefined, // neutral band; a pulse is the number growing once, not a second ring
       borderTop: bold ? '2px solid rgba(255,255,255,0.18)' : undefined}}>
       <span style={{fontFamily: FONT, fontSize: SYS.caption + 4, fontWeight: bold ? 700 : 600, color: bold ? SYS.text : SYS.dim}}>{caption}</span>
-      <span style={{marginLeft: 'auto', fontFamily: FONT, fontSize: 64, fontWeight: 800, color: SYS.text, fontVariantNumeric: 'tabular-nums'}}>{value}</span>
+      <span style={{marginLeft: 'auto', fontFamily: FONT, fontSize: 64, fontWeight: 800, color: SYS.text, fontVariantNumeric: 'tabular-nums',
+        transform: extra > 0 ? `scale(${1 + 0.18 * extra})` : undefined, textShadow: extra > 0 ? `0 0 ${20 * extra}px rgba(255,255,255,${0.85 * extra})` : undefined}}>{value}</span>
     </div>
   );
   return (

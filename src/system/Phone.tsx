@@ -7,7 +7,7 @@
  */
 import React from 'react';
 import {Img} from 'remotion';
-import {FONT, MONO, LANE, SYS} from './tokens';
+import {FONT, MONO, LANE, SYS, BAND} from './tokens';
 import {Rect, on} from './parts';
 
 export const CSS_W = 390;
@@ -22,7 +22,7 @@ export type PhoneProps = {
   address?: {host: string; path: string} | null;
   band?: Band | null;
   outline?: {r: {y0: number; y1: number; x0: number; x1: number}; color: string; o: number} | null; // a coloured outline on a page part (e.g. red = discarded)
-  title?: string; titleFocus?: boolean; // a name above the frame (≥ 34 px)
+  title?: string; titleFocus?: boolean; titlePulse?: number; // titlePulse 0–1: the name grows and brightens once, with no outline // a name above the frame (≥ 34 px)
   o?: number; dim?: number;
   children?: (s: number) => React.ReactNode; // a kit-drawn page instead of (or over) the screenshot, in CSS px × s
   srcB?: {src: string; o: number}; // a second shot cross-fading over the first
@@ -33,7 +33,7 @@ export const phoneSize = (w: number, cropH: number, address: boolean) => {
   return {s, w: w + BEZEL * 2, h: cropH * s + (address ? ADDR_H : 0) + BEZEL * 2};
 };
 
-export const PhoneFrame: React.FC<PhoneProps> = ({x, y, w, cropTop = 0, cropH, src, address, band, outline, title, titleFocus, o = 1, dim = 0, children, srcB}) => {
+export const PhoneFrame: React.FC<PhoneProps> = ({x, y, w, cropTop = 0, cropH, src, address, band, outline, title, titleFocus, titlePulse = 0, o = 1, dim = 0, children, srcB}) => {
   if (o <= 0) return null;
   const s = w / CSS_W;
   const ah = address ? ADDR_H : 0;
@@ -45,7 +45,8 @@ export const PhoneFrame: React.FC<PhoneProps> = ({x, y, w, cropTop = 0, cropH, s
     <div style={{position: 'absolute', left: x, top: y, width: size.w, height: size.h, opacity: o}}>
       {title ? (
         <div style={{position: 'absolute', left: 0, right: 0, top: -62, textAlign: 'center', fontFamily: FONT, fontSize: 38, fontWeight: 700, color: SYS.text}}>
-          <span style={{padding: '2px 14px', borderRadius: 10, background: titleFocus ? 'rgba(79,140,255,0.25)' : undefined}}>{title}</span>
+          <span style={{padding: '2px 14px', borderRadius: 10, background: titleFocus ? 'rgba(255,255,255,0.16)' : undefined, boxShadow: titleFocus ? BAND.edge : undefined, display: 'inline-block',
+            transform: titlePulse > 0 ? `scale(${1 + 0.08 * titlePulse})` : undefined, textShadow: titlePulse > 0 ? `0 0 ${18 * titlePulse}px rgba(255,255,255,${0.85 * titlePulse})` : undefined}}>{title}</span>
         </div>
       ) : null}
       <div style={{position: 'absolute', inset: 0, borderRadius: 34, background: '#1A1D24', border: '2px solid rgba(255,255,255,0.18)', boxShadow: '0 30px 80px rgba(0,0,0,0.5)'}} />
@@ -65,7 +66,7 @@ export const PhoneFrame: React.FC<PhoneProps> = ({x, y, w, cropTop = 0, cropH, s
       </div>
       {band ? (() => {
         const r = bandRect(band);
-        return <div style={{position: 'absolute', left: r.x - 6, top: r.y - 4, width: r.w + 12, height: r.h + 8, borderRadius: 12, background: 'rgba(79,140,255,0.22)', boxShadow: `inset 0 0 0 4px ${LANE.server}`}} />;
+        return <div style={{position: 'absolute', left: r.x - 6, top: r.y - 4, width: r.w + 12, height: r.h + 8, borderRadius: 12, background: BAND.bg, boxShadow: BAND.edge}} />;
       })() : null}
       {outline && outline.o > 0 ? (() => {
         const r = bandRect(outline.r);
@@ -89,14 +90,15 @@ export const PhoneOutline: React.FC<{x: number; y: number; w: number; h: number;
 // the lab page's own CSS sizes (px in the page, multiplied by the frame's scale; ≥ 16 px on screen at s ≥ 1.07)
 const PAGE = {heading: 20, chip: 15, chipH: 30, headH: 52, pad: 16};
 /** A page part redrawn by the kit from captured text only (no screenshot was saved): heading + day chips. */
-export const DrawnHeading: React.FC<{s: number; heading: string; days: string[]; active: string; activeOutline?: {color: string; o: number} | null}> = ({s, heading, days, active, activeOutline}) => (
+export const DrawnHeading: React.FC<{s: number; heading: string; days: string[]; active: string; activeOutline?: {color: string; o: number} | null; focusDay?: string | null /* the kit's band on that chip */}> = ({s, heading, days, active, activeOutline, focusDay}) => (
   <div style={{position: 'absolute', left: 0, top: 0, width: CSS_W * s, fontFamily: FONT}}>
     <div style={{height: PAGE.headH * s, display: 'flex', alignItems: 'center', padding: `0 ${PAGE.pad * s}px`, background: '#1B2333', fontSize: PAGE.heading * s, fontWeight: 700, color: '#E8ECF4'}}>{heading}</div>
     <div style={{display: 'flex', gap: 8 * s, padding: `${12 * s}px ${PAGE.pad * s}px`}}>
       {days.map((d) => (
         <div key={d} style={{height: PAGE.chipH * s, padding: `0 ${14 * s}px`, borderRadius: 15 * s, display: 'flex', alignItems: 'center', fontSize: PAGE.chip * s,
           background: d === active ? '#E8ECF4' : 'transparent', color: d === active ? '#111827' : '#E8ECF4', border: `${1.5 * s}px solid rgba(232,236,244,0.45)`,
-          boxShadow: d === active && activeOutline && activeOutline.o > 0 ? `0 0 0 ${6}px ${activeOutline.color}` : undefined}}>{d}</div>
+          boxShadow: d === active && activeOutline && activeOutline.o > 0 ? `0 0 0 ${6}px ${activeOutline.color}` : undefined, position: 'relative'}}>{d}
+          {focusDay === d ? <div style={{position: 'absolute', left: -8, right: -8, top: -6, bottom: -6, borderRadius: 18 * s, background: BAND.bg, boxShadow: BAND.edge}} /> : null}</div>
       ))}
     </div>
   </div>

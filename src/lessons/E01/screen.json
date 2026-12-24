@@ -1,0 +1,725 @@
+{
+ "lesson": "E01",
+ "series_line": "System series · Episode 1",
+ "title": "What frontend system design is, and the five-step answer",
+ "points": [
+  "What frontend system design is",
+  "How to take a page apart",
+  "The five-step answer"
+ ],
+ "scenes": [
+  {
+   "id": "S01",
+   "screens": [
+    "[LAYOUT title] Title card (kit TitleCard): \"System series · Episode 1\", the title \"What frontend system design is, and the five-step answer\", then \"In this video you'll learn:\".",
+    "Point 1 appears on \"First\": \"What frontend system design is\".",
+    "Point 2 appears: \"How to take a page apart\".",
+    "Point 3 appears: \"The five-step answer\".",
+    "[LAYOUT card] The prerequisites card (≥ 48 px), on screen for this beat only (≤ 6 s), never read aloud: \"Before you start: HTML, CSS, JavaScript, basic React\"."
+   ],
+   "pause": [
+    false,
+    false,
+    false,
+    false,
+    false
+   ]
+  },
+  {
+   "id": "S02",
+   "screens": [
+    "[LAYOUT diagram] [SD1 REQUEST-PATH] The prerequisites card cross-fades into Part 1: your phone (green box \"Your phone\", sub \"movie listing\"), centred on the left.",
+    "Focus (6 px white glow) on the phone box.",
+    "Inside the phone box an empty frame, then grey poster blocks fill in one after another (schematic, no time implied, no label) [ACT @0.6 the poster blocks fill in].",
+    "[PLANT PL-a] Focus (6 px white glow) on the phone box."
+   ],
+   "pause": [
+    false,
+    false,
+    false,
+    false
+   ]
+  },
+  {
+   "id": "S03",
+   "screens": [
+    "[SHOW] Part 2: the server (blue box \"Server\") on the right; the request arrow; the amber request dot moves along it [ACT @0.6 the dot reaches the server].",
+    "Part 3: the answer arrow; a blue answer dot travels back to the phone [ACT @0.6 the dot reaches the phone].",
+    "[WHY] Focus on the two arrows.",
+    "Two small option pairs appear beside the arrows, one per sentence: \"all at once · bit by bit\", then \"keep a copy · ask again\" [ACT @0.5 the second pair appears].",
+    "Three cost tags appear under the phone, one per item: \"time\", \"data\", \"phone work\" [ACT @0.5 the second tag] [ACT @0.8 the third tag]."
+   ],
+   "pause": [
+    false,
+    false,
+    false,
+    false,
+    false
+   ]
+  },
+  {
+   "id": "S04",
+   "screens": [
+    "[TERM trade-off] Focus on the cost tags.",
+    "[TERM system design] Focus widens to the whole diagram (phone, arrows, server).",
+    "Focus off; the diagram is still [ACT @0.5 the option pairs pulse once].",
+    "[RULE] Focus on the option pairs."
+   ],
+   "pause": [
+    false,
+    false,
+    false,
+    false
+   ]
+  },
+  {
+   "id": "S05",
+   "screens": [
+    "Focus moves between the two option pairs [ACT @0.5 focus on the second pair].",
+    "[TERM API] Part 4: the name \"API\" appears on the arrows; focus on it. [SOURCE] One-beat overlay, upper middle: \"The API can be seen as a simple contract\" · \"MDN · Glossary: API\".",
+    "Focus stays on \"API\"; the request dot and the answer dot run once more [ACT @0.5 the answer dot returns]."
+   ],
+   "pause": [
+    false,
+    false,
+    false
+   ]
+  },
+  {
+   "id": "S06",
+   "screens": [
+    "SD1 slides up and dims to grey; two engineer outlines appear under it, one labelled \"backend\", one \"frontend\" (≤ 3 words each).",
+    "[Q] The backend outline gets a small server-and-database sketch; the frontend outline stays empty, with a \"?\".",
+    "The only label: \"⏸ Pause and think\"; nothing new is revealed · hold 1.5s"
+   ],
+   "pause": [
+    false,
+    false,
+    true
+   ]
+  },
+  {
+   "id": "S07",
+   "screens": [
+    "[SHOW] [SD10 TRADE-OFF] SD1 and the outlines fade; the table frame appears with two column heads, \"backend\" (blue) and \"frontend\" (green).",
+    "Row 1, \"main parts\": \"servers\" · \"components\".",
+    "Row 2, \"where it runs\": \"web server\" · \"your browser\". [SOURCE] One-beat overlay, right third: \"run inside a web browser\" / \"run on a web server\" · \"MDN · Introduction to the server side\".",
+    "Row 3, \"what runs out\": \"capacity\" · \"processor · signal\".",
+    "Row 4, \"the data\": \"the original\" · \"a copy\"."
+   ],
+   "pause": [
+    false,
+    false,
+    false,
+    false,
+    false
+   ]
+  },
+  {
+   "id": "S08",
+   "screens": [
+    "Row 5, \"failure\": \"server down\" · \"signal drops\".",
+    "[TERM frontend system design] Focus on the frontend column.",
+    "[WHY] Focus stays on the frontend column [ACT @0.5 rows 3 and 5 of the frontend column pulse once]."
+   ],
+   "pause": [
+    false,
+    false,
+    false
+   ]
+  },
+  {
+   "id": "S09",
+   "screens": [
+    "Under the frontend column, an empty list \"draws\" appears.",
+    "List items \"pieces\", \"data\" [ACT @0.5 the second item].",
+    "List items \"requests\", \"waiting\" [ACT @0.5 the second item].",
+    "List items \"failure\", \"keyboard\", \"speed\" [ACT @0.35 \"keyboard\"] [ACT @0.7 \"speed\"]."
+   ],
+   "pause": [
+    false,
+    false,
+    false,
+    false
+   ]
+  },
+  {
+   "id": "S10",
+   "screens": [
+    "A thin \"API\" bar appears between the two column heads; focus on it.",
+    "Focus off; the table is still [ACT @0.5 row 1's \"components\" pulses once]."
+   ],
+   "pause": [
+    false,
+    false
+   ]
+  },
+  {
+   "id": "S11",
+   "screens": [
+    "[RULE] Focus on the frontend column, then on the \"API\" bar [ACT @0.6 focus moves to the API bar].",
+    "[MISTAKE] The backend column dims to grey (inactive) while the frontend column stays lit.",
+    "[PLANT PL-c] Focus off; the backend column stays grey."
+   ],
+   "pause": [
+    false,
+    false,
+    false
+   ]
+  },
+  {
+   "id": "S12",
+   "screens": [
+    "Below the table, a divider and a small sketch of five stars appear (no colour meaning, white outline).",
+    "[Q] A \"?\" appears beside the star sketch (a spoken question, answered at once: no pause prompt, so the count stays in range on the voiced timing)."
+   ],
+   "pause": [
+    false,
+    false
+   ]
+  },
+  {
+   "id": "S13",
+   "screens": [
+    "[SHOW] The same SD10 grows a second block of rows below the divider, with two new column heads: \"application\" · \"component\".",
+    "[TERM application question] Row: \"example\": \"movie listing\" · (empty).",
+    "[TERM component question] The same row fills: \"star rating\"; the star sketch moves into it.",
+    "Row \"goes deep on\": \"data · network · states\" · \"props · keyboard · edge cases\" [ACT @0.5 the component cell fills]."
+   ],
+   "pause": [
+    false,
+    false,
+    false,
+    false
+   ]
+  },
+  {
+   "id": "S14",
+   "screens": [
+    "[WHY] Focus on the component column.",
+    "Two small question tags appear beside the star sketch: \"half a star?\", \"keyboard?\" [ACT @0.6 the second tag].",
+    "The star sketch gets a small tag \"next episode\" (≤ 3 words).",
+    "[RULE] Focus on the two new column heads."
+   ],
+   "pause": [
+    false,
+    false,
+    false,
+    false
+   ]
+  },
+  {
+   "id": "S15",
+   "screens": [
+    "Focus off; the table fades to the empty diagram desk.",
+    "[LAYOUT lab] [LABEL Traced · local lab server (no CDN)] The real screenshot `captures/page.png` (phone size, cropped to the content column, body text ≥ 16 px) cross-fades in, as the question of what it's made of is asked (moved one beat earlier after the voiced-timing lint: the next layout change, S16 b1, must be ≥ 20 s later). [DATA captures/requests.json#meta.viewport]",
+    "Focus band on the whole screenshot (it names what is already on screen).",
+    "Focus band on the header row of the screenshot.",
+    "Focus band moves to the first two movie cards [ACT @0.5 focus band moves to the filter row]."
+   ],
+   "pause": [
+    false,
+    false,
+    false,
+    false,
+    false
+   ]
+  },
+  {
+   "id": "S16",
+   "screens": [
+    "[Q] The screenshot stays; focus off.",
+    "[LAYOUT diagram] [/LABEL] [SD6 COMPONENT-TREE] [SHOW] Root node \"ListingPage\", then node \"Header\" (green, sub \"heading, city\").",
+    "Node \"FilterBar\" (sub \"day, language, cinema\").",
+    "Group: \"ShowList\" → \"MovieCard\" → \"ShowtimeButton\" (one group, one beat) [ACT @0.5 MovieCard and ShowtimeButton appear].",
+    "Node \"StatusArea\". Six groups in all; the tree re-centres."
+   ],
+   "pause": [
+    false,
+    false,
+    false,
+    false,
+    false
+   ]
+  },
+  {
+   "id": "S17",
+   "screens": [
+    "[TERM component tree] Focus on the root and its lines. [SOURCE] One-beat overlay, upper middle: \"Break the UI into a component hierarchy\" · \"react.dev · Thinking in React\".",
+    "[WHY] Focus on MovieCard.",
+    "Focus moves to the lines between the nodes [ACT @0.5 the lines pulse once].",
+    "The tree briefly shows two ghost versions, one node and twelve nodes, then returns (schematic) [ACT @0.5 the twelve-node ghost].",
+    "[RULE] Focus off."
+   ],
+   "pause": [
+    false,
+    false,
+    false,
+    false,
+    false
+   ]
+  },
+  {
+   "id": "S18",
+   "screens": [
+    "[PLANT PL-b] Focus on FilterBar's \"day\" sub-name [ACT @0.6 focus holds].",
+    "Focus off; the tree is still [ACT @0.5 the tree re-centres slightly left to make room].",
+    "[Q] A \"?\" appears beside the root node.",
+    "The only label: \"⏸ Pause and think\"; nothing new is revealed · hold 1.5s"
+   ],
+   "pause": [
+    false,
+    false,
+    false,
+    true
+   ]
+  },
+  {
+   "id": "S19",
+   "screens": [
+    "[LAYOUT lab] [SHOW] [LABEL Counted · local lab server · 5 runs] The kit-drawn request list (one row per request, columns name · type · status) from run 1 [DATA captures/requests.json#runs].",
+    "[PAYOFF PL-c] A count \"15\" appears at the list's top [DATA captures/requests.json#total] [ACT @0.6 the agree tick appears] [DATA captures/requests.json#agree].",
+    "[IGNORE] Focus band on the type column; the others dim.",
+    "Focus band on the document row, then the stylesheet and script rows [ACT @0.5 focus band moves to the script rows].",
+    "Focus band on the two fetch rows, then the image rows [ACT @0.5 focus band moves to the image rows]. [DATA captures/requests.json#byType]",
+    "Focus band moves down the document, stylesheet and script rows [ACT @0.5 focus band on the script rows]."
+   ],
+   "pause": [
+    false,
+    false,
+    false,
+    false,
+    false,
+    false
+   ]
+  },
+  {
+   "id": "S20",
+   "screens": [
+    "[LAYOUT split] [SD13 NUMBER-PANEL] SD6 on the left (60%); the number panel on the right with the counts by type (document · stylesheet · script · image · fetch) [DATA captures/requests.json#byType]. The Counted label stays.",
+    "[/LABEL] [LABEL Traced · local lab server (no CDN)] A line from the panel's fetch row to ShowList (from the initiator stack getShows ← loadShows ← ShowList) [DATA captures/requests.json#initiators].",
+    "A second line from the fetch row to FilterBar (getCinemas ← FilterBar) [DATA captures/requests.json#initiators].",
+    "[WHY] Focus on the fetch row's two lines.",
+    "Focus moves to ShowList [ACT @0.5 focus moves to FilterBar]."
+   ],
+   "pause": [
+    false,
+    false,
+    false,
+    false,
+    false
+   ]
+  },
+  {
+   "id": "S21",
+   "screens": [
+    "[/LABEL] [LABEL Counted · local lab server · 5 runs] The Counted label holds until S22. A dashed line from the panel's image row to MovieCard, drawn from the code (MovieCard's img line, components.js L42), not from the trace.",
+    "[RULE] Focus on the whole number panel.",
+    "[TERM Network tab] The shortcut is voice-only (no shortcut label: the Counted label is open).",
+    "[SOURCE] One-beat overlay, right third: \"To filter requests by resource type\" · \"Chrome DevTools · Network features reference\".",
+    "Focus on the panel's total [ACT @0.5 the total pulses once]."
+   ],
+   "pause": [
+    false,
+    false,
+    false,
+    false,
+    false
+   ]
+  },
+  {
+   "id": "S22",
+   "screens": [
+    "[LAYOUT diagram] [/LABEL] [SD7 STATE-MAP] [Q] The split clears; the table frame with columns \"data\" · \"owner\".",
+    "[SHOW] [TERM data owner] Focus on the \"owner\" column head.",
+    "Rows \"shows\" and \"cinemas\": owner \"server\" (blue).",
+    "Focus on the server rows; a small \"can go stale\" tag on the shows row.",
+    "Row \"loading / failed\": owner \"memory\" (green).",
+    "Row \"day, language\": owner \"URL\" (2 px white outline, unfilled, with its name)."
+   ],
+   "pause": [
+    false,
+    false,
+    false,
+    false,
+    false,
+    false
+   ]
+  },
+  {
+   "id": "S23",
+   "screens": [
+    "[TERM query string] Focus on the URL row. [SOURCE] One-beat overlay, upper middle: \"a search string, also called a query string\" · \"MDN · URL: search property\".",
+    "[LAYOUT lab] [LABEL Traced · local lab server (no CDN)] The kit's address bar (real captured text, \"/\") above a kit-drawn heading line \"Tomorrow's shows\" and the Tomorrow chip lit, both from captures/url-state.json#off.afterClick (no screenshot: the after-click shot was not saved). [DATA captures/url-state.json#off.afterClick]",
+    "Focus band on the address bar, which still reads \"/\" [ACT @0.5 focus band moves to the Tomorrow chip].",
+    "[PAYOFF PL-b] A second panel: address bar from the capture, screenshot `url-off-shared.png` (Today selected). [DATA captures/url-state.json#off.sharedLink.opened]",
+    "[WHY] Focus band on the Today chip of the second panel."
+   ],
+   "pause": [
+    false,
+    false,
+    false,
+    false,
+    false
+   ]
+  },
+  {
+   "id": "S24",
+   "screens": [
+    "Both panels refresh: address bar from the capture, then the page. [DATA captures/url-state.json#on.afterClick.href] Focus band on the address bar.",
+    "The second panel: address bar and `url-on-shared.png` (Tomorrow selected, \"Tomorrow's shows\"). [DATA captures/url-state.json#on.sharedLink.opened]",
+    "[WHY] Focus band on the second panel's address bar.",
+    "Focus band moves off the address bar to the page [ACT @0.5 focus band on the status area].",
+    "[MISTAKE] The broken pair from S23 returns small on the left, its Today chip outlined red (discarded) [ACT @0.5 the red outline appears].",
+    "[RULE] Focus off; the broken pair fades."
+   ],
+   "pause": [
+    false,
+    false,
+    false,
+    false,
+    false,
+    false
+   ]
+  },
+  {
+   "id": "S25",
+   "screens": [
+    "[LAYOUT diagram] [/LABEL] [OPTIONAL] The SD7 table returns (no new tag); \"Optional\" is the one label.",
+    "Row \"last city\": owner \"storage\" (2 px white outline with its name). [SOURCE] One-beat overlay, right third: \"the stored data is saved across browser sessions\" · \"MDN · Window: localStorage\".",
+    "Focus moves from the storage row to the URL row [ACT @0.5 focus back on the storage row].",
+    "Focus on the \"memory\" row [ACT @0.5 focus moves to the storage row]."
+   ],
+   "pause": [
+    false,
+    false,
+    false,
+    false
+   ]
+  },
+  {
+   "id": "S26",
+   "screens": [
+    "The table fades; a single request dot leaves a small phone outline and turns red halfway (schematic) [ACT @0.6 the dot turns red].",
+    "[Q] A \"?\" inside the phone outline.",
+    "The only label: \"⏸ Pause and think\"; nothing new is revealed · hold 1.5s"
+   ],
+   "pause": [
+    false,
+    false,
+    true
+   ]
+  },
+  {
+   "id": "S27",
+   "screens": [
+    "[SHOW] [SD9 STATE-MACHINE] The phone outline fades; the state frame appears, all states grey (not current).",
+    "State \"loading\" turns amber (in progress).",
+    "States \"ready\" (pink when reached), \"empty\" (grey until current), \"error\" (red), one per sentence [ACT @0.4 empty appears] [ACT @0.7 error appears].",
+    "The arrow \"retry\" from error back to loading; focus on it.",
+    "[TERM UI states] Focus widens to all four states."
+   ],
+   "pause": [
+    false,
+    false,
+    false,
+    false,
+    false
+   ]
+  },
+  {
+   "id": "S28",
+   "screens": [
+    "[LAYOUT lab] [LABEL Traced · local lab server (no CDN)] Four empty screenshot frames in a row, named \"slow\", \"empty\", \"error\", \"retry\".",
+    "Frame 1 fills: `state-loading.png`. [DATA captures/states.json#loading]",
+    "Frame 2 fills: `state-empty.png`. [DATA captures/states.json#empty.request]",
+    "Frame 3 fills: `state-error.png`, with the status \"500\" under it [DATA captures/states.json#error.request]. [SOURCE] One-beat overlay, upper middle: \"the server encountered an unexpected condition\" · \"MDN · 500 Internal Server Error\".",
+    "Frame 4 fills with `state-retry-loading.png`, then cross-fades to `state-ready.png` [ACT @0.6 the ready shot] [DATA captures/states.json#retry]."
+   ],
+   "pause": [
+    false,
+    false,
+    false,
+    false,
+    false
+   ]
+  },
+  {
+   "id": "S29",
+   "screens": [
+    "[WHY] Focus band on frames 1 and 3 [ACT @0.6 focus band moves to frame 3].",
+    "Focus band on frame 3's Retry button.",
+    "Focus band on frames 2 and 3 together.",
+    "Focus band on frame 2, then frame 3's Retry button [ACT @0.5 focus band moves to frame 3].",
+    "[RULE] Focus off; the four frames are still [ACT @0.5 each frame's name pulses once]."
+   ],
+   "pause": [
+    false,
+    false,
+    false,
+    false,
+    false
+   ]
+  },
+  {
+   "id": "S30",
+   "screens": [
+    "The four frames dim.",
+    "[LAYOUT diagram] [/LABEL] [SD12 DESIGN-BOARD] An empty board frame with five numbered slots (1–5), no names yet.",
+    "The prompt text \"design the movie listing\" appears at the board's top (at least 32 px).",
+    "[TERM five-step answer] The five slots light one after another [ACT @0.5 slot 3 lights] [ACT @0.8 slot 5 lights]."
+   ],
+   "pause": [
+    false,
+    false,
+    false,
+    false
+   ]
+  },
+  {
+   "id": "S31",
+   "screens": [
+    "[Q] Focus on slot 1.",
+    "The only label: \"⏸ Pause and think\"; nothing new is revealed · hold 1.5s"
+   ],
+   "pause": [
+    false,
+    true
+   ]
+  },
+  {
+   "id": "S32",
+   "screens": [
+    "[SHOW] [TERM scope] [PAYOFF PL-a] Panel 1 \"Scope\" opens full screen.",
+    "Two empty lists appear: \"must do\" and \"how well\".",
+    "\"must do\" fills, one item per clause [ACT @0.4 second item] [ACT @0.7 third item].",
+    "[TERM functional requirement] Focus on the \"must do\" list.",
+    "\"how well\" gets \"slow phone\", \"weak signal\".",
+    "\"how well\" gets \"keyboard\", \"screen reader\", \"languages\" [ACT @0.6 \"languages\" appears]."
+   ],
+   "pause": [
+    false,
+    false,
+    false,
+    false,
+    false,
+    false
+   ]
+  },
+  {
+   "id": "S33",
+   "screens": [
+    "[TERM non-functional requirement] Focus on the \"how well\" list. [SOURCE] One-beat overlay on the keyboard row: \"All functionality of the content is operable through a keyboard interface\" · \"W3C · WCAG 2.2, 2.1.1 Keyboard\".",
+    "[WHY] A border closes around both lists.",
+    "Three question tags appear beside the panel, one per question [ACT @0.4 second tag] [ACT @0.7 third tag].",
+    "Focus on the panel title.",
+    "[RULE] Focus off; the panel shrinks to its title."
+   ],
+   "pause": [
+    false,
+    false,
+    false,
+    false,
+    false
+   ]
+  },
+  {
+   "id": "S34",
+   "screens": [
+    "[SHOW] [TERM building blocks] For one beat the board shows the earlier title \"Scope\" only; then panel 2 \"Building blocks\" opens with the SD6 tree rebuilt, root first.",
+    "The tree's groups appear one per clause [ACT @0.4 the show list group] [ACT @0.8 the status area].",
+    "[WHY] Focus on the tree's root.",
+    "[RULE] Focus off."
+   ],
+   "pause": [
+    false,
+    false,
+    false,
+    false
+   ]
+  },
+  {
+   "id": "S35",
+   "screens": [
+    "[SHOW] For one beat the earlier titles (\"Scope\", \"Building blocks\"); then panel 3 \"Data\" with the SD7 owners, one row per item.",
+    "Rows: server (blue), URL (white outline), memory (green), one per sentence [ACT @0.4 the URL row] [ACT @0.75 the memory row].",
+    "[WHY] Focus on the URL row, then the server row [ACT @0.5 focus moves to the server row].",
+    "[RULE] Focus off."
+   ],
+   "pause": [
+    false,
+    false,
+    false,
+    false
+   ]
+  },
+  {
+   "id": "S36",
+   "screens": [
+    "[Q] For one beat the earlier titles; then panel 4 \"API\" opens, empty.",
+    "[SHOW] The request appears: \"GET /api/shows?day=…&lang=…\" (≥ 32 px).",
+    "Focus on \"GET\", then on the query string [ACT @0.6 focus moves to \"?day=…&lang=…\"].",
+    "[LAYOUT term] [LABEL Traced · local lab server (no CDN)] The terminal window arrives, prompt \"e01-listing $\"; the real command is typed: `curl -s 'localhost:8611/api/shows?day=today&lang=all'` (from captures/api-shows.json).",
+    "The real output appears [ACT @0.7 output appears] [DATA captures/api-shows.json#output]."
+   ],
+   "pause": [
+    false,
+    false,
+    false,
+    false,
+    false
+   ]
+  },
+  {
+   "id": "S37",
+   "screens": [
+    "[IGNORE] Focus band on `\"day\"`, then on the first show object [ACT @0.5 focus band moves to the first show].",
+    "[WHY] Focus band on the whole first show object.",
+    "Focus off the output; two small tags appear beside the terminal: \"0 shows\", \"500\" (from states.json) [ACT @0.6 the second tag].",
+    "[LAYOUT code] [/LABEL] [CODE lab/e01-listing/site/components.js#L38-L47] The code panel is typed at about 14 characters a second; focus band on L38."
+   ],
+   "pause": [
+    false,
+    false,
+    false,
+    false
+   ]
+  },
+  {
+   "id": "S38",
+   "screens": [
+    "Focus band on L38 (the function's props). [SOURCE] One-beat overlay, right third: \"Every parent component can pass some information to its child components by giving them props\" · \"react.dev · Passing props\".",
+    "Focus band on the first `h(` call in L41.",
+    "Focus band moves to L42 (the img line).",
+    "Focus band moves back to L38.",
+    "[RULE] Focus band moves to L41–L46 (what the card returns)."
+   ],
+   "pause": [
+    false,
+    false,
+    false,
+    false,
+    false
+   ]
+  },
+  {
+   "id": "S39",
+   "screens": [
+    "[LAYOUT diagram] [TERM deep dive] For one beat the earlier titles; then panel 5 \"Deep dives\" opens, empty.",
+    "[Q] Focus on the empty panel.",
+    "The only label: \"⏸ Pause and think\"; nothing new is revealed · hold 1.5s"
+   ],
+   "pause": [
+    false,
+    false,
+    true
+   ]
+  },
+  {
+   "id": "S40",
+   "screens": [
+    "[SHOW] Three empty candidate slots.",
+    "The candidates appear one per sentence: \"posters, slow network\", \"long list\", \"stale seats\" [ACT @0.4 second] [ACT @0.75 third].",
+    "\"posters\" and \"stale seats\" are chosen (focus); each gets a trade-off pair: \"fast · less data\", \"fresh · fewer requests\" [ACT @0.6 the second pair].",
+    "Focus on the posters pair, \"fast\" side.",
+    "Focus moves to the \"less data\" side."
+   ],
+   "pause": [
+    false,
+    false,
+    false,
+    false,
+    false
+   ]
+  },
+  {
+   "id": "S41",
+   "screens": [
+    "Focus on the seats pair [ACT @0.4 focus moves to \"fewer requests\"] [ACT @0.75 a small \"server pushes\" tag appears beside the pair].",
+    "[WHY] \"long list\" dims to grey.",
+    "A curved arrow from \"stale seats\" back to the small \"API\" title (schematic, no label)."
+   ],
+   "pause": [
+    false,
+    false,
+    false
+   ]
+  },
+  {
+   "id": "S42",
+   "screens": [
+    "[RULE] Focus on the two chosen candidates [ACT @0.7 focus moves to the five step titles].",
+    "[PLANT PL-d] Focus on the curved arrow."
+   ],
+   "pause": [
+    false,
+    false
+   ]
+  },
+  {
+   "id": "S43",
+   "screens": [
+    "[SD10 TRADE-OFF #2] The board fades to a small strip of the five titles at the top. A new two-column table (the second SD10 instance) with heads \"part of the series\" · \"trains\".",
+    "Focus on the \"Deep dives\" title in the strip."
+   ],
+   "pause": [
+    false,
+    false
+   ]
+  },
+  {
+   "id": "S44",
+   "screens": [
+    "[Q] Two empty first rows, marked \"?\".",
+    "The only label: \"⏸ Pause and think\"; nothing new is revealed · hold 1.5s"
+   ],
+   "pause": [
+    false,
+    true
+   ]
+  },
+  {
+   "id": "S45",
+   "screens": [
+    "[SHOW] [PAYOFF PL-d] Focus on the empty table.",
+    "Row 1: \"how pages load · E03–E09\" · \"Deep dives\".",
+    "Row 2: \"components and state · E10–E13\" · \"Building blocks, Data, API\".",
+    "Row 3: \"the component round · E14–E22\" · \"all five steps\".",
+    "Row 4: \"speed, copies, real-time · E23–E33\" · \"Deep dives\"."
+   ],
+   "pause": [
+    false,
+    false,
+    false,
+    false,
+    false
+   ]
+  },
+  {
+   "id": "S46",
+   "screens": [
+    "Row 5: \"security, scale · E34–E45\" · \"Scope, Deep dives\".",
+    "Row 6: \"case studies, practice · E46–E58\" · \"all five steps\".",
+    "[WHY] Focus moves down the rows [ACT @0.5 focus on row 6].",
+    "[RULE] Focus off."
+   ],
+   "pause": [
+    false,
+    false,
+    false,
+    false
+   ]
+  },
+  {
+   "id": "S47",
+   "screens": [
+    "[RECAP ← S08] [RECAP ← S17] [RECAP ← S20] [RECAP ← S24] [RECAP ← S28] [RECAP ← S32] The table stays; focus on the strip's five titles at the end [ACT @0.6 focus moves to the strip].",
+    "Focus off; the diagram stays to the end."
+   ],
+   "pause": [
+    false,
+    false
+   ]
+  }
+ ]
+}

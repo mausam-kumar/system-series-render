@@ -4,7 +4,7 @@
  * Focus = the soft band on rows (by type) or on the type column (the other columns dim).
  */
 import React from 'react';
-import {FONT, MONO, SYS} from './tokens';
+import {FONT, MONO, SYS, BAND} from './tokens';
 import {on, pulse} from './parts';
 
 export type ReqRow = {url: string; type: string; status: number};
@@ -30,16 +30,16 @@ export const RequestList: React.FC<{f: number; x: number; y: number; w: number; 
       <div style={{position: 'absolute', left: 0, top: top - y, width: w, borderRadius: 16, background: '#141821', border: '1px solid rgba(255,255,255,0.10)', overflow: 'hidden'}}>
         <div style={{height: HEAD, display: 'flex', alignItems: 'center', fontFamily: FONT, fontSize: 28, fontWeight: 700, color: SYS.dim, borderBottom: '1px solid rgba(255,255,255,0.10)'}}>
           {['name', 'type', 'status'].map((h, c) => <div key={h} style={{width: cols[c], paddingLeft: 26, boxSizing: 'border-box', opacity: colDim(c),
-            background: focusCol === 'type' && c === 1 ? 'rgba(79,140,255,0.20)' : undefined, height: '100%', display: 'flex', alignItems: 'center'}}>{h}</div>)}
+            background: focusCol === 'type' && c === 1 ? BAND.bg : undefined, height: '100%', display: 'flex', alignItems: 'center'}}>{h}</div>)}
         </div>
         {rows.map((r, i) => {
           const hi = focusTypes?.includes(r.type);
           return (
-            <div key={i} style={{height: ROW, display: 'flex', alignItems: 'center', fontSize: 28, background: hi ? 'rgba(79,140,255,0.20)' : undefined, boxShadow: hi ? 'inset 6px 0 0 #4F8CFF' : undefined,
+            <div key={i} style={{height: ROW, display: 'flex', alignItems: 'center', fontSize: 28, background: hi ? BAND.bg : undefined, boxShadow: hi ? `inset 6px 0 0 ${BAND.bar}` : undefined,
               opacity: focusTypes && !hi ? 0.5 : 1}}>
               <div style={{width: cols[0], paddingLeft: 26, boxSizing: 'border-box', fontFamily: MONO, color: '#D4D4D4', opacity: colDim(0), whiteSpace: 'nowrap', overflow: 'hidden'}}>{r.url}</div>
               <div style={{width: cols[1], paddingLeft: 26, boxSizing: 'border-box', fontFamily: FONT, color: SYS.text, opacity: colDim(1), height: '100%', display: 'flex', alignItems: 'center',
-                background: focusCol === 'type' ? 'rgba(79,140,255,0.20)' : undefined}}>{r.type}</div>
+                background: focusCol === 'type' ? BAND.bg : undefined}}>{r.type}</div>
               <div style={{width: cols[2], paddingLeft: 26, boxSizing: 'border-box', fontFamily: MONO, color: '#D4D4D4', opacity: colDim(2)}}>{r.status}</div>
             </div>
           );
