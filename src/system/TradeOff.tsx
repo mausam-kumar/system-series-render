@@ -11,7 +11,7 @@ import {Rect, on, pulse} from './parts';
 export type TORow = {label: string; cells: string[]; at?: number; cellAt?: (number | undefined)[]};
 export type TOHead = {text: string; color?: string; at?: number};
 export type TOProps = {f: number; x: number; y: number; cols: number[] /* [label, c1, c2, …] widths */; heads: TOHead[]; labelHead?: string;
-  rows: TORow[]; frameAt?: number; rowH?: number; headH?: number; focus?: string | null; greyCol?: {c: number; at: number};
+  rows: TORow[]; frameAt?: number; rowH?: number; headH?: number; headLift?: number /* px the head pills sit above the head row's centre (default 0; E02 G7 r3) */; focus?: string | null; greyCol?: {c: number; at: number};
   pulses?: {key: string; at: number}[]; o?: number; cellSize?: number; frameH?: number /* reserved height (final state) */};
 
 export const toGeom = (p: Pick<TOProps, 'x' | 'y' | 'cols' | 'rowH' | 'headH'>) => {
@@ -24,7 +24,7 @@ export const toGeom = (p: Pick<TOProps, 'x' | 'y' | 'cols' | 'rowH' | 'headH'>) 
 };
 
 export const TradeOff: React.FC<TOProps> = (p) => {
-  const {f, heads, rows, focus = null, greyCol, pulses = [], o = 1, cellSize = 34} = p;
+  const {f, heads, rows, focus = null, greyCol, pulses = [], o = 1, cellSize = 34, headLift = 0} = p;
   const g = toGeom(p);
   const fo = on(f, p.frameAt ?? heads[0]?.at);
   if (o <= 0 || fo <= 0) return null;
@@ -44,7 +44,7 @@ export const TradeOff: React.FC<TOProps> = (p) => {
         const hi = focus === `head:${c}`;
         return (
           <div key={k} style={{position: 'absolute', ...pos(r), display: 'flex', alignItems: 'center', justifyContent: 'center', opacity: on(f, h.at)}}>
-            <div style={{fontFamily: FONT, fontSize: 40, fontWeight: 700, color: gr > 0.5 ? SYS.dim : SYS.text, padding: '6px 26px', borderRadius: 14, border: `4px solid ${color}`, background: h.color ? `${color}1F` : 'transparent',
+            <div style={{position: 'relative', top: -headLift, fontFamily: FONT, fontSize: 40, fontWeight: 700, color: gr > 0.5 ? SYS.dim : SYS.text, padding: '6px 26px', borderRadius: 14, border: `4px solid ${color}`, background: h.color ? `${color}1F` : 'transparent',
               boxShadow: hi ? FOCUS_RING : undefined}}>{h.text}</div>
           </div>
         );

@@ -1,0 +1,610 @@
+{
+ "capturedAt": "2026-12-25T16:55:44.590Z",
+ "meta": {
+  "where": "local lab server (no CDN)",
+  "how": "Chrome over CDP",
+  "chrome": "Chrome/158.0.8127.110",
+  "protocol": "1.3",
+  "headless": false,
+  "headed": true,
+  "flags": [
+   "--remote-debugging-port=9354",
+   "--no-first-run",
+   "--no-default-browser-check",
+   "--disable-extensions",
+   "--disable-background-networking",
+   "--disable-component-update",
+   "--disable-sync",
+   "--disable-backgrounding-occluded-windows",
+   "--disable-renderer-backgrounding",
+   "--disable-background-timer-throttling",
+   "--window-size=1280,800",
+   "--window-position=40,40"
+  ],
+  "windowBounds": {
+   "left": 40,
+   "top": 40,
+   "width": 1280,
+   "height": 800,
+   "windowState": "normal"
+  },
+  "emulation": "none (no device-metrics override; a 390 px column in the window)",
+  "screen": {
+   "width": 1710,
+   "height": 1112,
+   "dpr": 2,
+   "inner": [
+    1280,
+    713
+   ]
+  },
+  "display": "Display Type: Built-in Liquid Retina Display · Resolution: 2560 x 1664 Retina · Main Display: Yes · Connection Type: Internal",
+  "gpu": {
+   "devices": [
+    "ANGLE (Apple, ANGLE Metal Renderer: Apple M4, Version 27.2.1 (Build 26B131))"
+   ],
+   "featureStatus": {
+    "2d_canvas": "enabled",
+    "direct_rendering_display_compositor": "disabled_off_ok",
+    "gpu_compositing": "enabled",
+    "multiple_raster_threads": "enabled_on",
+    "opengl": "enabled_on",
+    "rasterization": "enabled",
+    "skia_graphite": "enabled_on",
+    "trees_in_viz": "disabled_off",
+    "video_decode": "enabled",
+    "video_encode": "enabled",
+    "webgl": "enabled",
+    "webgpu": "enabled",
+    "webnn": "disabled_off"
+   }
+  },
+  "cpuThrottle": "4× (Emulation.setCPUThrottlingRate; slows the renderer main thread only)",
+  "network": "not throttled (nothing is fetched during a measured window)",
+  "runs": 5,
+  "inputs": {
+   "libraryRows": 200,
+   "queueRows": 300,
+   "slideMs": 400,
+   "slideCycles": 3,
+   "lyricsLines": 60000,
+   "tapArmMs": 1000,
+   "tapOffsetMs": 60
+  },
+  "traceCategories": [
+   "-*",
+   "devtools.timeline",
+   "disabled-by-default-devtools.timeline",
+   "disabled-by-default-devtools.timeline.frame",
+   "disabled-by-default-devtools.timeline.stack",
+   "blink.user_timing",
+   "blink.animations",
+   "blink.console",
+   "latencyInfo",
+   "loading",
+   "toplevel",
+   "v8.execute"
+  ],
+  "node": "v22.17.0",
+  "client": "this Mac (local lab)",
+  "startedAt": "2026-12-25T16:52:43.570Z"
+ },
+ "label": "Measured · local lab server · CPU 4× · median of 5 · headed Chrome",
+ "labelLongtask": "Traced · local lab server · CPU 4× · headed Chrome",
+ "method": "Event Timing (FORMAT §6.1 \"Input delay\", D20): first-input pointerdown processingStart − startTime; cross-checks: the event entry (durationThreshold 16) and the handler log performance.now() − e.timeStamp, within 8 ms",
+ "runs": [
+  {
+   "name": "tap-idle-1",
+   "longtask": 0,
+   "healthStart": {
+    "visibility": "visible",
+    "hasFocus": false,
+    "rafMedianMs": 16.7
+   },
+   "healthEnd": {
+    "visibility": "visible",
+    "hasFocus": true,
+    "rafMedianMs": 16.7
+   },
+   "firstInput": {
+    "name": "pointerdown",
+    "startTime": 1090.5999999046326,
+    "processingStart": 1091.1999998092651,
+    "processingEnd": 1091.6999998092651,
+    "duration": 0
+   },
+   "eventEntry": null,
+   "handlerDelay": 1.0999999046325684,
+   "longtasks": [],
+   "requestsAfterTap": 0,
+   "lyrics": null,
+   "inputDelay": 0.5999999046325684,
+   "crossCheck": {
+    "handler": true,
+    "event": "no event entry (under 16 ms)"
+   },
+   "attempt": 1
+  },
+  {
+   "name": "tap-idle-2",
+   "longtask": 0,
+   "healthStart": {
+    "visibility": "visible",
+    "hasFocus": false,
+    "rafMedianMs": 16.7
+   },
+   "healthEnd": {
+    "visibility": "visible",
+    "hasFocus": true,
+    "rafMedianMs": 16.7
+   },
+   "firstInput": {
+    "name": "pointerdown",
+    "startTime": 1085.4000000953674,
+    "processingStart": 1086.1000001430511,
+    "processingEnd": 1086.2000000476837,
+    "duration": 0
+   },
+   "eventEntry": null,
+   "handlerDelay": 0.7999999523162842,
+   "longtasks": [],
+   "requestsAfterTap": 0,
+   "lyrics": null,
+   "inputDelay": 0.7000000476837158,
+   "crossCheck": {
+    "handler": true,
+    "event": "no event entry (under 16 ms)"
+   },
+   "attempt": 1
+  },
+  {
+   "name": "tap-idle-3",
+   "longtask": 0,
+   "healthStart": {
+    "visibility": "visible",
+    "hasFocus": false,
+    "rafMedianMs": 16.7
+   },
+   "healthEnd": {
+    "visibility": "visible",
+    "hasFocus": true,
+    "rafMedianMs": 16.7
+   },
+   "firstInput": {
+    "name": "pointerdown",
+    "startTime": 1083.8999998569489,
+    "processingStart": 1084.5,
+    "processingEnd": 1084.5,
+    "duration": 0
+   },
+   "eventEntry": null,
+   "handlerDelay": 0.6000001430511475,
+   "longtasks": [],
+   "requestsAfterTap": 0,
+   "lyrics": null,
+   "inputDelay": 0.6000001430511475,
+   "crossCheck": {
+    "handler": true,
+    "event": "no event entry (under 16 ms)"
+   },
+   "attempt": 1
+  },
+  {
+   "name": "tap-idle-4",
+   "longtask": 0,
+   "healthStart": {
+    "visibility": "visible",
+    "hasFocus": false,
+    "rafMedianMs": 16.7
+   },
+   "healthEnd": {
+    "visibility": "visible",
+    "hasFocus": true,
+    "rafMedianMs": 16.7
+   },
+   "firstInput": {
+    "name": "pointerdown",
+    "startTime": 1086.0999999046326,
+    "processingStart": 1087.1999998092651,
+    "processingEnd": 1087.2999999523163,
+    "duration": 0
+   },
+   "eventEntry": null,
+   "handlerDelay": 1.2000000476837158,
+   "longtasks": [],
+   "requestsAfterTap": 0,
+   "lyrics": null,
+   "inputDelay": 1.0999999046325684,
+   "crossCheck": {
+    "handler": true,
+    "event": "no event entry (under 16 ms)"
+   },
+   "attempt": 1
+  },
+  {
+   "name": "tap-idle-5",
+   "longtask": 0,
+   "healthStart": {
+    "visibility": "visible",
+    "hasFocus": false,
+    "rafMedianMs": 16.7
+   },
+   "healthEnd": {
+    "visibility": "visible",
+    "hasFocus": true,
+    "rafMedianMs": 16.7
+   },
+   "firstInput": {
+    "name": "pointerdown",
+    "startTime": 1087.7000000476837,
+    "processingStart": 1088.7999999523163,
+    "processingEnd": 1088.7999999523163,
+    "duration": 0
+   },
+   "eventEntry": null,
+   "handlerDelay": 1.0999999046325684,
+   "longtasks": [],
+   "requestsAfterTap": 0,
+   "lyrics": null,
+   "inputDelay": 1.0999999046325684,
+   "crossCheck": {
+    "handler": true,
+    "event": "no event entry (under 16 ms)"
+   },
+   "attempt": 1
+  },
+  {
+   "name": "tap-busy-1",
+   "longtask": 1,
+   "healthStart": {
+    "visibility": "visible",
+    "hasFocus": false,
+    "rafMedianMs": 16.7
+   },
+   "healthEnd": {
+    "visibility": "visible",
+    "hasFocus": true,
+    "rafMedianMs": 16.7
+   },
+   "firstInput": {
+    "name": "pointerdown",
+    "startTime": 1088.2000000476837,
+    "processingStart": 1202.5999999046326,
+    "processingEnd": 1203.5,
+    "duration": 112
+   },
+   "eventEntry": {
+    "name": "pointerdown",
+    "startTime": 1088.2000000476837,
+    "processingStart": 1202.5999999046326,
+    "processingEnd": 1203.5,
+    "duration": 112
+   },
+   "handlerDelay": 115.29999995231628,
+   "longtasks": [
+    {
+     "startTime": 1031.2000000476837,
+     "duration": 170
+    }
+   ],
+   "requestsAfterTap": 0,
+   "lyrics": {
+    "start": 1031.2000000476837,
+    "end": 1201.7000000476837
+   },
+   "inputDelay": 114.39999985694885,
+   "processingStartAfterTaskEndMs": 0.8999998569488525,
+   "crossCheck": {
+    "handler": true,
+    "event": true
+   },
+   "tapInsideTask": true,
+   "tapOffsetIntoTaskMs": 57,
+   "attempt": 1
+  },
+  {
+   "name": "tap-busy-2",
+   "longtask": 1,
+   "healthStart": {
+    "visibility": "visible",
+    "hasFocus": false,
+    "rafMedianMs": 16.7
+   },
+   "healthEnd": {
+    "visibility": "visible",
+    "hasFocus": true,
+    "rafMedianMs": 16.7
+   },
+   "firstInput": {
+    "name": "pointerdown",
+    "startTime": 1088.9000000953674,
+    "processingStart": 1200.2000000476837,
+    "processingEnd": 1200.2999999523163,
+    "duration": 112
+   },
+   "eventEntry": {
+    "name": "pointerdown",
+    "startTime": 1088.9000000953674,
+    "processingStart": 1200.2000000476837,
+    "processingEnd": 1200.2999999523163,
+    "duration": 112
+   },
+   "handlerDelay": 111.29999995231628,
+   "longtasks": [
+    {
+     "startTime": 1031,
+     "duration": 168
+    }
+   ],
+   "requestsAfterTap": 0,
+   "lyrics": {
+    "start": 1031.0999999046326,
+    "end": 1198.5
+   },
+   "inputDelay": 111.29999995231628,
+   "processingStartAfterTaskEndMs": 1.7000000476837158,
+   "crossCheck": {
+    "handler": true,
+    "event": true
+   },
+   "tapInsideTask": true,
+   "tapOffsetIntoTaskMs": 57.80000019073486,
+   "attempt": 1
+  },
+  {
+   "name": "tap-busy-3",
+   "longtask": 1,
+   "healthStart": {
+    "visibility": "visible",
+    "hasFocus": false,
+    "rafMedianMs": 16.6
+   },
+   "healthEnd": {
+    "visibility": "visible",
+    "hasFocus": true,
+    "rafMedianMs": 16.6
+   },
+   "firstInput": {
+    "name": "pointerdown",
+    "startTime": 1089.2999999523163,
+    "processingStart": 1190.7000000476837,
+    "processingEnd": 1190.7999999523163,
+    "duration": 104
+   },
+   "eventEntry": {
+    "name": "pointerdown",
+    "startTime": 1089.2999999523163,
+    "processingStart": 1190.7000000476837,
+    "processingEnd": 1190.7999999523163,
+    "duration": 104
+   },
+   "handlerDelay": 101.40000009536743,
+   "longtasks": [
+    {
+     "startTime": 1030.7999999523163,
+     "duration": 159
+    }
+   ],
+   "requestsAfterTap": 0,
+   "lyrics": {
+    "start": 1031,
+    "end": 1189.5
+   },
+   "inputDelay": 101.40000009536743,
+   "processingStartAfterTaskEndMs": 1.2000000476837158,
+   "crossCheck": {
+    "handler": true,
+    "event": true
+   },
+   "tapInsideTask": true,
+   "tapOffsetIntoTaskMs": 58.299999952316284,
+   "attempt": 1
+  },
+  {
+   "name": "tap-busy-4",
+   "longtask": 1,
+   "healthStart": {
+    "visibility": "visible",
+    "hasFocus": false,
+    "rafMedianMs": 16.7
+   },
+   "healthEnd": {
+    "visibility": "visible",
+    "hasFocus": true,
+    "rafMedianMs": 16.7
+   },
+   "firstInput": {
+    "name": "pointerdown",
+    "startTime": 1090.7000000476837,
+    "processingStart": 1190.5,
+    "processingEnd": 1190.5,
+    "duration": 104
+   },
+   "eventEntry": {
+    "name": "pointerdown",
+    "startTime": 1090.7000000476837,
+    "processingStart": 1190.5,
+    "processingEnd": 1190.5,
+    "duration": 104
+   },
+   "handlerDelay": 99.79999995231628,
+   "longtasks": [
+    {
+     "startTime": 1032.7000000476837,
+     "duration": 156
+    }
+   ],
+   "requestsAfterTap": 0,
+   "lyrics": {
+    "start": 1032.8000001907349,
+    "end": 1188.8000001907349
+   },
+   "inputDelay": 99.79999995231628,
+   "processingStartAfterTaskEndMs": 1.6999998092651367,
+   "crossCheck": {
+    "handler": true,
+    "event": true
+   },
+   "tapInsideTask": true,
+   "tapOffsetIntoTaskMs": 57.89999985694885,
+   "attempt": 1
+  },
+  {
+   "name": "tap-busy-5",
+   "longtask": 1,
+   "healthStart": {
+    "visibility": "visible",
+    "hasFocus": false,
+    "rafMedianMs": 16.6
+   },
+   "healthEnd": {
+    "visibility": "visible",
+    "hasFocus": true,
+    "rafMedianMs": 16.7
+   },
+   "firstInput": {
+    "name": "pointerdown",
+    "startTime": 1092.0999999046326,
+    "processingStart": 1186.7999999523163,
+    "processingEnd": 1187.3999998569489,
+    "duration": 96
+   },
+   "eventEntry": {
+    "name": "pointerdown",
+    "startTime": 1092.0999999046326,
+    "processingStart": 1186.7999999523163,
+    "processingEnd": 1187.3999998569489,
+    "duration": 96
+   },
+   "handlerDelay": 95.29999995231628,
+   "longtasks": [
+    {
+     "startTime": 1033.7999999523163,
+     "duration": 152
+    }
+   ],
+   "requestsAfterTap": 0,
+   "lyrics": {
+    "start": 1033.8999998569489,
+    "end": 1185.8999998569489
+   },
+   "inputDelay": 94.70000004768372,
+   "processingStartAfterTaskEndMs": 0.9000000953674316,
+   "crossCheck": {
+    "handler": true,
+    "event": true
+   },
+   "tapInsideTask": true,
+   "tapOffsetIntoTaskMs": 58.200000047683716,
+   "attempt": 1
+  }
+ ],
+ "tracedBusyRun": {
+  "name": "tap-busy-sd4-traced",
+  "longtask": 1,
+  "healthStart": {
+   "visibility": "visible",
+   "hasFocus": false,
+   "rafMedianMs": 16.7
+  },
+  "healthEnd": {
+   "visibility": "visible",
+   "hasFocus": true,
+   "rafMedianMs": 16.7
+  },
+  "trace": "traces/tap-busy-sd4-traced.json.gz",
+  "firstInput": {
+   "name": "pointerdown",
+   "startTime": 1094.7999999523163,
+   "processingStart": 1194.0999999046326,
+   "processingEnd": 1194.2000000476837,
+   "duration": 96
+  },
+  "eventEntry": {
+   "name": "pointerdown",
+   "startTime": 1094.7999999523163,
+   "processingStart": 1194.0999999046326,
+   "processingEnd": 1194.2000000476837,
+   "duration": 96
+  },
+  "handlerDelay": 99.40000009536743,
+  "longtasks": [
+   {
+    "startTime": 1035.4000000953674,
+    "duration": 157
+   }
+  ],
+  "requestsAfterTap": 0,
+  "lyrics": {
+   "start": 1035.4000000953674,
+   "end": 1192.7999999523163
+  },
+  "inputDelay": 99.29999995231628,
+  "processingStartAfterTaskEndMs": 1.2999999523162842,
+  "crossCheck": {
+   "handler": true,
+   "event": true
+  },
+  "tapInsideTask": true,
+  "tapOffsetIntoTaskMs": 59.39999985694885,
+  "attempt": 1
+ },
+ "idle": {
+  "inputDelay": [
+   0.6,
+   0.7,
+   0.6,
+   1.1,
+   1.1
+  ],
+  "inputDelayMedian": 0.7,
+  "longtasks": [
+   [],
+   [],
+   [],
+   [],
+   []
+  ]
+ },
+ "busy": {
+  "inputDelay": [
+   114.4,
+   111.3,
+   101.4,
+   99.8,
+   94.7
+  ],
+  "inputDelayMedian": 101.4,
+  "longtasks": [
+   [
+    170
+   ],
+   [
+    168
+   ],
+   [
+    159
+   ],
+   [
+    156
+   ],
+   [
+    152
+   ]
+  ],
+  "tapOffsetIntoTaskMs": [
+   57,
+   57.8,
+   58.3,
+   57.9,
+   58.2
+  ],
+  "processingStartAfterTaskEndMs": [
+   0.9,
+   1.7,
+   1.2,
+   1.7,
+   0.9
+  ]
+ }
+}

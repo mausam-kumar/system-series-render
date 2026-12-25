@@ -13,16 +13,20 @@ export type NPRow = {caption: string; value: string; unit: string; sub?: string;
 
 export const NumberPanel: React.FC<{f: number; x: number; y: number; w: number; rows: NPRow[]; focus?: number[]; opacity?: number;
   /** When a row is focused, dim the others (as the terminal does) so the focus reads at 1170 px; `focusTint` = the band's alpha. */
-  dimOthers?: boolean; focusTint?: number}> = ({
-  f, x, y, w, rows, focus = [], opacity = 1, dimOthers = false, focusTint = 0.2}) => (
-  <div style={{position: 'absolute', left: x, top: y, width: w, opacity, display: 'flex', flexDirection: 'column', gap: 34}}>
+  dimOthers?: boolean; focusTint?: number;
+  /** 0–1: the whole panel shown dimmed (a number already given earlier, shown again only for reference; E02 S21). */
+  dim?: number;
+  /** Opt-in (E04 G7 r1 fix 1): focus a row with the kit's neutral band (BAND.bg + BAND.edge) instead of the blue tint. Default off, so existing lessons are unchanged. */
+  band?: boolean}> = ({
+  f, x, y, w, rows, focus = [], opacity = 1, dimOthers = false, focusTint = 0.2, dim: panelDim = 0, band = false}) => (
+  <div style={{position: 'absolute', left: x, top: y, width: w, opacity: opacity * (1 - 0.55 * panelDim), filter: panelDim > 0 ? `grayscale(${panelDim})` : undefined, display: 'flex', flexDirection: 'column', gap: 34}}>
     {rows.map((r, i) => {
       const o = interpolate(f, [r.at, r.at + 15], [0, 1], CL);
       const hi = focus.includes(i);
       const dim = dimOthers && focus.length > 0 && !hi ? 0.5 : 1;
       return (
         <div key={i} style={{opacity: o * dim, transform: `translateY(${(1 - o) * 12}px)`, padding: '26px 34px', borderRadius: 20,
-          background: hi ? `rgba(79,140,255,${focusTint})` : SYS.panel, borderLeft: `8px solid ${r.color}`}}>
+          background: hi ? (band ? BAND.bg : `rgba(79,140,255,${focusTint})`) : SYS.panel, boxShadow: hi && band ? BAND.edge : undefined, borderLeft: `8px solid ${r.color}`}}>
           {r.caption ? <div style={{fontFamily: FONT, fontSize: SYS.caption, fontWeight: 600, color: SYS.dim}}>{r.caption}</div> : null}
           <div style={{fontFamily: FONT, fontWeight: 800, color: SYS.text, marginTop: r.caption ? 6 : 0, display: 'flex', alignItems: 'baseline', gap: 16}}>
             <span style={{fontSize: SYS.number, fontVariantNumeric: 'tabular-nums'}}>{r.value}</span>

@@ -1,0 +1,4 @@
+{
+ "path": "lab/e04-nowplaying/site/queue.js",
+ "text": "// Sizing the \"Up next\" rows when the sheet opens: the thrashing loop and the batched one.\n// [CODE] panels: resizeBad = lines 5-11, resizeBatched = lines 13-19.\n\n// Thrashing: write, read, write for every row.\nexport function resizeBad(rows) {\n  for (const row of rows) {\n    row.style.height = 'auto';        // write\n    const h = row.offsetHeight;       // read: forces layout now\n    row.style.height = `${h + 8}px`;  // write\n  }\n}\n// Batched: all the writes, then all the reads, then all the writes.\nexport function resizeBatched(rows) {\n  for (const row of rows) row.style.height = 'auto';  // writes\n  const heights = rows.map((row) => row.offsetHeight); // reads: ≤ 1 layout\n  rows.forEach((row, i) => {\n    row.style.height = `${heights[i] + 8}px`;          // writes\n  });\n}\n"
+}

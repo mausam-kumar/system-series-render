@@ -21,7 +21,7 @@ const tokens = (ln: string) => {
   return out;
 };
 
-export type CodeFocus = {lines: [number, number]} | {line: number; from: number; to: number} | null;
+export type CodeFocus = {lines: [number, number]} | {line: number; from: number; to: number; pad?: number /* px each side, default 6 */; padY?: number /* px above and below, beyond the default 2 px inset (E04 G7 r2); default 0 */} | {lineSet: number[]} | null; // lineSet: a band on lines that aren't next to each other (E04)
 
 export const CodePanel: React.FC<{f: number; x: number; y: number; w: number; file: string; lines: string[]; first: number;
   typeFrom: number; typeTo: number; focus?: CodeFocus; o?: number}> = ({f, x, y, w, file, lines, first, typeFrom, typeTo, focus = null, o = 1}) => {
@@ -40,7 +40,7 @@ export const CodePanel: React.FC<{f: number; x: number; y: number; w: number; fi
           const show = Math.max(0, Math.min(ln.length, left));
           const caretHere = left >= 0 && left <= ln.length && f < typeTo + 30;
           left -= ln.length + 1;
-          const inBand = focus && 'lines' in focus && n >= focus.lines[0] && n <= focus.lines[1];
+          const inBand = focus && (('lines' in focus && n >= focus.lines[0] && n <= focus.lines[1]) || ('lineSet' in focus && focus.lineSet.includes(n)));
           const area = focus && 'line' in focus && focus.line === n ? focus : null;
           const dim = focus && !inBand && !area;
           let acc = 0;
@@ -48,7 +48,7 @@ export const CodePanel: React.FC<{f: number; x: number; y: number; w: number; fi
             <div key={i} style={{height: LH, lineHeight: `${LH}px`, display: 'flex', position: 'relative', background: inBand ? BAND.bg : undefined, boxShadow: inBand ? `inset 6px 0 0 ${BAND.bar}` : undefined}}>
               <span style={{width: gutter, flex: 'none', textAlign: 'right', paddingRight: 30, boxSizing: 'border-box', color: inBand ? '#C6CAD3' : '#6E7681', opacity: dim ? 0.5 : 1}}>{n}</span>
               <span style={{position: 'relative', whiteSpace: 'pre', opacity: dim ? 0.45 : 1}}>
-                {area ? <span style={{position: 'absolute', left: area.from * CHW - 6, width: (area.to - area.from) * CHW + 12, top: 2, bottom: 2, borderRadius: 8, border: `3px solid ${BAND.bar}`, background: BAND.bg, boxSizing: 'border-box'}} /> : null}
+                {area ? <span style={{position: 'absolute', left: area.from * CHW - (area.pad ?? 6), width: (area.to - area.from) * CHW + 2 * (area.pad ?? 6), top: 2 - (area.padY ?? 0), bottom: 2 - (area.padY ?? 0), borderRadius: 8, border: `3px solid ${BAND.bar}`, background: BAND.bg, boxSizing: 'border-box'}} /> : null}
                 <span style={{position: 'relative'}}>
                   {tokens(ln).map((tk, k) => {
                     const a = acc;

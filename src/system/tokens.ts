@@ -31,6 +31,8 @@ export const SYS = {
 
 /** The one focus on a diagram part: a 6 px white outline with a soft glow (FORMAT §3). */
 export const FOCUS_RING = '0 0 0 6px #FFFFFF, 0 0 34px 10px rgba(255,255,255,0.35)';
+/** The same focus on a light capture (E02 G7 r1): a 2 px dark keyline inside the 6 px white outline, so it shows on cream. Added; FOCUS_RING is unchanged. */
+export const FOCUS_RING_LIGHT = '0 0 0 2px #0B0D12, 0 0 0 8px #FFFFFF, 0 0 0 10px #0B0D12, 0 0 34px 10px rgba(255,255,255,0.35)';
 /** The kit's soft band on a capture, code or terminal row: neutral white (blue would read as "server", STANDARDS §4). */
 export const BAND = {bg: 'rgba(255,255,255,0.10)', bar: '#FFFFFF', edge: 'inset 0 0 0 3px rgba(255,255,255,0.85)'};
 export const SAFE_BOTTOM = 990; // y 1000–1080 is the label strip
