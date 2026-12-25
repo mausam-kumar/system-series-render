@@ -725,10 +725,11 @@ const GoodLab = ({f}: {f: number}) => {
       <Tag x={L.x0 + 60} y={y + TL.h + 40} text={GOOD_AT} o={on(f, at('S17', 1) + 8)} size={34} />
      </div>
       <FocusBox r={focus} />
-      <FocusBox r={f >= at('S17b', 1) && f < at('S17b', 2) ? {x: PX - 6, y: y + TL.h + 128 - 6, w: PW + 12, h: 452} : null} />
       <NumberPanel f={f} x={PX} y={y + TL.h + 128} w={PW} opacity={on(f, panelAt)} focus={pFocus} band
         rows={[{caption: 'thrashing', value: String(Math.round(TH.bad.taskMsMedian)), unit: 'ms', at: panelAt, color: 'rgba(255,255,255,0.5)'},
           {caption: 'batched', value: String(Math.round(TH.batched.taskMsMedian)), unit: 'ms', at: panelAt + 8, color: 'rgba(255,255,255,0.5)'}]} />
+      {/* G7 r4: drawn after the panel, so the ring sits on top; h = the panel's height + 12 */}
+      <FocusBox r={f >= at('S17b', 1) && f < at('S17b', 2) ? {x: PX - 6, y: y + TL.h + 128 - 6, w: PW + 12, h: 476} : null} />
     </div>
   );
 };
