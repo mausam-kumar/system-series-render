@@ -5,7 +5,7 @@
  */
 import React from 'react';
 import {interpolate} from 'remotion';
-import {FONT, SYS, SAFE_BOTTOM} from './tokens';
+import {FONT, SYS, SAFE_BOTTOM, BAND} from './tokens';
 
 export type LabelKind = 'pause' | 'condition' | 'optional' | 'shortcut';
 export type LabelSpan = {from: number; to: number; text: string; kind: LabelKind};
@@ -20,7 +20,10 @@ export const pickLabel = (spans: LabelSpan[], f: number) => {
   return {span: s, o};
 };
 
-export const StripLabel: React.FC<{spans: LabelSpan[]; f: number}> = ({spans, f}) => {
+/** Opt-in (E03 S34: "focus on the T1 part of the label"): while f is in [from, to), the part of the label text equal to
+ * `text` gets the kit's neutral band. Default off, so existing lessons are unchanged. */
+export type LabelHighlight = {text: string; from: number; to: number};
+export const StripLabel: React.FC<{spans: LabelSpan[]; f: number; highlight?: LabelHighlight}> = ({spans, f, highlight}) => {
   const p = pickLabel(spans, f);
   if (!p) return null;
   return (
@@ -33,7 +36,10 @@ export const StripLabel: React.FC<{spans: LabelSpan[]; f: number}> = ({spans, f}
             <rect x={18} y={3} width={7} height={24} rx={2} fill="#FFFFFF" />
           </svg>
         ) : null}
-        {p.span.text}
+        {highlight && f >= highlight.from && f < highlight.to && p.span.text.includes(highlight.text) ? (() => {
+          const i = p.span.text.indexOf(highlight.text);
+          return <span>{p.span.text.slice(0, i)}<span style={{padding: '2px 8px', margin: '0 -8px', borderRadius: 8, background: BAND.bg, boxShadow: BAND.edge}}>{highlight.text}</span>{p.span.text.slice(i + highlight.text.length)}</span>;
+        })() : p.span.text}
       </div>
     </div>
   );

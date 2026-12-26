@@ -1,0 +1,711 @@
+{
+ "lesson": "E03",
+ "series_line": "System series · Episode 3",
+ "title": "From a URL to pixels",
+ "points": [
+  "What happens before the first byte",
+  "How the HTML becomes pixels",
+  "What blocks the first paint"
+ ],
+ "scenes": [
+  {
+   "id": "S01",
+   "screens": [
+    "[LAYOUT title] Title card (kit TitleCard): \"System series · Episode 3\", the title \"From a URL to pixels\", then \"In this video you'll learn:\".",
+    "Point 1 appears on \"First\": \"What happens before the first byte\".",
+    "Point 2 appears: \"How the HTML becomes pixels\".",
+    "Point 3 appears: \"What blocks the first paint\".",
+    "The card holds; the three points stay lit."
+   ],
+   "pause": [
+    false,
+    false,
+    false,
+    false,
+    false
+   ]
+  },
+  {
+   "id": "S02",
+   "screens": [
+    "[LAYOUT lab] [LABEL Measured · local lab server · T1 150 ms, 1.6/0.75 Mbps, CPU 4× · median of 5] The card cross-fades straight into two real phone-size screenshots side by side, the same size: left `captures/hook-blocking.png` (titled \"plain script in the head\"), right `captures/hook-defer.png` (titled \"with defer\"). Under them, one small time stamp from the data, \"about 0.4 s after Enter\" [DATA captures/hook-frames.json#chosenMoment.afterNavMs]. (EV1, the three O5 conditions hold: hook-frames.json#conditionsMet.)",
+    "Focus band on the right screenshot's header (\"Weekend getaways\").",
+    "Focus widens to both screenshots [ACT @0.6 the time stamp pulses once]."
+   ],
+   "pause": [
+    false,
+    false,
+    false
+   ]
+  },
+  {
+   "id": "S02b",
+   "screens": [
+    "Focus band on the left screenshot (pure white). Never called \"a screenshot of the blocking page at 0.4 s\": it is the last change before that moment (r8: the empty tab from before navigation, hook-frames.json#blocking.frameIsBeforeNavigation).",
+    "Focus band on the right screenshot's heading, form and first card [ACT @0.6 focus moves to the empty photo area]. (The photo file had arrived; it isn't on screen yet: never \"missing\" or \"the page is fully there\".)",
+    "[PLANT PL-a] Both screenshots stay; focus off."
+   ],
+   "pause": [
+    false,
+    false,
+    false
+   ]
+  },
+  {
+   "id": "S03",
+   "screens": [
+    "[LAYOUT diagram] [/LABEL] [SD14 SEQUENCE] The screenshots cross-fade out. SD14 starts with one lifeline: \"your phone\" (green), with the name \"travel.example\" in a speech tag beside it.",
+    "[Q] A dashed arrow leaves the phone and stops at a \"?\".",
+    "The only label: \"⏸ Pause and think\"; nothing new is revealed · hold 1.5s"
+   ],
+   "pause": [
+    false,
+    false,
+    true
+   ]
+  },
+  {
+   "id": "S04",
+   "screens": [
+    "[SHOW] The \"?\" turns into a number box \"203.0.113.7\" (a documentation address, RFC 5737, not a real server).",
+    "[TERM IP address] Focus on the number box.",
+    "[TERM DNS] A second lifeline appears: \"a DNS server\".",
+    "Beat 1 of SD14: the question arrow \"where is travel.example?\" then the answer arrow \"203.0.113.7\" [ACT @0.55 the answer arrow].",
+    "[SOURCE] One-beat overlay, upper middle: \"DNS lookups must be done for each unique hostname the requested page references.\" · \"MDN · How browsers work\"."
+   ],
+   "pause": [
+    false,
+    false,
+    false,
+    false,
+    false
+   ]
+  },
+  {
+   "id": "S05",
+   "screens": [
+    "[LAYOUT split] [SD2 WATERFALL] SD14 moves to the left half; the right half shows the SD2 waterfall's first row (the HTML document) as an empty frame: phase names only, every phase dim, no times yet, so no label (D21).",
+    "A small caption over the row: \"public host\" (the neutral project name only).",
+    "[TERM waterfall] The row's frame and its time axis draw in.",
+    "The row's first slot, \"DNS lookup\", is outlined dashed, with no time (it stays dashed, never timed, for the whole episode: D21). [SOURCE] One-beat overlay: \"The first time you visit this site, a DNS lookup happens.\" · \"MDN · How browsers work\" (Documented)."
+   ],
+   "pause": [
+    false,
+    false,
+    false,
+    false
+   ]
+  },
+  {
+   "id": "S05b",
+   "screens": [
+    "[WHY] Focus on SD14's question and answer arrows.",
+    "Focus on the dashed, untimed DNS slot; a faint second arrow pair \"asks others\" appears on SD14 beside the DNS server (schematic, no time; D21).",
+    "[IGNORE] The dim phases pulse once."
+   ],
+   "pause": [
+    false,
+    false,
+    false
+   ]
+  },
+  {
+   "id": "S06",
+   "screens": [
+    "[WHY] A small \"kept\" tag appears beside the number box on SD14 (schematic; TTL is not named). [SOURCE] One-beat overlay: \"After this initial request, the IP address will likely be cached.\" · \"MDN · How browsers work\" (Documented, G1 F1).",
+    "[RULE] Focus on the dashed DNS slot."
+   ],
+   "pause": [
+    false,
+    false
+   ]
+  },
+  {
+   "id": "S07",
+   "screens": [
+    "[LAYOUT diagram] [SHOW] The split ends: SD14 fills the desk again with a third lifeline, \"the travel site's server\" (blue). The SD2 row stays as a small strip along the bottom edge.",
+    "[TERM round trip] One arrow out and one back between the phone and the server, labelled \"round trip\" (schematic, no time).",
+    "[TERM connection] Three arrows appear one by one between the phone and the server [ACT @0.4 arrow 2] [ACT @0.75 arrow 3].",
+    "The three arrows get the words \"hello\", \"hello back\", \"ready\". [SOURCE] One-beat overlay: \"a TCP three-way handshake\" · \"MDN · How browsers work\".",
+    "[LABEL Measured · public host · no throttle · median of 5] The strip's Initial connection phase (the part before TLS) lights, with its median \"57.9 ms\" [DATA captures/host-phases.json#medians] (connectWithoutTlsMs); the strip is a set of medians, never \"one visit\", and the gap before the DNS slot is not drawn as time (D21)."
+   ],
+   "pause": [
+    false,
+    false,
+    false,
+    false,
+    false
+   ]
+  },
+  {
+   "id": "S08",
+   "screens": [
+    "[/LABEL] [LABEL Traced · public host · 2026-12-26] The strip grows run 1's other rows (styles, script, photo, print styles): none of them has a connection phase; a small count beside them, \"19 of 20 later files needed no new connection\" (all five runs) [DATA captures/host-phases.json#reuse] (EV6) [ACT @0.5 the rows appear].",
+    "The strip shows the later visit's document row as phases only, untimed: no lookup, no connection phase [DATA captures/host-cold.json#checks.ev3Use] (G1 F1 fallback; its wait is not drawn to scale, G2-host note 4; the label stays).",
+    "[/LABEL] [WHY] Focus on \"hello back\".",
+    "[RULE] Focus on the three arrows, then on the reused rows [ACT @0.6 focus moves to the strip]."
+   ],
+   "pause": [
+    false,
+    false,
+    false,
+    false
+   ]
+  },
+  {
+   "id": "S09",
+   "screens": [
+    "SD14 shows both exchanges, each marked with a small trip count \"1\".",
+    "[Q] An empty bracket \"? trips\" appears after the connection.",
+    "The only label: \"⏸ Pause and think\"; nothing new is revealed · hold 1.5s"
+   ],
+   "pause": [
+    false,
+    false,
+    true
+   ]
+  },
+  {
+   "id": "S10",
+   "screens": [
+    "[SHOW] The bracket fills: one more exchange, two arrows (schematic).",
+    "[TERM TLS] The two arrows appear.",
+    "The two arrows get the words \"certificate\" and \"keys agreed\" [ACT @0.6 \"keys agreed\"].",
+    "[SOURCE] One-beat overlay: \"A full TLS 1.3 handshake takes one round trip to the server before the browser can send the content request\" · \"MDN · How browsers work\"."
+   ],
+   "pause": [
+    false,
+    false,
+    false,
+    false
+   ]
+  },
+  {
+   "id": "S10b",
+   "screens": [
+    "[LABEL Measured · public host · no throttle · median of 5] The strip's TLS part lights inside Initial connection, with its median \"107.5 ms\" [DATA captures/host-phases.json#medians] (tlsMs) and the captured line \"TLS 1.3\" (documentTls). Each phase of the strip is its own median: never call it \"one visit\".",
+    "Focus moves between the connection part and the TLS part (G2-host fix 5; reasoning, backed by MDN's \"verify the server\" in the TLS negotiation paragraph; no bar is said to equal a trip count).",
+    "[/LABEL] [LABEL Traced · public host · 2026-12-26] One throttled run's row appears under the median row: only its connection and TLS parts are drawn, about the same, with no 150 ms added [DATA captures/host-phases.json#t1check] (EV26). The row's DNS slot is drawn dashed and untimed, like every DNS slot (D21); its lookup value is never drawn.",
+    "Focus on the two rows' connection and TLS parts."
+   ],
+   "pause": [
+    false,
+    false,
+    false,
+    false
+   ]
+  },
+  {
+   "id": "S11",
+   "screens": [
+    "[/LABEL] [LABEL Traced · public host · 2026-12-26] SD14's three exchanges get the numbers 1, 2, 3 in turn. The visit's row appears as its own row, away from the median strip, with a bracket over its connection and TLS only, \"234.5 ms\", and a small tag \"one visit · new address\" beside it [DATA captures/host-cold.json#checks.setupMs] (one run's own timing, never a sum of medians; the dashed DNS slot stays untimed, and the gap before it is not drawn as time: D21).",
+    "The five runs' connection + TLS totals appear briefly as five small ticks, with run 4's tick beside the bracket [DATA captures/host-phases.json#runs] (each run's rows[0].connectMs) (still Traced; no medians added). If the ticks are too much, keep only the bracket."
+   ],
+   "pause": [
+    false,
+    false
+   ]
+  },
+  {
+   "id": "S11a",
+   "screens": [
+    "[/LABEL] [MISTAKE] The visit's row and the ticks fade; focus on the three exchanges.",
+    "[WHY] A small \"Mbps\" tag appears and fades beside the arrows.",
+    "[WHY] Focus moves from the arrows to the server lifeline."
+   ],
+   "pause": [
+    false,
+    false,
+    false
+   ]
+  },
+  {
+   "id": "S11b",
+   "screens": [
+    "[TRY ⌥⌘I · Ctrl+Shift+I] The shortcut is the one label for this beat; a small sketch of the Timing tab's rows (\"DNS Lookup\", \"Initial connection\", \"Waiting for server response\").",
+    "Focus on the sketch's three rows.",
+    "The sketch's DNS row dims, with \"kept from before\" beside it.",
+    "Focus off [ACT @0.6 the sketch fades]."
+   ],
+   "pause": [
+    false,
+    false,
+    false,
+    false
+   ]
+  },
+  {
+   "id": "S12",
+   "screens": [
+    "[RULE] Focus on the numbers 1, 2, 3.",
+    "[PLANT PL-b] The request arrow pulses; focus off."
+   ],
+   "pause": [
+    false,
+    false
+   ]
+  },
+  {
+   "id": "S13",
+   "screens": [
+    "[LAYOUT split] SD14 on the left; the SD2 row from part one returns on the right, full size.",
+    "A small white phone outline appears above SD14.",
+    "[SHOW] [LABEL Measured · public host · no throttle · median of 5] The row's last three phases light one per clause, the wait with \"150.2 ms\" and the download with \"1.6 ms\" [DATA captures/host-phases.json#medians] (waitMs, downloadMs) [ACT @0.4 the wait] [ACT @0.75 the download].",
+    "[TERM first byte] A marker at the end of the wait, labelled \"first byte\"."
+   ],
+   "pause": [
+    false,
+    false,
+    false,
+    false
+   ]
+  },
+  {
+   "id": "S13b",
+   "screens": [
+    "Focus on the wait phase and its median.",
+    "[SOURCE] One-beat overlay: \"DNS lookup\" · \"Connection and TLS negotiation\" from the TTFB parts list · \"web.dev · Time to First Byte\". A bracket spans the whole row up to the marker."
+   ],
+   "pause": [
+    false,
+    false
+   ]
+  },
+  {
+   "id": "S14",
+   "screens": [
+    "The bracket shrinks to the wait only, then grows back [ACT @0.6 it grows back].",
+    "[WHY] Focus on the wait, then on the setup phases.",
+    "[WHY] Focus on the whole bracket (\"much longer\" only if setupMs ≥ 2 × waitMs, else \"longer\"; script_src.py).",
+    "[RULE] The bracket and the marker stay."
+   ],
+   "pause": [
+    false,
+    false,
+    false,
+    false
+   ]
+  },
+  {
+   "id": "S15",
+   "screens": [
+    "[LAYOUT lab] [/LABEL] [LABEL Traced · local lab server (no CDN)] [SD2 WATERFALL #2] The split cross-fades into the lab: the phone-size page `captures/hook-defer.png` small on the left; a kit-drawn waterfall area on the right, still empty.",
+    "A small settings strip under the waterfall area: \"+150 ms per request\".",
+    "The strip adds \"1.6 Mbps down\", \"0.75 Mbps up\" [ACT @0.6 the second item].",
+    "The strip's fourth item, \"CPU 4× slower\", appears.",
+    "Focus on the strip (G2 r1 disclosure (b)).",
+    "[Q] The empty waterfall area pulses once."
+   ],
+   "pause": [
+    false,
+    false,
+    false,
+    false,
+    false,
+    false
+   ]
+  },
+  {
+   "id": "S16",
+   "screens": [
+    "[SHOW] [TERM parser] The waterfall of the fixed page's median run draws in, rows with \"sent\" and \"finished\" only (no chunk ticks, no millisecond marks; phases, if drawn, from requests[].timing). Focus on the HTML row.",
+    "Focus stays on the HTML row.",
+    "The styles.css row is marked \"asked for before the HTML had finished\" [DATA captures/local-waterfall.json#checks.ev13_defer.everyRunBefore]. No milliseconds."
+   ],
+   "pause": [
+    false,
+    false,
+    false
+   ]
+  },
+  {
+   "id": "S16b",
+   "screens": [
+    "[WHY] [SOURCE] One-beat overlay: \"Once the browser receives the first chunk of data, it can begin parsing\" · \"MDN · How browsers work\" (re-fetched 2026-12-25; the sentence goes on \"the information received\").",
+    "[WHY] Focus moves from the stylesheet's mark to the HTML row's end.",
+    "[RULE] Focus on the top three rows."
+   ],
+   "pause": [
+    false,
+    false,
+    false
+   ]
+  },
+  {
+   "id": "S17",
+   "screens": [
+    "[Q] [SD2 WATERFALL #3] The waterfall swaps to the blocking page's median run; the photo row is hidden behind a \"?\".",
+    "The only label: \"⏸ Pause and think\"; nothing new is revealed · hold 1.5s"
+   ],
+   "pause": [
+    false,
+    true
+   ]
+  },
+  {
+   "id": "S18",
+   "screens": [
+    "[SHOW] The \"?\" lifts; the page on the left swaps to `captures/hook-blocking.png`; focus on the deals.js row.",
+    "The photo row is marked at its \"sent\" time [DATA captures/local-waterfall.json#checks.ev14_blocking.imageSentMs]. (EV13/EV14 times count from the page request; no navigation-start time is on this screen.)",
+    "The deals.js row's \"finished\" end is marked [DATA captures/local-waterfall.json#checks.ev14_blocking.scriptFinishedMs] [ACT @0.6 a bracket joins the two marks].",
+    "Focus on the bracket.",
+    "[TERM preload scanner] [SOURCE] One-beat overlay: \"the preload scanner discovers the <img> element even while rendering and document parsing is blocked\" · \"web.dev · Don't fight the browser preload scanner\"."
+   ],
+   "pause": [
+    false,
+    false,
+    false,
+    false,
+    false
+   ]
+  },
+  {
+   "id": "S19",
+   "screens": [
+    "Two small greyed rows appear under the waterfall, \"added by JavaScript\" and \"named in CSS\", each with a crossed-out eye (Documented, EV15; no times).",
+    "[WHY] Focus on the photo row, then on the greyed rows.",
+    "[RULE] Focus on the photo row.",
+    "The white screenshot on the left pulses once."
+   ],
+   "pause": [
+    false,
+    false,
+    false,
+    false
+   ]
+  },
+  {
+   "id": "S20",
+   "screens": [
+    "The lab stays; focus off.",
+    "[LAYOUT diagram] [/LABEL] [SD5 RENDER-PATH] [SHOW] The lab cross-fades out; SD5 starts as an empty row of six stage slots.",
+    "A small caption \"simplified model\" sits under the slots (EV18).",
+    "Stage 1 fills: \"HTML → DOM\".",
+    "Stage 2's slot lights: \"CSS → ?\".",
+    "[TERM CSSOM] Stage 2 fills: \"CSS → CSSOM\". [SOURCE] One-beat overlay: \"Bytes → characters → tokens → nodes → object model.\" · \"web.dev · Constructing the Object Model\"."
+   ],
+   "pause": [
+    false,
+    false,
+    false,
+    false,
+    false,
+    false
+   ]
+  },
+  {
+   "id": "S21",
+   "screens": [
+    "[WHY] Focus on the DOM and CSSOM stages together.",
+    "[RULE] Both stages stay lit."
+   ],
+   "pause": [
+    false,
+    false
+   ]
+  },
+  {
+   "id": "S22",
+   "screens": [
+    "[Q] Two small cards beside SD5, tagged \"display: none\" and \"visibility: hidden\"; stage 3's slot shows \"?\".",
+    "The only label: \"⏸ Pause and think\"; nothing new is revealed · hold 1.5s"
+   ],
+   "pause": [
+    false,
+    true
+   ]
+  },
+  {
+   "id": "S23",
+   "screens": [
+    "[SHOW] Stage 3 fills: \"DOM + CSSOM → render tree\"; the display-none card slides out, the visibility-hidden card becomes a dashed empty box.",
+    "[TERM render tree] [SOURCE] One-beat overlay: visibility hidden \"still occupies space in the layout\" · \"web.dev · Render-tree construction, layout, and paint\" (the crop leaves out \"reflow\").",
+    "[WHY] The dashed box nudges the card under it once [ACT @0.6 the nudge].",
+    "[RULE] Focus on the dashed box."
+   ],
+   "pause": [
+    false,
+    false,
+    false,
+    false
+   ]
+  },
+  {
+   "id": "S24",
+   "screens": [
+    "[SHOW] [TERM layout] Stage 4 fills: \"layout\"; small boxes get sizes and positions.",
+    "[TERM paint] Stage 5 fills: \"paint\"; the boxes fill with colour.",
+    "[TERM composite] Stage 6 fills: \"composite\". [SOURCE] One-beat overlay: \"compositing is necessary to ensure they are drawn to the screen in the right order\" · \"MDN · How browsers work\" (no \"layers\" in the crop)."
+   ],
+   "pause": [
+    false,
+    false,
+    false
+   ]
+  },
+  {
+   "id": "S25",
+   "screens": [
+    "[LAYOUT lab] [LABEL Traced · local lab server (no CDN)] SD5 cross-fades out; a kit-drawn track from `captures/trace-events.json` (one load of the fixed page), titled \"the browser's work, in order\" [DATA captures/trace-events.json#pathToFirstPaint].",
+    "The track's first three marks light in turn: \"parse HTML\", \"parse styles.css\", \"style work\" [ACT @0.5 the stylesheet mark] [ACT @0.8 style work].",
+    "Focus on \"style work\"; a small SD5 stage-3 thumbnail beside it.",
+    "The \"layout\" and \"paint\" marks light, then the first-pixels marker after them [ACT @0.7 the marker].",
+    "[IGNORE] The small unlabelled events dim."
+   ],
+   "pause": [
+    false,
+    false,
+    false,
+    false,
+    false
+   ]
+  },
+  {
+   "id": "S26",
+   "screens": [
+    "[WHY] Focus moves along the five marks.",
+    "[WHY] The marks stay lit, in order (trace-events.json#pathInOrder).",
+    "[RULE] Focus on the stylesheet mark, then on the first-pixels marker (\"shown\", not \"painted\": earlier small events exist, G2 r1)."
+   ],
+   "pause": [
+    false,
+    false,
+    false
+   ]
+  },
+  {
+   "id": "S27",
+   "screens": [
+    "[LAYOUT diagram] [/LABEL] [SHOW] The track cross-fades out; SD5 returns, all six stages lit.",
+    "[TERM critical rendering path] A bracket over all six stages.",
+    "[SOURCE] One-beat overlay: \"Rendering proceeds in a pipeline with a number of stages\" · \"Chrome for Developers · RenderingNG architecture\" (re-fetched 2026-12-25; the sentence goes on \"and artifacts created along the way\").",
+    "[PAYOFF PL-b] Focus on the bracket.",
+    "[WHY] Stage 2 dims and the stages after it dim too [ACT @0.6 they light again].",
+    "Focus off."
+   ],
+   "pause": [
+    false,
+    false,
+    false,
+    false,
+    false,
+    false
+   ]
+  },
+  {
+   "id": "S28",
+   "screens": [
+    "[RULE] Focus on the bracket.",
+    "[PLANT PL-c] A small \"script\" tag appears over stage 1."
+   ],
+   "pause": [
+    false,
+    false
+   ]
+  },
+  {
+   "id": "S29",
+   "screens": [
+    "SD5 stays; focus off.",
+    "[LAYOUT lab] [LABEL Traced · local lab server (no CDN)] SD5 cross-fades out; the white screenshot `captures/hook-blocking.png` on the left, and on the right a kit-drawn list of the page's files with the status the browser reports for each [DATA captures/render-blocking.json#defer.renderBlockingStatus].",
+    "[SHOW] Focus on the list's status column.",
+    "[TERM render-blocking] The word \"blocking\" in the list gets a focus ring.",
+    "Focus on the styles.css row (\"blocking\"). [SOURCE] One-beat overlay: \"By default, CSS is treated as a render blocking resource\" · \"web.dev · Render-blocking CSS\".",
+    "Focus on the print.css row (\"non-blocking\"), and its priority in plain words, \"lower priority\" [DATA captures/render-blocking.json#defer.initialPriority]."
+   ],
+   "pause": [
+    false,
+    false,
+    false,
+    false,
+    false,
+    false
+   ]
+  },
+  {
+   "id": "S30",
+   "screens": [
+    "[WHY] Focus on the styles.css row.",
+    "[WHY] Focus on the print.css row.",
+    "[RULE] Both rows stay highlighted."
+   ],
+   "pause": [
+    false,
+    false,
+    false
+   ]
+  },
+  {
+   "id": "S31",
+   "screens": [
+    "[SHOW] The list swaps to the blocking page's files [DATA captures/render-blocking.json#blocking.renderBlockingStatus]; the deals.js row is outlined.",
+    "[PAYOFF PL-c] [TERM parser-blocking] Focus on the deals.js row. [SOURCE] One-beat overlay: the script \"is fetched and evaluated immediately, blocking parsing until these are both complete\" · \"HTML Standard\".",
+    "[WHY] Focus stays on the deals.js row.",
+    "Focus on the deals.js row's status, \"blocking\" (EV21; with defer it reads \"non-blocking\").",
+    "[RULE] Focus on the deals.js row."
+   ],
+   "pause": [
+    false,
+    false,
+    false,
+    false,
+    false
+   ]
+  },
+  {
+   "id": "S32",
+   "screens": [
+    "The captured head line appears under the list, without its last word.",
+    "[TERM defer] The captured head line `<script src=\"js/deals.js\" defer>` completes, the word \"defer\" outlined (the one line that differs between the two pages).",
+    "[Q] The two screenshots side by side again, small, with \"?\" under each.",
+    "The only label: \"⏸ Pause and think\"; nothing new is revealed · hold 1.5s"
+   ],
+   "pause": [
+    false,
+    false,
+    false,
+    true
+   ]
+  },
+  {
+   "id": "S33",
+   "screens": [
+    "[LAYOUT split] [/LABEL] [LABEL Measured · local lab server · T1 150 ms, 1.6/0.75 Mbps, CPU 4× · median of 5] [SD13 NUMBER-PANEL] [SHOW] [TERM first paint] SD5 on the left, with stage 1 marked waiting (amber); on the right, a two-row number panel headed \"first paint\" [DATA captures/first-paint.json#summary].",
+    "Row 1: \"plain script · 564 ms\" [DATA captures/first-paint.json#summary.blocking.firstPaintMedianMs].",
+    "Row 2: \"defer · 384 ms\" [DATA captures/first-paint.json#summary.defer.firstPaintMedianMs]; then the difference \"180 ms\" [DATA captures/first-paint.json#summary.differenceMedianMs] [ACT @0.6 the difference appears].",
+    "Focus off the panel (D19's sentence, word for word; backed by cpu-calibration.json before G7).",
+    "[PAYOFF PL-a] The two hook screenshots return small under the panel."
+   ],
+   "pause": [
+    false,
+    false,
+    false,
+    false,
+    false
+   ]
+  },
+  {
+   "id": "S34",
+   "screens": [
+    "Focus on the panel's difference; a small tag \"deals.js · bytes on the wire\" [DATA captures/first-paint.json#runs.blocking].",
+    "A thin bar under the panel splits the difference into \"download\" (almost all) and \"run\" (a sliver) [DATA captures/script-run.json#blocking.evaluateScript]. No milliseconds on the bar.",
+    "Focus on the T1 part of the label."
+   ],
+   "pause": [
+    false,
+    false,
+    false
+   ]
+  },
+  {
+   "id": "S34b",
+   "screens": [
+    "The badge line from the page, \"700 weekend deals today\", appears small beside the panel.",
+    "Focus on the panel [DATA captures/first-paint.json#summary.defer.domContentLoadedMedianMs]."
+   ],
+   "pause": [
+    false,
+    false
+   ]
+  },
+  {
+   "id": "S35",
+   "screens": [
+    "[MISTAKE] The head line without defer, the gap where the word would be outlined.",
+    "[WHY] SD5's stage 1 pulses amber; stages 2–6 stay dim.",
+    "[WHY] Stage 1 turns green; stages 2–6 light in turn [ACT @0.6 stage 6 lit].",
+    "[RULE] Focus on the defer row of the panel."
+   ],
+   "pause": [
+    false,
+    false,
+    false,
+    false
+   ]
+  },
+  {
+   "id": "S36",
+   "screens": [
+    "[LAYOUT diagram] [/LABEL] [SD10 TRADE-OFF] The split ends; an empty table with columns \"downloads\" · \"runs\" · \"order\".",
+    "[TERM async] Empty row heads appear: \"plain\", \"async\", \"defer\", \"module\".",
+    "A small `<script async>` tag beside the async row head.",
+    "[Q] Two cards beside the table: \"analytics\" and \"app code\", each with a \"?\".",
+    "The only label: \"⏸ Pause and think\"; nothing new is revealed · hold 1.5s"
+   ],
+   "pause": [
+    false,
+    false,
+    false,
+    false,
+    true
+   ]
+  },
+  {
+   "id": "S37",
+   "screens": [
+    "[SHOW] The cards get their answers: \"analytics · async\", \"app code · defer\".",
+    "Row \"plain\": \"stops the parser\" · \"at once\" · \"page order\".",
+    "Row \"async\": \"alongside\" · \"when it arrives\" · \"any order\".",
+    "Row \"defer\": \"alongside\" · \"after parsing\" · \"page order\". [SOURCE] One-beat overlay: \"Scripts with the defer attribute will execute in the order in which they appear in the document.\" · \"MDN · <script>\".",
+    "Row \"module\": \"alongside\" · \"after parsing\" · \"page order\" (Documented, EV23)."
+   ],
+   "pause": [
+    false,
+    false,
+    false,
+    false,
+    false
+   ]
+  },
+  {
+   "id": "S38",
+   "screens": [
+    "A small note under the table: \"needs src\".",
+    "A fifth, dashed row \"end of body\": \"after the HTML above it\" · \"when the parser reaches it\" · \"page order\"."
+   ],
+   "pause": [
+    false,
+    false
+   ]
+  },
+  {
+   "id": "S38b",
+   "screens": [
+    "[WHY] Focus on the async row.",
+    "[WHY] Focus on the defer row.",
+    "[RULE] Focus on both rows."
+   ],
+   "pause": [
+    false,
+    false,
+    false
+   ]
+  },
+  {
+   "id": "S39",
+   "screens": [
+    "[OPTIONAL] The table dims; a small arrow from a stylesheet tag to the plain row (Documented, EV24).",
+    "Focus off."
+   ],
+   "pause": [
+    false,
+    false
+   ]
+  },
+  {
+   "id": "S39b",
+   "screens": [
+    "[RECAP ← S11] Thumbnail 1: SD14's three numbered exchanges.",
+    "[RECAP ← S25] Thumbnail 2: the trace track.",
+    "[RECAP ← S33] Thumbnail 3: the number panel.",
+    "The thumbnails stay to the end."
+   ],
+   "pause": [
+    false,
+    false,
+    false,
+    false
+   ]
+  }
+ ]
+}

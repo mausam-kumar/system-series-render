@@ -1,0 +1,779 @@
+{
+ "lesson": "N01",
+ "title": "What is Frontend System Design?",
+ "scenes": [
+  {
+   "id": "S01",
+   "screens": [
+    "An interview card. The interviewer's line appears: \"Design: search box (frontend)\".",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    ""
+   ],
+   "pause": [
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false
+   ]
+  },
+  {
+   "id": "S02",
+   "screens": [
+    "Label: \"What is frontend system design?\"",
+    "",
+    "⏸ Pause and think card, hold 3s",
+    ""
+   ],
+   "pause": [
+    false,
+    false,
+    false,
+    false
+   ]
+  },
+  {
+   "id": "S03",
+   "screens": [
+    "A search box. The user types \"apple\". A list of results appears below it.",
+    "",
+    "",
+    "",
+    ""
+   ],
+   "pause": [
+    false,
+    false,
+    false,
+    false,
+    false
+   ]
+  },
+  {
+   "id": "S04",
+   "screens": [
+    "Decision cards appear one at a time, next to the search box.",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    ""
+   ],
+   "pause": [
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false
+   ]
+  },
+  {
+   "id": "S05",
+   "screens": [
+    "A small turning circle appears in the results area.",
+    "",
+    "",
+    "",
+    "",
+    ""
+   ],
+   "pause": [
+    false,
+    false,
+    false,
+    false,
+    false,
+    false
+   ]
+  },
+  {
+   "id": "S06",
+   "screens": [
+    "All five cards together. A bracket around them: \"Frontend system design\".",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    ""
+   ],
+   "pause": [
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false
+   ]
+  },
+  {
+   "id": "S07",
+   "screens": [
+    "Answer card.",
+    "",
+    "",
+    "",
+    "",
+    ""
+   ],
+   "pause": [
+    false,
+    false,
+    false,
+    false,
+    false,
+    false
+   ]
+  },
+  {
+   "id": "S08",
+   "screens": [
+    "Label: \"Frontend vs backend design\"",
+    "⏸ Pause and think card, hold 3s"
+   ],
+   "pause": [
+    false,
+    false
+   ]
+  },
+  {
+   "id": "S09",
+   "screens": [
+    "Split screen. Left: a big box \"servers\" with many arrows from many users. Right: one phone, one user, a thin wavy line \"slow network\".",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    ""
+   ],
+   "pause": [
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false
+   ]
+  },
+  {
+   "id": "S10",
+   "screens": [
+    "Four questions appear on the frontend side, one by one.",
+    "",
+    "",
+    "",
+    ""
+   ],
+   "pause": [
+    false,
+    false,
+    false,
+    false,
+    false
+   ]
+  },
+  {
+   "id": "S11",
+   "screens": [
+    "Two labels under the split: \"Limited by: number of users\" (left) and \"Limited by: device, network, user\" (right).",
+    "",
+    "",
+    ""
+   ],
+   "pause": [
+    false,
+    false,
+    false,
+    false
+   ]
+  },
+  {
+   "id": "S12",
+   "screens": [
+    "Answer card.",
+    "",
+    "",
+    "",
+    ""
+   ],
+   "pause": [
+    false,
+    false,
+    false,
+    false,
+    false
+   ]
+  },
+  {
+   "id": "S13",
+   "screens": [
+    "Label: \"Backend ideas on the frontend\"",
+    "⏸ Pause and think card, hold 3s",
+    "",
+    "",
+    "",
+    "",
+    ""
+   ],
+   "pause": [
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false
+   ]
+  },
+  {
+   "id": "S14",
+   "screens": [
+    "The user types a-p-p-l-e. Each key sends one arrow to the server. A counter: \"5 requests\".",
+    "",
+    "",
+    "",
+    "",
+    ""
+   ],
+   "pause": [
+    false,
+    false,
+    false,
+    false,
+    false,
+    false
+   ]
+  },
+  {
+   "id": "S15",
+   "screens": [
+    "The same typing. A small timer bar: \"wait 300 ms\". Only one arrow goes to the server. The counter shows \"1 request\". Corner tag: \"Debounce · illustration\".",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    ""
+   ],
+   "pause": [
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false
+   ]
+  },
+  {
+   "id": "S16",
+   "screens": [
+    "A second row: arrows leave at a steady beat, one per tick, while the user keeps scrolling. Label: \"Throttle: at most one every 300 ms\". Corner tag: \"Throttle · illustration\".",
+    "",
+    "",
+    "",
+    "",
+    ""
+   ],
+   "pause": [
+    false,
+    false,
+    false,
+    false,
+    false,
+    false
+   ]
+  },
+  {
+   "id": "S17",
+   "screens": [
+    "The user clears the box and types \"apple\" again. The results come from a drawer labelled \"cache\" inside the browser. No arrow goes to the server. Corner tag: \"Caching → browser cache\".",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    ""
+   ],
+   "pause": [
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false
+   ]
+  },
+  {
+   "id": "S18",
+   "screens": [
+    "A chat window. A line labelled \"open connection\" joins the browser and the server. The server pushes a new message down the line. Corner tag: \"Pub/sub → WebSocket\".",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    ""
+   ],
+   "pause": [
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false
+   ]
+  },
+  {
+   "id": "S19",
+   "screens": [
+    "A second, thinner line with arrows going only from server to browser. Label: \"Server-sent events: one way\".",
+    "",
+    "",
+    ""
+   ],
+   "pause": [
+    false,
+    false,
+    false,
+    false
+   ]
+  },
+  {
+   "id": "S20",
+   "screens": [
+    "A phone with an \"offline\" badge. The user taps Send. The message drops into a box labelled \"outbox\". The badge changes to \"online\", and the message flies to the server. Corner tag: \"Message queue → outbox\".",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    ""
+   ],
+   "pause": [
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false
+   ]
+  },
+  {
+   "id": "S21",
+   "screens": [
+    "A table builds row by row: Backend | Frontend. - Caching | Browser cache - Rate limiting | Throttle, debounce - Pub/sub | WebSocket, server-sent events - Message queue | Offline outbox - API gateway | Backend for frontend (BFF) - Response-time targets | Core Web Vitals - Load balancing | (weak match) CDN",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    ""
+   ],
+   "pause": [
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false
+   ]
+  },
+  {
+   "id": "S22",
+   "screens": [
+    "A separate box under the table: \"Frontend only\" with two items: \"Code → pixels\" and \"Accessibility\".",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    ""
+   ],
+   "pause": [
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false
+   ]
+  },
+  {
+   "id": "S23",
+   "screens": [
+    "Answer card.",
+    "",
+    "",
+    "",
+    "",
+    ""
+   ],
+   "pause": [
+    false,
+    false,
+    false,
+    false,
+    false,
+    false
+   ]
+  },
+  {
+   "id": "S24",
+   "screens": [
+    "Label: \"The five-step answer\". The interview card comes back: \"Design: search box (frontend)\".",
+    "",
+    "⏸ Pause and think card, hold 3s",
+    ""
+   ],
+   "pause": [
+    false,
+    false,
+    false,
+    false
+   ]
+  },
+  {
+   "id": "S25",
+   "screens": [
+    "Five boxes in a row: Scope, Building blocks, Data, API, Deep dives. Each box lights up and fills with the search-box notes as the voice reaches it.",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    ""
+   ],
+   "pause": [
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false
+   ]
+  },
+  {
+   "id": "S26",
+   "screens": [
+    "Answer card.",
+    "",
+    "",
+    "",
+    ""
+   ],
+   "pause": [
+    false,
+    false,
+    false,
+    false,
+    false
+   ]
+  },
+  {
+   "id": "S27",
+   "screens": [
+    "Label: \"Quick round\". Each question appears, then a short pause, then the answer.",
+    "",
+    ""
+   ],
+   "pause": [
+    false,
+    false,
+    false
+   ]
+  },
+  {
+   "id": "S28",
+   "screens": [
+    "\"Just React?\" | hold 1.5s",
+    "",
+    "",
+    ""
+   ],
+   "pause": [
+    false,
+    false,
+    false,
+    false
+   ]
+  },
+  {
+   "id": "S29",
+   "screens": [
+    "\"Myth: one user = easy\"",
+    "",
+    "",
+    "",
+    ""
+   ],
+   "pause": [
+    false,
+    false,
+    false,
+    false,
+    false
+   ]
+  },
+  {
+   "id": "S30",
+   "screens": [
+    "\"Code first?\" | hold 1.5s",
+    "",
+    "",
+    ""
+   ],
+   "pause": [
+    false,
+    false,
+    false,
+    false
+   ]
+  },
+  {
+   "id": "S31",
+   "screens": [
+    "\"Design the database?\" | hold 1.5s",
+    "",
+    "",
+    ""
+   ],
+   "pause": [
+    false,
+    false,
+    false,
+    false
+   ]
+  },
+  {
+   "id": "S32",
+   "screens": [
+    "\"Myth: only performance\"",
+    "",
+    "",
+    ""
+   ],
+   "pause": [
+    false,
+    false,
+    false,
+    false
+   ]
+  },
+  {
+   "id": "S33",
+   "screens": [
+    "\"Accessibility optional?\" | hold 1.5s",
+    "",
+    "",
+    "",
+    ""
+   ],
+   "pause": [
+    false,
+    false,
+    false,
+    false,
+    false
+   ]
+  },
+  {
+   "id": "S34",
+   "screens": [
+    "\"Debounce = rate limiting?\" | hold 1.5s",
+    "",
+    "",
+    "",
+    ""
+   ],
+   "pause": [
+    false,
+    false,
+    false,
+    false,
+    false
+   ]
+  },
+  {
+   "id": "S35",
+   "screens": [
+    "\"Most common mistake?\" | hold 1.5s",
+    "",
+    "",
+    ""
+   ],
+   "pause": [
+    false,
+    false,
+    false,
+    false
+   ]
+  },
+  {
+   "id": "S36",
+   "screens": [
+    "Summary card with four lines, each appearing as the voice says it.",
+    "",
+    "",
+    "",
+    "",
+    ""
+   ],
+   "pause": [
+    false,
+    false,
+    false,
+    false,
+    false,
+    false
+   ]
+  },
+  {
+   "id": "S37",
+   "screens": [
+    "The interview card comes back: \"Design: search box (frontend)\".",
+    "",
+    ""
+   ],
+   "pause": [
+    false,
+    false,
+    false
+   ]
+  }
+ ]
+}

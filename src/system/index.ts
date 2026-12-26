@@ -21,3 +21,5 @@ export * from './MainThread';
 export * from './Queue';
 export * from './RenderPath';
 export * from './ConsoleLog';
+export * from './Sequence';
+export * from './Waterfall';
