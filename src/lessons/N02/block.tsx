@@ -41,6 +41,8 @@ const LH = 92, BH = 60; // lane height, bar height
 const barY = (i: number) => LANE_Y[i] + (LH - BH) / 2;
 const T_END = 3.4;
 
+const TINT: Record<string, string> = {[LANE.error]: '#FCA5A5', [LANE.wait]: '#FDE68A'}; // lighter text on dashed bars
+
 const ModernBar: React.FC<{i: number; a: number; b: number; tc: number; color: string; text?: string; dashed?: boolean; o?: number; focus?: boolean; dark?: boolean}> = ({
   i, a, b, tc, color, text, dashed, o = 1, focus, dark}) => {
   const p = b <= a ? 0 : Math.max(0, Math.min(1, (tc - a) / (b - a)));
@@ -53,14 +55,14 @@ const ModernBar: React.FC<{i: number; a: number; b: number; tc: number; color: s
       boxShadow: focus ? FOCUS_RING : dashed ? 'none' : `0 0 28px ${color}55, inset 0 2px 0 rgba(255,255,255,0.35)`,
       display: 'flex', alignItems: 'center', paddingLeft: 18}}>
       {text && w > text.length * 17 + 30 ? <span style={{fontFamily: FONT, fontSize: 30, fontWeight: 800, letterSpacing: 0.2, whiteSpace: 'nowrap',
-        color: dashed ? color : dark ? SYS.desk : SYS.desk}}>{text}</span> : null}
+        color: dashed ? (TINT[color] ?? color) : SYS.desk}}>{text}</span> : null}
     </div>
   );
 };
 
 const Pill: React.FC<{x: number; y: number; text: string; color: string; o: number; focus?: boolean}> = ({x, y, text, color, o, focus}) =>
   o > 0 ? (
-    <div style={{position: 'absolute', left: x, top: y, opacity: o, fontFamily: FONT, fontSize: 28, fontWeight: 800, color, padding: '4px 16px', borderRadius: 999,
+    <div style={{position: 'absolute', left: x, top: y, opacity: o, fontFamily: FONT, fontSize: 28, fontWeight: 800, color: TINT[color] ?? color, padding: '4px 16px', borderRadius: 999,
       background: `${color}24`, border: `2px solid ${color}88`, whiteSpace: 'nowrap', boxShadow: focus ? FOCUS_RING : undefined}}>{text}</div>
   ) : null;
 
@@ -135,7 +137,7 @@ export const Timeline: React.FC<{f: number}> = ({f}) => {
       {/* parser: HTML → stopped → HTML again */}
       <ModernBar i={0} a={0} b={0.4} tc={tc} color={LANE.client} text="HTML" />
       <ModernBar i={0} a={0.4} b={2.9} tc={tc} color={LANE.error} text="stopped" dashed o={showStop} />
-      <ModernBar i={0} a={2.9} b={3.2} tc={tc} color={LANE.client} text="HTML" />
+      <ModernBar i={0} a={2.9} b={3.2} tc={tc} color={LANE.client} />
       {/* styles.css */}
       <ModernBar i={1} a={0.3} b={2.4} tc={tc} color={LANE.wait} text="download" focus={focusDl} />
       {/* app.js: download → waits → run, on one lane */}
