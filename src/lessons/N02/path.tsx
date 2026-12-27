@@ -111,26 +111,50 @@ const Dom: React.FC<{f: number}> = ({f}) => {
   const o = win(f, 'S04', 'S05');
   if (o <= 0) return null;
   const code = ['<html>', '<body>', '  <h1>Top news</h1>', '  <p>Rain today</p>', '  <img src="rain.jpg">', '</body>', '</html>'];
-  const stream = f >= at('S04', 7) ? Math.floor(prog(f, at('S04', 7), beatEnd('S04', 7)) * 5.99) : -1; // b7: the parts arrive one by one again
-  const nodeOf = [0, 1, 2, 3, 4];
+  // r3 (owner 2026-12-27, "what does this mean?" at 1:40): b7–b8 show the HTML ARRIVING in 3 pieces while the DOM grows.
+  // piece 0 = lines 0–2 (html, body, h1), piece 1 = line 3 (p), piece 2 = lines 4–6 (img, closing tags).
+  const s0 = at('S04', 7), s1 = beatEnd('S04', 8);
+  const streaming = f >= s0;
+  const arr = [s0 + 18, s0 + 18 + (s1 - s0 - 30) * 0.45, s0 + 18 + (s1 - s0 - 30) * 0.9]; // piece arrival frames
+  const pieceOfLine = [0, 0, 0, 1, 2, 2, 2];
+  const pieceOfNode = [0, 0, 0, 1, 2]; // html, body, h1, p, img
+  const got = (k: number) => (streaming ? on(f, arr[k], 10) : 1);
+  const fresh = (k: number) => streaming && f >= arr[k] && f < arr[k] + 40; // just arrived: focus for ~1.3 s
   const a1 = at('S04', 1);
   const kids = f >= at('S04', 6) && f < at('S04', 7);
+  const reset = on(f, s0, 10); // at b7 the tree goes back to faint outlines, then fills piece by piece
   const nodes: TNode[] = [
     {id: 'html', label: 'html', x: 1300, y: 340},
     {id: 'body', label: 'body', x: 1300, y: 490, parent: 'html', focus: f >= at('S04', 5) && f < at('S04', 7)},
     {id: 'h1', label: 'h1', x: 1040, y: 650, parent: 'body', color: kids ? LANE.client : undefined, focus: f >= at('S04', 3) && f < at('S04', 5)},
     {id: 'p', label: 'p', x: 1300, y: 650, parent: 'body', color: kids ? LANE.client : undefined, focus: f >= at('S04', 4) && f < at('S04', 5)},
     {id: 'img', label: 'img', x: 1560, y: 650, parent: 'body', color: kids ? LANE.client : undefined},
-  ].map((n, k) => ({...n, o: on(f, a1 + k * 8, 10), focus: n.focus || stream === nodeOf[k]}));
+  ].map((n, k) => {
+    const pk = pieceOfNode[k];
+    const base = on(f, a1 + k * 8, 10);
+    const oo = streaming ? base * (1 - reset * (1 - 0.15)) * (1 - got(pk)) + base * got(pk) : base;
+    return {...n, o: oo, color: fresh(pk) ? LANE.client : n.color, focus: n.focus || fresh(pk)};
+  });
+  const dl = streaming ? Math.min(1, prog(f, s0 + 4, arr[2])) : 0; // download bar
   return (
     <div style={{position: 'absolute', inset: 0, opacity: o}}>
       <CodeBlock x={100} y={300} w={640} size={32} lh={56} title="index.html"
-        lines={code.map((t, i) => ({text: t, o: on(f, at('S04', 0) + 8 + i * 5, 8), band: stream >= 0 && (i === stream || (stream === 1 && i === 5) || (stream === 0 && i === 6)) ? 1 : 0}))} />
+        lines={code.map((t, i) => ({text: t, o: on(f, at('S04', 0) + 8 + i * 5, 8) * (streaming ? 0.18 + 0.82 * got(pieceOfLine[i]) : 1),
+          band: fresh(pieceOfLine[i]) ? 1 : 0}))} />
+      {/* the file arriving over the network */}
+      <div style={{position: 'absolute', left: 100, top: 790, width: 640, opacity: on(f, s0, 10)}}>
+        <div style={{height: 18, borderRadius: 9, background: 'rgba(255,255,255,0.10)', overflow: 'hidden'}}>
+          <div style={{width: `${dl * 100}%`, height: '100%', borderRadius: 9, background: LANE.wait, boxShadow: `0 0 16px ${LANE.wait}88`}} />
+        </div>
+        <div style={{marginTop: 14, fontFamily: FONT, fontSize: 30, fontWeight: 700, color: SYS.dim}}>
+          {dl < 1 ? `HTML arriving: piece ${Math.min(3, [0, 1, 2].filter((k) => f >= arr[k]).length || 1)} of 3` : 'HTML: all pieces arrived'}
+        </div>
+      </div>
       <Tree nodes={nodes} size={34} />
       <Tag x={1430} y={458} text="parent" size={34} color={LANE.client} o={on(f, at('S04', 6)) * (1 - on(f, at('S04', 7), 10))} />
       <Tag x={1040} y={730} cx text="element" size={36} o={span(f, at('S04', 3), at('S04', 5))} />
       <Tag x={1300} y={850} cx text="like a map" size={38} o={span(f, at('S04', 2), at('S04', 7))} />
-      <Tag x={1300} y={850} cx text="built in small parts" size={38} color={LANE.client} o={on(f, at('S04', 7))} />
+      <Tag x={1300} y={850} cx text={f < at('S04', 8) ? 'built in small parts' : 'no wait for the whole file'} size={38} color={LANE.client} o={on(f, at('S04', 7))} />
     </div>
   );
 };
