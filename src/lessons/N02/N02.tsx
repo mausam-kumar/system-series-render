@@ -23,7 +23,7 @@ export const N02_TOTAL = TOTAL;
 
 /** The part-question cards. */
 const QUESTIONS = [
-  {id: 'S02', head: 'Interview question', text: 'Critical rendering path: what is it?'},
+  {id: 'S02', head: 'Interview question', text: 'Critical rendering path?'},
   {id: 'S12', head: 'Interview question', text: 'What blocks the path?'},
   {id: 'S19', head: 'Interview question', text: 'First paint sooner: how?'},
   {id: 'S34', head: 'Follow-up questions', text: 'Quick round'},

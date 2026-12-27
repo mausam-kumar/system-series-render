@@ -249,7 +249,7 @@ const LayoutPaint: React.FC<{f: number}> = ({f}) => {
 };
 
 const Composite: React.FC<{f: number}> = ({f}) => {
-  const o = win(f, 'S09', 'S10');
+  const o = span(f, at('S09', 0) + 6, at('S10', 0) - 12, 12); // gone before the step row moves down (r1 fix: no overlap)
   if (o <= 0) return null;
   const apart = on(f, at('S09', 1), 18) * (1 - ease(prog(f, at('S09', 3), at('S09', 3) + 30)));
   const tilt = on(f, at('S09', 1), 18) * (1 - ease(prog(f, at('S09', 5), at('S09', 5) + 20)));

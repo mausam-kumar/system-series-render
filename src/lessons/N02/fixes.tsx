@@ -28,7 +28,7 @@ export const Defer: React.FC<{f: number}> = ({f}) => {
   const attr = f >= at('S20', 6) ? 'async' : 'defer';
   return (
     <div style={{position: 'absolute', inset: 0, opacity: o}}>
-      <Header n="Fix 1" title="defer" o={on(f, at('S20', 0))} />
+      <Header n="Fix 1" title={f >= at('S20', 6) ? 'defer and async' : 'defer'} o={on(f, at('S20', 0))} />
       <Tag x={1250} y={56} text={`<script ${attr} src="app.js">`} size={32} mono o={on(f, at('S20', 1))} color={LANE.client} />
       <Tag x={1250} y={146} text="attribute" size={32} o={span(f, at('S20', 2), at('S20', 3) + 30)} />
       {TL.map((t, k) => {
