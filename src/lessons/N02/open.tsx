@@ -55,7 +55,7 @@ const StepRow: React.FC<{f: number; y: number; appear: number[]; lit: number; up
       {STEP4.map((s, i) => {
         const q = on(f, appear[i], 12);
         const k = litAt ? on(f, litAt[i], 12) : i < upTo ? 1 : 0; // lit amount
-        const g = litAt ? k * (1 - on(f, litAt[i + 1] ?? Infinity, 12)) : lit === i ? 1 : 0; // focus glow amount
+        const g = litAt ? k * (litAt[i + 1] === undefined ? 1 : 1 - on(f, litAt[i + 1], 12)) : lit === i ? 1 : 0; // focus glow amount
         const c = Math.round(154 + (243 - 154) * k); // dim → text
         return (
           <div key={s} style={{fontFamily: FONT, fontSize: 40, fontWeight: 800, color: `rgb(${c},${c + 2},${c + 6})`, padding: '12px 30px', borderRadius: 16, opacity: q,
