@@ -4,7 +4,7 @@
  * N02 S44: the interview card again, with the four steps.
  */
 import React from 'react';
-import {FONT, LANE, SYS, FOCUS_RING, on, span} from '../../system';
+import {FONT, MONO, LANE, SYS, FOCUS_RING, on, span, ease} from '../../system';
 import {at, beatEnd, T, prog, nextStart} from './clock';
 import {InterviewCard, cardBox} from './cards';
 import {Tag, NewsPage, PhoneShell, ServerBox, Arrow, CodeBlock, CodeLine} from './bits';
@@ -69,7 +69,7 @@ export const Answer: React.FC<{f: number}> = ({f}) => {
   const upTo = lit.filter((a) => f >= a).length;
   const appear = [0, 1, 2, 3].map((i) => at('S28', 2) + i * 10);
   // S29: causes and the measuring panel
-  const causesO = span(f, at('S29', 0), at('S30', 0));
+  const causesO = span(f, at('S29', 0), at('S30', 0) - 4, 12); // r4: gone before the head panel comes in
   const causes: {text: string; at: number}[] = [
     {text: 'slow server', at: at('S29', 2)},
     {text: 'empty JavaScript app', at: at('S29', 3)},
@@ -77,23 +77,21 @@ export const Answer: React.FC<{f: number}> = ({f}) => {
     {text: 'blocking CSS / script', at: at('S29', 6)},
   ];
   // S30–S31: the head
-  const headO = span(f, at('S30', 0), at('S32', 0));
+  const headO = span(f, at('S30', 0) + 10, at('S32', 0), 12); // r4: after the causes have faded
   const fixing = f >= at('S31', 0);
   const red = on(f, at('S30', 1), 12);
-  const lines: CodeLine[] = !fixing
-    ? [
-        {text: '<head>'},
-        {text: '  <link rel="stylesheet" href="styles.css">', band: red, bandColor: LANE.error},
-        {text: '  <script src="app.js"></script>', band: red, bandColor: LANE.error},
-        {text: '</head>'},
-      ]
-    : [
-        {text: '<head>'},
-        {text: '  <style>/* first screen */</style>', o: on(f, at('S31', 2), 12), band: on(f, at('S31', 2), 12), bandColor: LANE.client},
-        {text: f >= at('S31', 1) ? '  <script defer src="app.js"></script>' : '  <script src="app.js"></script>', band: on(f, at('S31', 1), 12), bandColor: LANE.client},
-        {text: '  <link rel="stylesheet" href="styles.css">', band: on(f, at('S31', 3), 12), bandColor: LANE.client},
-        {text: '</head>'},
-      ];
+  // r4 (owner: jitter at 10:5x): the <style> slot opens smoothly (b2), then the link slides below the script (b3).
+  const grow = ease(prog(f, at('S31', 2), at('S31', 2) + 18));
+  const swap = ease(prog(f, at('S31', 3), at('S31', 3) + 20));
+  const deferIn = on(f, at('S31', 1), 10);
+  const redOut = red * (1 - on(f, at('S31', 0), 12));
+  const headLines = [
+    {slot: 0, text: '<head>'},
+    {slot: 1, text: '  <style>/* first screen */</style>', o: grow, band: grow, color: LANE.client},
+    {slot: 1 + grow + 2 * swap, text: '  <link rel="stylesheet" href="styles.css">', band: Math.max(redOut, on(f, at('S31', 3), 12)), color: f >= at('S31', 0) ? LANE.client : LANE.error},
+    {slot: 2 + grow - swap, text: '  <script src="app.js"></script>', alt: '  <script defer src="app.js"></script>', altO: deferIn, band: Math.max(redOut, deferIn), color: f >= at('S31', 0) ? LANE.client : LANE.error},
+    {slot: 3 + grow, text: '</head>'},
+  ];
   const fcpO = span(f, at('S32', 0), T.answer[1]);
   return (
     <div style={{position: 'absolute', inset: 0, opacity: o}}>
@@ -115,7 +113,24 @@ export const Answer: React.FC<{f: number}> = ({f}) => {
         </div>
       </div>
       {/* S30–S31 */}
-      <CodeBlock x={330} y={430} w={1260} size={36} lh={62} lines={lines} o={headO} title="news page · head" />
+      {headO > 0 ? (
+        <div style={{position: 'absolute', left: 330, top: 430, width: 1260, height: 70 + (4 + grow) * 62 + 28, opacity: headO, borderRadius: 22, background: '#10141C',
+          border: '2px solid rgba(255,255,255,0.16)', boxSizing: 'border-box'}}>
+          <div style={{position: 'absolute', left: 30, top: 16, fontFamily: FONT, fontSize: 30, fontWeight: 700, color: SYS.dim}}>news page · head</div>
+          {headLines.map((l) => {
+            const b = l.band ?? 0;
+            const txt = (t: string, oo: number) => (
+              <div style={{position: 'absolute', left: 18, top: 0, height: 62, display: 'flex', alignItems: 'center', fontFamily: MONO, fontSize: 36, color: SYS.text, whiteSpace: 'pre', opacity: oo}}>{t}</div>
+            );
+            return (
+              <div key={l.text} style={{position: 'absolute', left: 14, right: 14, top: 70 + l.slot * 62, height: 62, borderRadius: 10, opacity: l.o ?? 1,
+                background: b > 0 && l.color ? `${l.color}${Math.round(0x22 * b).toString(16).padStart(2, '0')}` : undefined, boxShadow: b > 0 && l.color ? `inset 0 0 0 ${3 * b}px ${l.color}` : undefined}}>
+                {l.alt ? <>{txt(l.text, 1 - (l.altO ?? 0))}{txt(l.alt, l.altO ?? 0)}</> : txt(l.text, 1)}
+              </div>
+            );
+          })}
+        </div>
+      ) : null}
       <Tag x={960} y={808} cx text="2 blockers" size={38} color={LANE.error} fill o={red * (1 - on(f, at('S31', 0), 10))} />
       <Tag x={1150} y={872} text="load later" size={36} color={LANE.client} fill o={on(f, at('S31', 3)) * headO} />
       {/* S32 */}
