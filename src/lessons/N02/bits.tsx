@@ -75,7 +75,7 @@ export const CodeBlock: React.FC<{x: number; y: number; w: number; lines: CodeLi
         const c = l.bandColor ?? '#FFFFFF';
         return (
           <div key={i} style={{position: 'absolute', left: 14, right: 14, top: top + i * lh, height: lh, borderRadius: 10, opacity: l.o ?? 1,
-            background: b > 0 ? `${c}${Math.round(0x22 * b).toString(16).padStart(2, '0')}` : undefined, boxShadow: b > 0 ? `inset 0 0 0 3px ${c}` : undefined}}>
+            background: b > 0 ? `${c}${Math.round(0x22 * b).toString(16).padStart(2, '0')}` : undefined, boxShadow: b > 0 ? `inset 0 0 0 3px ${c.length === 7 ? c + Math.round(255 * Math.min(1, b)).toString(16).padStart(2, '0') : c}` : undefined}}>
             <div style={{position: 'absolute', left: 18, top: 0, height: lh, display: 'flex', alignItems: 'center', fontFamily: MONO, fontSize: size, color: SYS.text, whiteSpace: 'pre'}}>
               <span style={{position: 'relative'}}>
                 {hl(l.text)}

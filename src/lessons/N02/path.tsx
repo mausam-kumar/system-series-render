@@ -120,7 +120,7 @@ const Dom: React.FC<{f: number}> = ({f}) => {
   const pieceOfLine = [0, 0, 0, 1, 2, 2, 2];
   const pieceOfNode = [0, 0, 0, 1, 2]; // html, body, h1, p, img
   const got = (k: number) => (streaming ? on(f, arr[k], 10) : 1);
-  const fresh = (k: number) => streaming && f >= arr[k] && f < arr[k] + 40; // just arrived: focus for ~1.3 s
+  const fresh = (k: number) => (streaming ? fw(f, arr[k], arr[k] + 40) : 0); // just arrived: focus for ~1.3 s, fading
   const a1 = at('S04', 1);
   const kids = fw(f, at('S04', 6), at('S04', 7));
   const reset = on(f, s0, 10); // at b7 the tree goes back to faint outlines, then fills piece by piece
@@ -134,14 +134,14 @@ const Dom: React.FC<{f: number}> = ({f}) => {
     const pk = pieceOfNode[k];
     const base = on(f, a1 + k * 8, 10);
     const oo = streaming ? base * (1 - reset * (1 - 0.15)) * (1 - got(pk)) + base * got(pk) : base;
-    return {...n, o: oo, color: fresh(pk) ? LANE.client : n.color, focus: n.focus || fresh(pk)};
+    return {...n, o: oo, color: fresh(pk) > 0.5 ? LANE.client : n.color, focus: Math.max(Number(n.focus ?? 0), fresh(pk))};
   });
   const dl = streaming ? Math.min(1, prog(f, s0 + 4, arr[2])) : 0; // download bar
   return (
     <div style={{position: 'absolute', inset: 0, opacity: o}}>
       <CodeBlock x={100} y={300} w={640} size={32} lh={56} title="index.html"
         lines={code.map((t, i) => ({text: t, o: on(f, at('S04', 0) + 8 + i * 5, 8) * (streaming ? 0.18 + 0.82 * got(pieceOfLine[i]) : 1),
-          band: fresh(pieceOfLine[i]) ? 1 : 0}))} />
+          band: fresh(pieceOfLine[i])}))} />
       {/* the file arriving over the network */}
       <div style={{position: 'absolute', left: 100, top: 790, width: 640, opacity: on(f, s0, 10)}}>
         <div style={{height: 18, borderRadius: 9, background: 'rgba(255,255,255,0.10)', overflow: 'hidden'}}>
