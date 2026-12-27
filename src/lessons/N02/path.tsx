@@ -4,7 +4,8 @@
  * layout boxes, paint, and two layers sliding together. S10: the row moves to the centre under the bracket.
  */
 import React from 'react';
-import {FONT, MONO, LANE, SYS, FOCUS_RING, on, span, ease} from '../../system';
+import {on, span, ease} from '../../system';
+import {FONT, MONO, LANE, SYS, FOCUS_RING, ring, fw} from './theme';
 import {at, beatEnd, T, prog, lerp, pick} from './clock';
 import {Tag, CodeBlock, Tree, TNode, NewsPage, ServerBox, Arrow, Spinner} from './bits';
 
@@ -43,9 +44,9 @@ export const Files: React.FC<{f: number}> = ({f}) => {
           return <div key={k} style={{borderRadius: '50%', background: lit, opacity: grid * (0.35 + 0.65 * ((k * 37) % 11) / 10), transform: `scale(${0.5 + 0.5 * grid})`}} />;
         })}
       </div>
-      <Tag x={1660} y={660} cx text="pixels" size={40} o={on(f, at('S03', 4))} focus={f >= at('S03', 4) && f < at('S03', 5)} />
+      <Tag x={1660} y={660} cx text="pixels" size={40} o={on(f, at('S03', 4))} focus={fw(f, at('S03', 4), at('S03', 5))} />
       <Tag x={1660} y={770} cx text="files → pixels" size={36} color={LANE.client} o={on(f, at('S03', 5))} />
-      <Tag x={1660} y={870} cx text="6 steps" size={40} o={on(f, at('S03', 6))} focus={f >= at('S03', 6)} />
+      <Tag x={1660} y={870} cx text="6 steps" size={40} o={on(f, at('S03', 6))} focus={on(f, at('S03', 6), 8)} />
     </div>
   );
 };
@@ -76,8 +77,8 @@ const StepRow: React.FC<{f: number}> = ({f}) => {
         const after = i > 3 ? wait : 0;
         return (
           <div key={s} style={{position: 'absolute', left: r.x, top: r.y, width: r.w, height: r.h, opacity: appear(i) * (1 - 0.6 * after), borderRadius: 18, boxSizing: 'border-box',
-            border: amber > 0.5 ? `4px solid ${LANE.wait}` : isLit ? '4px solid #FFFFFF' : '3px dashed rgba(255,255,255,0.35)', background: isLit ? 'rgba(255,255,255,0.07)' : 'transparent',
-            boxShadow: cur === i ? FOCUS_RING : undefined, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: 6}}>
+            border: amber > 0.5 ? `4px solid ${LANE.wait}` : isLit ? '4px solid #7DD3FC' : '3px dashed rgba(148,163,184,0.4)', background: isLit ? 'linear-gradient(180deg, rgba(125,211,252,0.16), rgba(125,211,252,0.05))' : 'transparent',
+            boxShadow: ring(f < at('S10', 0) + 8 ? fw(f, lit[i], lit[i + 1] ?? at('S10', 0)) : 0), display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: 6}}>
             <div style={{fontFamily: FONT, fontSize: 30, fontWeight: 700, color: SYS.dim}}>{i + 1}</div>
             <div style={{fontFamily: FONT, fontSize: 36, fontWeight: 800, color: isLit ? SYS.text : 'transparent', whiteSpace: 'nowrap'}}>{s}</div>
           </div>
@@ -121,13 +122,13 @@ const Dom: React.FC<{f: number}> = ({f}) => {
   const got = (k: number) => (streaming ? on(f, arr[k], 10) : 1);
   const fresh = (k: number) => streaming && f >= arr[k] && f < arr[k] + 40; // just arrived: focus for ~1.3 s
   const a1 = at('S04', 1);
-  const kids = f >= at('S04', 6) && f < at('S04', 7);
+  const kids = fw(f, at('S04', 6), at('S04', 7));
   const reset = on(f, s0, 10); // at b7 the tree goes back to faint outlines, then fills piece by piece
   const nodes: TNode[] = [
     {id: 'html', label: 'html', x: 1300, y: 340},
-    {id: 'body', label: 'body', x: 1300, y: 490, parent: 'html', focus: f >= at('S04', 5) && f < at('S04', 7)},
-    {id: 'h1', label: 'h1', x: 1040, y: 650, parent: 'body', color: kids ? LANE.client : undefined, focus: f >= at('S04', 3) && f < at('S04', 5)},
-    {id: 'p', label: 'p', x: 1300, y: 650, parent: 'body', color: kids ? LANE.client : undefined, focus: f >= at('S04', 4) && f < at('S04', 5)},
+    {id: 'body', label: 'body', x: 1300, y: 490, parent: 'html', focus: fw(f, at('S04', 5), at('S04', 7))},
+    {id: 'h1', label: 'h1', x: 1040, y: 650, parent: 'body', color: kids ? LANE.client : undefined, focus: fw(f, at('S04', 3), at('S04', 5))},
+    {id: 'p', label: 'p', x: 1300, y: 650, parent: 'body', color: kids ? LANE.client : undefined, focus: fw(f, at('S04', 4), at('S04', 5))},
     {id: 'img', label: 'img', x: 1560, y: 650, parent: 'body', color: kids ? LANE.client : undefined},
   ].map((n, k) => {
     const pk = pieceOfNode[k];
@@ -168,7 +169,7 @@ const Cssom: React.FC<{f: number}> = ({f}) => {
   const treeO = on(f, at('S05', 1), 12) * (waiting ? 0.25 : 1);
   const nodes: TNode[] = [
     {id: 'body', label: 'body', sub: 'font-size: 18px', x: 1300, y: 380},
-    {id: 'h1', label: 'h1', sub: later ? 'color: blue' : 'color: red', x: 1060, y: 600, parent: 'body', focus: f >= at('S05', 6)},
+    {id: 'h1', label: 'h1', sub: later ? 'color: blue' : 'color: red', x: 1060, y: 600, parent: 'body', focus: on(f, at('S05', 6), 8)},
     {id: 'p', label: 'p', sub: 'color: gray', x: 1540, y: 600, parent: 'body'},
   ].map((n, k) => ({...n, o: on(f, at('S05', 1) + k * 8, 10)}));
   return (
@@ -216,10 +217,10 @@ const RenderTree: React.FC<{f: number}> = ({f}) => {
   const strike = prog(f, at('S06', 5), at('S06', 5) + 16);
   const rt: TNode[] = [
     {id: 'rb', label: 'body', x: 1400, y: 440},
-    {id: 'rh', label: 'h1', sub: 'color: blue', x: 1120, y: 650, parent: 'rb', focus: f >= at('S06', 3) && f < at('S06', 4)},
-    {id: 'rd', label: 'div.ad', sub: 'display: none', x: 1400, y: 650, parent: 'rb', color: f >= at('S06', 4) ? LANE.error : undefined, focus: f >= at('S06', 4) && f < at('S06', 5), strike,
+    {id: 'rh', label: 'h1', sub: 'color: blue', x: 1120, y: 650, parent: 'rb', focus: fw(f, at('S06', 3), at('S06', 4))},
+    {id: 'rd', label: 'div.ad', sub: 'display: none', x: 1400, y: 650, parent: 'rb', color: f >= at('S06', 4) ? LANE.error : undefined, focus: fw(f, at('S06', 4), at('S06', 5)), strike,
       dim: prog(f, at('S06', 5) + 20, at('S06', 5) + 36)},
-    {id: 'rp', label: 'p', sub: 'color: gray', x: 1680, y: 650, parent: 'rb', focus: f >= at('S06', 3) && f < at('S06', 4)},
+    {id: 'rp', label: 'p', sub: 'color: gray', x: 1680, y: 650, parent: 'rb', focus: fw(f, at('S06', 3), at('S06', 4))},
   ].map((n, k) => ({...n, o: on(f, j + k * 6, 10)}));
   return (
     <div style={{position: 'absolute', inset: 0, opacity: o}}>
@@ -230,7 +231,7 @@ const RenderTree: React.FC<{f: number}> = ({f}) => {
       <div style={{position: 'absolute', left: 300, top: 585, fontFamily: FONT, fontSize: 48, fontWeight: 800, color: SYS.dim, opacity: on(f, a + 10)}}>+</div>
       <Arrow a={[820, 610]} b={[960, 610]} p={prog(f, at('S06', 1), at('S06', 1) + 16)} width={6} />
       <Tree nodes={rt} size={32} />
-      <Tag x={1400} y={300} cx text="render tree" size={42} o={on(f, at('S06', 2))} focus={f >= at('S06', 2) && f < at('S06', 3)} />
+      <Tag x={1400} y={300} cx text="render tree" size={42} o={on(f, at('S06', 2))} focus={fw(f, at('S06', 2), at('S06', 3))} />
       <Tag x={1400} y={790} cx text="display: none = hidden" size={36} color={LANE.error} o={on(f, at('S06', 4))} mono />
     </div>
   );
@@ -292,7 +293,7 @@ const Composite: React.FC<{f: number}> = ({f}) => {
       <Tag x={120} y={330} text="layer 2" size={36} o={on(f, at('S09', 2)) * (1 - on(f, at('S09', 4), 10))} />
       <Tag x={120} y={720} text="layer 1" size={36} o={on(f, at('S09', 2)) * (1 - on(f, at('S09', 4), 10))} />
       <Tag x={1480} y={330} text="clear sheet" size={36} o={span(f, at('S09', 2), at('S09', 3))} />
-      <Tag x={1480} y={500} text="composite" size={42} o={on(f, at('S09', 4))} focus={f >= at('S09', 4) && f < at('S09', 5)} />
+      <Tag x={1480} y={500} text="composite" size={42} o={on(f, at('S09', 4))} focus={fw(f, at('S09', 4), at('S09', 5))} />
       <Tag x={1480} y={620} text="page appears" size={38} color={LANE.client} fill o={on(f, at('S09', 5) + 10)} />
     </div>
   );
@@ -312,7 +313,7 @@ const Bracket: React.FC<{f: number}> = ({f}) => {
       <Arrow a={[1598, 515]} b={[1660, 515]} p={on(f, at('S10', 0) + 24, 12)} />
       <div style={{position: 'absolute', left: 1676, top: 440, width: 200, height: 150, borderRadius: 18, border: `4px solid ${LANE.client}`, background: `${LANE.client}22`, boxSizing: 'border-box',
         display: 'flex', alignItems: 'center', justifyContent: 'center', textAlign: 'center', fontFamily: FONT, fontSize: 36, fontWeight: 800, color: SYS.text, lineHeight: 1.15,
-        opacity: on(f, at('S10', 0) + 30) * (1 - 0.6 * wait), boxShadow: f >= at('S10', 1) && f < at('S10', 2) ? FOCUS_RING : undefined}}>page appears</div>
+        opacity: on(f, at('S10', 0) + 30) * (1 - 0.6 * wait), boxShadow: ring(fw(f, at('S10', 1), at('S10', 2)))}}>page appears</div>
       <Tag x={60 + 3 * 258 + 115} y={640} cx text="waiting…" size={36} color={LANE.wait} o={wait} />
       <Spinner x={60 + 3 * 258 + 115} y={780} f={f} o={wait} />
       <NewsPage x={1656} y={640} w={240} h={250} parts={{}} o={on(f, at('S10', 3))} />

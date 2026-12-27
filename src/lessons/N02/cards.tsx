@@ -5,11 +5,12 @@
  * the summary card has five lines and no step chips. Card lines are short keywords, never the voice's sentences.
  */
 import React from 'react';
-import {FONT, LANE, SYS, FOCUS_RING, on, span, pulse} from '../../system';
+import {on, span, pulse} from '../../system';
+import {FONT, LANE, SYS, FOCUS_RING, ring, fw, PANEL_BG, PANEL_BORDER, PANEL_SHADOW} from './theme';
 import {clamp01} from './clock';
 
-export const CARD_BG = SYS.panel;
-export const cardBox = (o: number): React.CSSProperties => ({position: 'absolute', borderRadius: 28, background: CARD_BG, border: '2px solid rgba(255,255,255,0.12)', boxSizing: 'border-box', opacity: o});
+export const CARD_BG = PANEL_BG;
+export const cardBox = (o: number): React.CSSProperties => ({position: 'absolute', borderRadius: 28, background: CARD_BG, border: PANEL_BORDER, boxShadow: PANEL_SHADOW, boxSizing: 'border-box', opacity: o});
 
 /** A small person (the interviewer). */
 export const Person: React.FC<{x: number; y: number; s?: number; color?: string; o?: number}> = ({x, y, s = 1, color = '#FFFFFF', o = 1}) =>
@@ -21,9 +22,9 @@ export const Person: React.FC<{x: number; y: number; s?: number; color?: string;
   ) : null;
 
 /** The interview card: "Interviewer" and the one line. */
-export const InterviewCard: React.FC<{x: number; y: number; w: number; text: string; o: number; textO: number; focus?: boolean; size?: number}> = ({x, y, w, text, o, textO, focus, size = 60}) =>
+export const InterviewCard: React.FC<{x: number; y: number; w: number; text: string; o: number; textO: number; focus?: boolean | number; size?: number}> = ({x, y, w, text, o, textO, focus, size = 60}) =>
   o > 0 ? (
-    <div style={{...cardBox(o), left: x, top: y, width: w, padding: '34px 56px 44px', boxShadow: focus ? FOCUS_RING : undefined}}>
+    <div style={{...cardBox(o), left: x, top: y, width: w, padding: '34px 56px 44px', boxShadow: ring(focus)}}>
       <div style={{display: 'flex', alignItems: 'center', gap: 18}}>
         <div style={{position: 'relative', width: 46, height: 54}}><Person x={0} y={0} s={0.76} color={SYS.dim} /></div>
         <div style={{fontFamily: FONT, fontSize: 34, fontWeight: 700, color: SYS.dim, letterSpacing: 1}}>Interviewer</div>
@@ -131,7 +132,7 @@ export const QuickCard: React.FC<{f: number; q: QuickItem}> = ({f, q}) => {
       {vo > 0 ? (
         <div style={{position: 'absolute', left: 200, top: 470, width: 1520, opacity: vo, transform: `translateY(${(1 - vo) * 10}px)`}}>
           <div style={{display: 'inline-block', fontFamily: FONT, fontSize: 64, fontWeight: 800, color: SYS.text, padding: '8px 34px', borderRadius: 18,
-            border: `4px solid ${myth ? LANE.error : 'rgba(255,255,255,0.6)'}`, boxShadow: pulse(f, q.verdictAt) > 0 ? FOCUS_RING : undefined}}>{q.verdict}</div>
+            border: `4px solid ${myth ? LANE.error : 'rgba(255,255,255,0.6)'}`, boxShadow: ring(pulse(f, q.verdictAt))}}>{q.verdict}</div>
           <div style={{display: 'flex', flexWrap: 'wrap', gap: 26, marginTop: 40}}>
             {q.chips.map((c, i) => {
               const co = on(f, c.at, 12);

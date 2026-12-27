@@ -77,6 +77,8 @@ export const N02: React.FC = () => {
   const f = useCurrentFrame();
   return (
     <Desk>
+      {/* r5 modern backdrop (N02 only): deep blue-black with soft violet and cyan glows */}
+      <div style={{position: 'absolute', inset: 0, background: 'radial-gradient(1300px 760px at 8% -5%, rgba(124,58,237,0.17), transparent 62%), radial-gradient(1200px 760px at 100% 105%, rgba(6,182,212,0.14), transparent 62%), linear-gradient(180deg, #0A0F1C 0%, #070A12 100%)'}} />
       {!timing.provisional && !timing.stub ? (
         <Sequence from={LEAD}>
           <Audio src={staticFile('lessons/N02/voice.wav')} />

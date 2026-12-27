@@ -4,10 +4,11 @@
  * N02 S44: the interview card again, with the four steps.
  */
 import React from 'react';
-import {FONT, MONO, LANE, SYS, FOCUS_RING, on, span, ease} from '../../system';
+import {on, span, ease} from '../../system';
+import {FONT, MONO, LANE, SYS, FOCUS_RING, ring, fw} from './theme';
 import {at, beatEnd, T, prog, nextStart} from './clock';
 import {InterviewCard, cardBox} from './cards';
-import {Tag, NewsPage, PhoneShell, ServerBox, Arrow, CodeBlock, CodeLine} from './bits';
+import {Tag, NewsPage, PhoneShell, ServerBox, Arrow, CodeBlock, CodeLine, hl} from './bits';
 
 export const INTERVIEW_LINE = 'News page: white screen for 3 s. Why?';
 export const STEP4 = ['1 Measure', '2 Find blockers', '3 Fix', '4 Measure again'];
@@ -21,7 +22,7 @@ export const Opening: React.FC<{f: number}> = ({f}) => {
   const timer = prog(f, at('S01', 2), beatEnd('S01', 2));
   return (
     <div style={{position: 'absolute', inset: 0, opacity: o}}>
-      <InterviewCard x={260} y={70} w={1400} text={INTERVIEW_LINE} o={on(f, T.open[0], 18)} textO={on(f, at('S01', 1), 14)} focus={f >= at('S01', 10) && f < at('S01', 11)} />
+      <InterviewCard x={260} y={70} w={1400} text={INTERVIEW_LINE} o={on(f, T.open[0], 18)} textO={on(f, at('S01', 1), 14)} focus={fw(f, at('S01', 10), at('S01', 11))} />
       <PhoneShell x={600} y={350} w={330} h={610} o={on(f, at('S01', 1))}>
         <NewsPage x={0} y={0} w={292} h={550} frame={false} parts={{head: pageOn, img: pageOn, text: pageOn}} />
       </PhoneShell>
@@ -34,13 +35,13 @@ export const Opening: React.FC<{f: number}> = ({f}) => {
       </div>
       {/* b4–b7: the clue */}
       <div style={{position: 'absolute', left: 0, top: 0, opacity: right1}}>
-        <Tag x={1040} y={540} text="Clue: HTML arrives in 0.4 s" size={40} o={on(f, at('S01', 4))} focus={f >= at('S01', 6) && f < at('S01', 7)} />
+        <Tag x={1040} y={540} text="Clue: HTML arrives in 0.4 s" size={40} o={on(f, at('S01', 4))} focus={fw(f, at('S01', 6), at('S01', 7))} />
         <ServerBox x={1100} y={680} w={260} h={180} o={on(f, at('S01', 5))} />
         <Arrow a={[1088, 770]} b={[946, 770]} p={prog(f, at('S01', 6), at('S01', 6) + 18)} color={LANE.client} />
         <Tag x={1400} y={738} text="on time" size={36} color={LANE.client} fill o={on(f, at('S01', 7))} />
       </div>
       {/* b12–b13: the idea's name */}
-      <Tag x={1040} y={470} text="Critical rendering path" size={52} o={on(f, at('S01', 12))} focus={f >= at('S01', 12) && f < at('S01', 13)} />
+      <Tag x={1040} y={470} text="Critical rendering path" size={52} o={on(f, at('S01', 12))} focus={fw(f, at('S01', 12), at('S01', 13))} />
       <Tag x={1040} y={620} text="rendering = drawing the page" size={38} color={LANE.client} o={on(f, at('S01', 13))} />
     </div>
   );
@@ -59,7 +60,7 @@ const StepRow: React.FC<{f: number; y: number; appear: number[]; lit: number; up
         const c = Math.round(154 + (243 - 154) * k); // dim → text
         return (
           <div key={s} style={{fontFamily: FONT, fontSize: 40, fontWeight: 800, color: `rgb(${c},${c + 2},${c + 6})`, padding: '12px 30px', borderRadius: 16, opacity: q,
-            border: `4px solid rgba(255,255,255,${0.35 + 0.65 * k})`, background: `rgba(255,255,255,${0.08 * k})`,
+            border: `4px solid rgba(${Math.round(148 - 23 * k)},${Math.round(163 + 48 * k)},${Math.round(184 + 68 * k)},${0.4 + 0.6 * k})`, background: `rgba(125,211,252,${0.10 * k})`,
             boxShadow: g > 0 ? `0 0 0 ${6 * g}px rgba(255,255,255,${g}), 0 0 34px 10px rgba(255,255,255,${0.35 * g})` : undefined}}>{s}</div>
         );
       })}
@@ -100,14 +101,14 @@ export const Answer: React.FC<{f: number}> = ({f}) => {
   const fcpO = span(f, at('S32', 0), T.answer[1]);
   return (
     <div style={{position: 'absolute', inset: 0, opacity: o}}>
-      <InterviewCard x={260} y={44} w={1400} size={50} text={INTERVIEW_LINE} o={on(f, at('S28', 0), 18)} textO={1} focus={f >= at('S28', 1) && f < at('S28', 2)} />
+      <InterviewCard x={260} y={44} w={1400} size={50} text={INTERVIEW_LINE} o={on(f, at('S28', 0), 18)} textO={1} focus={fw(f, at('S28', 1), at('S28', 2))} />
       <StepRow f={f} y={300} appear={appear} lit={upTo - 1} upTo={upTo} litAt={lit} />
       {/* S29 */}
       <div style={{position: 'absolute', inset: 0, opacity: causesO}}>
         <div style={{position: 'absolute', left: 140, top: 430, fontFamily: FONT, fontSize: 34, fontWeight: 700, color: SYS.dim, opacity: on(f, at('S29', 1))}}>Many causes</div>
         {causes.map((c, i) => (
           <Tag key={c.text} x={140} y={500 + i * 108} text={c.text} size={38} o={on(f, c.at)} color={i === 3 ? LANE.error : 'rgba(255,255,255,0.6)'}
-            strike={i === 0 ? prog(f, at('S29', 9), at('S29', 9) + 16) : 0} focus={i === 3 && f >= at('S29', 10)} />
+            strike={i === 0 ? prog(f, at('S29', 9), at('S29', 9) + 16) : 0} focus={i === 3 && on(f, at('S29', 10), 8)} />
         ))}
         <Tag x={520} y={500} text="HTML: 0.4 s" size={34} color={LANE.client} fill o={on(f, at('S29', 9) + 10)} />
         <div style={{...cardBox(on(f, at('S29', 7))), left: 1010, top: 470, width: 770, height: 440, padding: '34px 44px'}}>
@@ -119,13 +120,13 @@ export const Answer: React.FC<{f: number}> = ({f}) => {
       </div>
       {/* S30–S31 */}
       {headO > 0 ? (
-        <div style={{position: 'absolute', left: 330, top: 430, width: 1260, height: 70 + (4 + grow) * 62 + 28, opacity: headO, borderRadius: 22, background: '#10141C',
-          border: '2px solid rgba(255,255,255,0.16)', boxSizing: 'border-box'}}>
+        <div style={{position: 'absolute', left: 330, top: 430, width: 1260, height: 70 + (4 + grow) * 62 + 28, opacity: headO, borderRadius: 22, background: 'linear-gradient(180deg, rgba(30,41,66,0.92) 0%, rgba(17,23,39,0.94) 100%)',
+          border: '1px solid rgba(148,163,184,0.22)', boxShadow: '0 20px 50px rgba(0,0,0,0.45)', boxSizing: 'border-box'}}>
           <div style={{position: 'absolute', left: 30, top: 16, fontFamily: FONT, fontSize: 30, fontWeight: 700, color: SYS.dim}}>news page · head</div>
           {headLines.map((l) => {
             const b = l.band ?? 0;
             const txt = (t: string, oo: number) => (
-              <div style={{position: 'absolute', left: 18, top: 0, height: 62, display: 'flex', alignItems: 'center', fontFamily: MONO, fontSize: 36, color: SYS.text, whiteSpace: 'pre', opacity: oo}}>{t}</div>
+              <div style={{position: 'absolute', left: 18, top: 0, height: 62, display: 'flex', alignItems: 'center', fontFamily: MONO, fontSize: 36, color: SYS.text, whiteSpace: 'pre', opacity: oo}}>{hl(t)}</div>
             );
             return (
               <div key={l.text} style={{position: 'absolute', left: 14, right: 14, top: 70 + l.slot * 62, height: 62, borderRadius: 10, opacity: l.o ?? 1,
@@ -158,7 +159,7 @@ export const Close: React.FC<{f: number}> = ({f}) => {
   const a = at('S44', 2);
   return (
     <div style={{position: 'absolute', inset: 0, opacity: o}}>
-      <InterviewCard x={260} y={230} w={1400} text={INTERVIEW_LINE} o={on(f, at('S44', 0), 18)} textO={1} focus={f >= at('S44', 1) && f < a} />
+      <InterviewCard x={260} y={230} w={1400} text={INTERVIEW_LINE} o={on(f, at('S44', 0), 18)} textO={1} focus={fw(f, at('S44', 1), a)} />
       <StepRow f={f} y={640} appear={[0, 1, 2, 3].map((i) => a + i * 8)} lit={-1} upTo={4} />
     </div>
   );

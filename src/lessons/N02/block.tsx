@@ -5,7 +5,8 @@
  * The timeline is a drawing of the idea (no measured numbers besides the script's own "3 s").
  */
 import React from 'react';
-import {FONT, LANE, SYS, FOCUS_RING, on, span} from '../../system';
+import {on, span} from '../../system';
+import {FONT, LANE, SYS, FOCUS_RING, ring, fw} from './theme';
 import {at, beatEnd, sceneEnd, T, prog} from './clock';
 import {Tag, CodeBlock, CodeLine, NewsPage, PhoneShell, Bar, Arrow, Cross} from './bits';
 
@@ -43,7 +44,7 @@ const T_END = 3.4;
 
 const TINT: Record<string, string> = {[LANE.error]: '#FCA5A5', [LANE.wait]: '#FDE68A'}; // lighter text on dashed bars
 
-const ModernBar: React.FC<{i: number; a: number; b: number; tc: number; color: string; text?: string; dashed?: boolean; o?: number; focus?: boolean; dark?: boolean}> = ({
+const ModernBar: React.FC<{i: number; a: number; b: number; tc: number; color: string; text?: string; dashed?: boolean; o?: number; focus?: boolean | number; dark?: boolean}> = ({
   i, a, b, tc, color, text, dashed, o = 1, focus, dark}) => {
   const p = b <= a ? 0 : Math.max(0, Math.min(1, (tc - a) / (b - a)));
   if (p <= 0 || o <= 0) return null;
@@ -52,7 +53,7 @@ const ModernBar: React.FC<{i: number; a: number; b: number; tc: number; color: s
     <div style={{position: 'absolute', left: sx(a) + 3, top: barY(i), width: Math.max(8, w), height: BH, opacity: o, borderRadius: 16, boxSizing: 'border-box', overflow: 'hidden',
       background: dashed ? `${color}1F` : `linear-gradient(180deg, ${color} 0%, ${color}D9 100%)`,
       border: dashed ? `3px dashed ${color}` : '1px solid rgba(255,255,255,0.25)',
-      boxShadow: focus ? FOCUS_RING : dashed ? 'none' : `0 0 28px ${color}55, inset 0 2px 0 rgba(255,255,255,0.35)`,
+      boxShadow: ring(focus) ?? (dashed ? 'none' : `0 0 28px ${color}55, inset 0 2px 0 rgba(255,255,255,0.35)`),
       display: 'flex', alignItems: 'center', paddingLeft: 18}}>
       {text && w > text.length * 17 + 30 ? <span style={{fontFamily: FONT, fontSize: 30, fontWeight: 800, letterSpacing: 0.2, whiteSpace: 'nowrap',
         color: dashed ? (TINT[color] ?? color) : SYS.desk}}>{text}</span> : null}
@@ -60,10 +61,10 @@ const ModernBar: React.FC<{i: number; a: number; b: number; tc: number; color: s
   );
 };
 
-const Pill: React.FC<{x: number; y: number; text: string; color: string; o: number; focus?: boolean}> = ({x, y, text, color, o, focus}) =>
+const Pill: React.FC<{x: number; y: number; text: string; color: string; o: number; focus?: boolean | number}> = ({x, y, text, color, o, focus}) =>
   o > 0 ? (
     <div style={{position: 'absolute', left: x, top: y, opacity: o, fontFamily: FONT, fontSize: 28, fontWeight: 800, color: TINT[color] ?? color, padding: '4px 16px', borderRadius: 999,
-      background: `${color}24`, border: `2px solid ${color}88`, whiteSpace: 'nowrap', boxShadow: focus ? FOCUS_RING : undefined}}>{text}</div>
+      background: `${color}24`, border: `2px solid ${color}88`, whiteSpace: 'nowrap', boxShadow: ring(focus)}}>{text}</div>
   ) : null;
 
 export const Timeline: React.FC<{f: number}> = ({f}) => {
@@ -83,7 +84,7 @@ export const Timeline: React.FC<{f: number}> = ({f}) => {
     text: t,
     band: i === 2 ? lineBand(at('S14', 1), at('S14', 3)) : i === 3 ? lineBand(at('S15', 0), at('S15', 2)) : 0,
   }));
-  const focusDl = f >= at('S16', 1) && f < at('S16', 2);
+  const focusDl = fw(f, at('S16', 1), at('S16', 2));
   const broken = span(f, at('S14', 4), at('S14', 6), 10);
   const showJs = on(f, at('S15', 0), 12);
   const showStop = on(f, at('S15', 2), 12);
@@ -115,7 +116,7 @@ export const Timeline: React.FC<{f: number}> = ({f}) => {
 
       {/* the card */}
       <div style={{position: 'absolute', left: CARD.x, top: CARD.y, width: CARD.w, height: CARD.h, borderRadius: 28, boxSizing: 'border-box',
-        background: 'linear-gradient(180deg, #161B26 0%, #10141C 100%)', border: '1px solid rgba(255,255,255,0.09)', boxShadow: '0 24px 60px rgba(0,0,0,0.45)'}} />
+        background: 'linear-gradient(180deg, rgba(30,41,66,0.85) 0%, rgba(17,23,39,0.9) 100%)', border: '1px solid rgba(148,163,184,0.2)', boxShadow: '0 24px 60px rgba(0,0,0,0.45), inset 0 1px 0 rgba(255,255,255,0.06)'}} />
       {/* gridlines every 0.5 s */}
       {[0, 0.5, 1, 1.5, 2, 2.5, 3].map((s) => (
         <div key={s} style={{position: 'absolute', left: sx(s), top: LANE_Y[0] - 8, width: 2, height: LANE_Y[3] + LH - LANE_Y[0] + 16,
@@ -131,8 +132,8 @@ export const Timeline: React.FC<{f: number}> = ({f}) => {
           </div>
         </React.Fragment>
       ))}
-      <Pill x={142} y={LANE_Y[1] + 50} text="render-blocking" color={LANE.error} o={on(f, at('S14', 6))} focus={f >= at('S14', 6) && f < at('S15', 0)} />
-      <Pill x={142} y={LANE_Y[2] + 50} text="parser-blocking" color={LANE.error} o={on(f, at('S15', 12)) * showJs} focus={f >= at('S15', 12) && f < at('S15', 13)} />
+      <Pill x={142} y={LANE_Y[1] + 50} text="render-blocking" color={LANE.error} o={on(f, at('S14', 6))} focus={fw(f, at('S14', 6), at('S15', 0))} />
+      <Pill x={142} y={LANE_Y[2] + 50} text="parser-blocking" color={LANE.error} o={on(f, at('S15', 12)) * showJs} focus={fw(f, at('S15', 12), at('S15', 13))} />
 
       {/* parser: HTML → stopped → HTML again */}
       <ModernBar i={0} a={0} b={0.4} tc={tc} color={LANE.client} text="HTML" />
@@ -141,13 +142,13 @@ export const Timeline: React.FC<{f: number}> = ({f}) => {
       {/* styles.css */}
       <ModernBar i={1} a={0.3} b={2.4} tc={tc} color={LANE.wait} text="download" focus={focusDl} />
       {/* app.js: download → waits → run, on one lane */}
-      <ModernBar i={2} a={0.35} b={1.6} tc={tc} color={LANE.wait} text="download" o={showJs} focus={focusDl || (f >= at('S15', 7) && f < at('S15', 8))} />
+      <ModernBar i={2} a={0.35} b={1.6} tc={tc} color={LANE.wait} text="download" o={showJs} focus={focusDl || (fw(f, at('S15', 7), at('S15', 8)))} />
       <ModernBar i={2} a={1.6} b={2.4} tc={tc} color={LANE.wait} text={f < at('S15', 14) ? "can't run yet" : 'waits for CSS'} dashed o={showWait * showJs}
-        focus={f >= at('S15', 14) && f < at('S16', 0)} />
-      <ModernBar i={2} a={2.4} b={2.9} tc={tc} color="#FFFFFF" text="run" o={showJs} focus={f >= at('S16', 2) && f < at('S16', 3)} />
+        focus={fw(f, at('S15', 14), at('S16', 0))} />
+      <ModernBar i={2} a={2.4} b={2.9} tc={tc} color="#FFFFFF" text="run" o={showJs} focus={fw(f, at('S16', 2), at('S16', 3))} />
       {/* screen: white until the first paint */}
       <ModernBar i={3} a={0} b={3.2} tc={Math.max(tc, 0.001)} color="#E5E7EB" text={f >= at('S16', 0) ? 'white screen · 3 s on a slow phone' : 'white screen'} o={showScreen}
-        focus={f >= at('S16', 5)} />
+        focus={on(f, at('S16', 5), 8)} />
       {/* first paint: a pink marker across the lanes + the paint chip on the screen lane */}
       <div style={{position: 'absolute', left: sx(3.2) - 1, top: LANE_Y[0] - 8, width: 3, height: LANE_Y[3] + LH - LANE_Y[0] + 16, background: LANE.commit, opacity: painted, boxShadow: `0 0 16px ${LANE.commit}`}} />
       <div style={{position: 'absolute', left: sx(3.2) + 12, top: barY(3), height: BH, display: 'flex', alignItems: 'center', opacity: painted}}>
@@ -173,10 +174,10 @@ export const Images: React.FC<{f: number}> = ({f}) => {
   const img = on(f, at('S17', 4), 14);
   return (
     <div style={{position: 'absolute', inset: 0, opacity: o}}>
-      <NewsPage x={560} y={110} w={800} h={800} f={f} parts={{head: 1, text: 1, img, imgSpinner: 1 - img}} focus={f >= at('S17', 1) && f < at('S17', 2)} />
+      <NewsPage x={560} y={110} w={800} h={800} f={f} parts={{head: 1, text: 1, img, imgSpinner: 1 - img}} focus={fw(f, at('S17', 1), at('S17', 2))} />
       <Tag x={120} y={300} text="first paint" size={40} color={LANE.commit} fill o={on(f, at('S17', 1))} />
       <Tag x={120} y={410} text="text first" size={36} o={on(f, at('S17', 3))} />
-      <Tag x={1400} y={440} text="images: not blocking" size={40} color={LANE.client} o={on(f, at('S17', 2))} focus={f >= at('S17', 2) && f < at('S17', 3)} />
+      <Tag x={1400} y={440} text="images: not blocking" size={40} color={LANE.client} o={on(f, at('S17', 2))} focus={fw(f, at('S17', 2), at('S17', 3))} />
       <Tag x={1400} y={560} text="image: when ready" size={36} o={on(f, at('S17', 4))} />
     </div>
   );
