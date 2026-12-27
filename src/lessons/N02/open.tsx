@@ -47,15 +47,20 @@ export const Opening: React.FC<{f: number}> = ({f}) => {
 };
 
 /** The four step tags in one row, centred on y. `lit` = index lit (focus), -1 none; `upTo` = how many are lit (white border). */
-const StepRow: React.FC<{f: number; y: number; appear: number[]; lit: number; upTo: number; o?: number}> = ({f, y, appear, lit, upTo, o = 1}) =>
+// r4 (owner: jitter at 10:5x): the border width no longer changes when a step lights (it moved the centred row by a few px),
+// and the light and the focus glow fade in over 12 frames instead of switching in one frame.
+const StepRow: React.FC<{f: number; y: number; appear: number[]; lit: number; upTo: number; o?: number; litAt?: number[]}> = ({f, y, appear, lit, upTo, o = 1, litAt}) =>
   o > 0 ? (
     <div style={{position: 'absolute', left: 0, right: 0, top: y, display: 'flex', justifyContent: 'center', gap: 34, opacity: o}}>
       {STEP4.map((s, i) => {
         const q = on(f, appear[i], 12);
-        const isLit = i < upTo;
+        const k = litAt ? on(f, litAt[i], 12) : i < upTo ? 1 : 0; // lit amount
+        const g = litAt ? k * (1 - on(f, litAt[i + 1] ?? Infinity, 12)) : lit === i ? 1 : 0; // focus glow amount
+        const c = Math.round(154 + (243 - 154) * k); // dim → text
         return (
-          <div key={s} style={{fontFamily: FONT, fontSize: 40, fontWeight: 800, color: isLit ? SYS.text : SYS.dim, padding: '12px 30px', borderRadius: 16, opacity: q,
-            border: isLit ? '4px solid #FFFFFF' : '3px solid rgba(255,255,255,0.35)', background: isLit ? 'rgba(255,255,255,0.08)' : 'transparent', boxShadow: lit === i ? FOCUS_RING : undefined}}>{s}</div>
+          <div key={s} style={{fontFamily: FONT, fontSize: 40, fontWeight: 800, color: `rgb(${c},${c + 2},${c + 6})`, padding: '12px 30px', borderRadius: 16, opacity: q,
+            border: `4px solid rgba(255,255,255,${0.35 + 0.65 * k})`, background: `rgba(255,255,255,${0.08 * k})`,
+            boxShadow: g > 0 ? `0 0 0 ${6 * g}px rgba(255,255,255,${g}), 0 0 34px 10px rgba(255,255,255,${0.35 * g})` : undefined}}>{s}</div>
         );
       })}
     </div>
@@ -88,15 +93,15 @@ export const Answer: React.FC<{f: number}> = ({f}) => {
   const headLines = [
     {slot: 0, text: '<head>'},
     {slot: 1, text: '  <style>/* first screen */</style>', o: grow, band: grow, color: LANE.client},
-    {slot: 1 + grow + 2 * swap, text: '  <link rel="stylesheet" href="styles.css">', band: Math.max(redOut, on(f, at('S31', 3), 12)), color: f >= at('S31', 0) ? LANE.client : LANE.error},
-    {slot: 2 + grow - swap, text: '  <script src="app.js"></script>', alt: '  <script defer src="app.js"></script>', altO: deferIn, band: Math.max(redOut, deferIn), color: f >= at('S31', 0) ? LANE.client : LANE.error},
+    {slot: 1 + grow + 2 * swap, text: '  <link rel="stylesheet" href="styles.css">', band: Math.max(redOut, on(f, at('S31', 3), 12)), color: redOut > 0.01 ? LANE.error : LANE.client},
+    {slot: 2 + grow - swap, text: '  <script src="app.js"></script>', alt: '  <script defer src="app.js"></script>', altO: deferIn, band: Math.max(redOut, deferIn), color: redOut > 0.01 ? LANE.error : LANE.client},
     {slot: 3 + grow, text: '</head>'},
   ];
   const fcpO = span(f, at('S32', 0), T.answer[1]);
   return (
     <div style={{position: 'absolute', inset: 0, opacity: o}}>
       <InterviewCard x={260} y={44} w={1400} size={50} text={INTERVIEW_LINE} o={on(f, at('S28', 0), 18)} textO={1} focus={f >= at('S28', 1) && f < at('S28', 2)} />
-      <StepRow f={f} y={300} appear={appear} lit={upTo - 1} upTo={upTo} />
+      <StepRow f={f} y={300} appear={appear} lit={upTo - 1} upTo={upTo} litAt={lit} />
       {/* S29 */}
       <div style={{position: 'absolute', inset: 0, opacity: causesO}}>
         <div style={{position: 'absolute', left: 140, top: 430, fontFamily: FONT, fontSize: 34, fontWeight: 700, color: SYS.dim, opacity: on(f, at('S29', 1))}}>Many causes</div>
