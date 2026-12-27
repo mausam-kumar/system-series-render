@@ -5,7 +5,7 @@
  * The timeline is a drawing of the idea (no measured numbers besides the script's own "3 s").
  */
 import React from 'react';
-import {FONT, LANE, SYS, on, span} from '../../system';
+import {FONT, LANE, SYS, FOCUS_RING, on, span} from '../../system';
 import {at, beatEnd, sceneEnd, T, prog} from './clock';
 import {Tag, CodeBlock, CodeLine, NewsPage, PhoneShell, Bar, Arrow, Cross} from './bits';
 
@@ -30,29 +30,70 @@ export const Head: React.FC<{f: number}> = ({f}) => {
 };
 
 // ================================================================= S14–S16
-const X0 = 420, PX = 400; // timeline x of 0 s, px per second (drawing only)
+// r2 (owner 2026-12-27: "confusing", "more modern"): one card, four lanes (parser, styles.css, app.js, screen), every bar
+// driven by ONE time cursor so bars always agree; labels live inside bars or under the lane names (never in the time area);
+// app.js reads download → waits → run on one lane; the screen lane shows the white screen and the first paint.
+const X0 = 540, PX = 360; // timeline x of 0 s, px per second (drawing only)
 const sx = (s: number) => X0 + s * PX;
-const ROW = [470, 560, 650, 740];
-const RH = 64;
+const CARD = {x: 60, y: 430, w: 1800, h: 555};
+const LANE_Y = [462, 572, 682, 792]; // lane tops
+const LH = 92, BH = 60; // lane height, bar height
+const barY = (i: number) => LANE_Y[i] + (LH - BH) / 2;
+const T_END = 3.4;
+
+const ModernBar: React.FC<{i: number; a: number; b: number; tc: number; color: string; text?: string; dashed?: boolean; o?: number; focus?: boolean; dark?: boolean}> = ({
+  i, a, b, tc, color, text, dashed, o = 1, focus, dark}) => {
+  const p = b <= a ? 0 : Math.max(0, Math.min(1, (tc - a) / (b - a)));
+  if (p <= 0 || o <= 0) return null;
+  const w = (sx(b) - sx(a) - 6) * p;
+  return (
+    <div style={{position: 'absolute', left: sx(a) + 3, top: barY(i), width: Math.max(8, w), height: BH, opacity: o, borderRadius: 16, boxSizing: 'border-box', overflow: 'hidden',
+      background: dashed ? `${color}1F` : `linear-gradient(180deg, ${color} 0%, ${color}D9 100%)`,
+      border: dashed ? `3px dashed ${color}` : '1px solid rgba(255,255,255,0.25)',
+      boxShadow: focus ? FOCUS_RING : dashed ? 'none' : `0 0 28px ${color}55, inset 0 2px 0 rgba(255,255,255,0.35)`,
+      display: 'flex', alignItems: 'center', paddingLeft: 18}}>
+      {text && w > text.length * 17 + 30 ? <span style={{fontFamily: FONT, fontSize: 30, fontWeight: 800, letterSpacing: 0.2, whiteSpace: 'nowrap',
+        color: dashed ? color : dark ? SYS.desk : SYS.desk}}>{text}</span> : null}
+    </div>
+  );
+};
+
+const Pill: React.FC<{x: number; y: number; text: string; color: string; o: number; focus?: boolean}> = ({x, y, text, color, o, focus}) =>
+  o > 0 ? (
+    <div style={{position: 'absolute', left: x, top: y, opacity: o, fontFamily: FONT, fontSize: 28, fontWeight: 800, color, padding: '4px 16px', borderRadius: 999,
+      background: `${color}24`, border: `2px solid ${color}88`, whiteSpace: 'nowrap', boxShadow: focus ? FOCUS_RING : undefined}}>{text}</div>
+  ) : null;
 
 export const Timeline: React.FC<{f: number}> = ({f}) => {
   const o = span(f, T.timeline[0], T.timeline[1], 12);
   if (o <= 0) return null;
-  // reveal of each bar (0 → 1) on the beats
-  const seg1 = prog(f, at('S14', 0) + 6, beatEnd('S14', 1));
-  const css = prog(f, at('S14', 2), beatEnd('S15', 13));
-  const js = prog(f, at('S14', 2), beatEnd('S15', 5));
-  const stop = prog(f, at('S15', 2), sceneEnd('S15'));
-  const run = prog(f, at('S15', 14), sceneEnd('S15'));
-  const seg2 = prog(f, at('S16', 3), at('S16', 3) + 24);
+  // ONE time cursor (seconds of the drawing) keyed to the voice
+  const K: [number, number][] = [
+    [at('S14', 0), 0], [beatEnd('S14', 1), 0.4], [beatEnd('S14', 6), 0.8], [beatEnd('S15', 5), 1.6],
+    [beatEnd('S15', 15), 2.4], [beatEnd('S16', 1), 2.4], [beatEnd('S16', 2), 2.9], [beatEnd('S16', 3), 3.2],
+  ];
+  let tc = 0;
+  for (let k = 0; k < K.length - 1; k++) if (f >= K[k][0]) tc = K[k][1] + (K[k + 1][1] - K[k][1]) * prog(f, K[k][0], K[k + 1][0]);
+  if (f >= K[K.length - 1][0]) tc = K[K.length - 1][1];
   const page = on(f, at('S16', 4), 6);
-  const lineBand = (k: number, a: number, b: number) => span(f, a, b, 10) * k;
+  const lineBand = (a: number, b: number) => span(f, a, b, 10);
   const lines: CodeLine[] = HEAD.map((t, i) => ({
     text: t,
-    band: i === 2 ? lineBand(1, at('S14', 1), at('S14', 3)) : i === 3 ? lineBand(1, at('S15', 0), at('S15', 2)) : 0,
+    band: i === 2 ? lineBand(at('S14', 1), at('S14', 3)) : i === 3 ? lineBand(at('S15', 0), at('S15', 2)) : 0,
   }));
   const focusDl = f >= at('S16', 1) && f < at('S16', 2);
   const broken = span(f, at('S14', 4), at('S14', 6), 10);
+  const showJs = on(f, at('S15', 0), 12);
+  const showStop = on(f, at('S15', 2), 12);
+  const showWait = on(f, at('S15', 8), 12);
+  const showScreen = on(f, at('S14', 3), 12);
+  const painted = on(f, at('S16', 4), 10);
+  const lanes = [
+    {name: 'parser', dot: LANE.client, o: on(f, at('S14', 0), 12)},
+    {name: 'styles.css', dot: LANE.wait, o: on(f, at('S14', 2), 12)},
+    {name: 'app.js', dot: LANE.wait, o: showJs},
+    {name: 'screen', dot: '#E5E7EB', o: showScreen},
+  ];
   return (
     <div style={{position: 'absolute', inset: 0, opacity: o}}>
       <CodeBlock x={80} y={40} w={900} size={30} lh={46} lines={lines} />
@@ -67,41 +108,57 @@ export const Timeline: React.FC<{f: number}> = ({f}) => {
       </div>
       <Cross x={1060} y={60} w={420} h={250} p={prog(f, at('S14', 4) + 10, at('S14', 4) + 26) * broken} />
       <Tag x={1270} y={334} cx text={f < at('S14', 5) ? 'no styles: broken' : 'then things jump'} size={32} color={LANE.error} o={broken} />
-      {/* S15 b10–b12: why the parser stops */}
-      <Tag x={1010} y={290} text="can change the page" size={32} o={span(f, at('S15', 10), at('S16', 0))} />
-      <Tag x={1010} y={196} text="parser-blocking" size={34} color={LANE.error} fill o={on(f, at('S15', 12))} focus={f >= at('S15', 12) && f < at('S15', 13)} />
-      {/* row names */}
-      {['parser', 'styles.css', 'app.js', 'app.js run'].map((t, i) => (
-        <div key={t} style={{position: 'absolute', left: 80, top: ROW[i], height: RH, display: 'flex', alignItems: 'center', fontFamily: FONT, fontSize: 34, fontWeight: 700, color: SYS.text,
-          opacity: on(f, i === 0 ? at('S14', 0) : i === 3 ? at('S15', 6) : at('S14', 2), 12)}}>{t}</div>
+      {/* S15 b10–b11: why the parser stops */}
+      <Tag x={1060} y={150} text="script can change the page" size={34} o={span(f, at('S15', 10), at('S16', 0))} />
+
+      {/* the card */}
+      <div style={{position: 'absolute', left: CARD.x, top: CARD.y, width: CARD.w, height: CARD.h, borderRadius: 28, boxSizing: 'border-box',
+        background: 'linear-gradient(180deg, #161B26 0%, #10141C 100%)', border: '1px solid rgba(255,255,255,0.09)', boxShadow: '0 24px 60px rgba(0,0,0,0.45)'}} />
+      {/* gridlines every 0.5 s */}
+      {[0, 0.5, 1, 1.5, 2, 2.5, 3].map((s) => (
+        <div key={s} style={{position: 'absolute', left: sx(s), top: LANE_Y[0] - 8, width: 2, height: LANE_Y[3] + LH - LANE_Y[0] + 16,
+          background: s % 1 === 0 ? 'rgba(255,255,255,0.10)' : 'rgba(255,255,255,0.045)'}} />
       ))}
-      {/* bars */}
-      <Bar x={sx(0)} y={ROW[0]} w={sx(0.4) - sx(0)} h={RH} p={seg1} color={LANE.client} text="HTML" />
-      <Bar x={sx(0.4) + 4} y={ROW[0]} w={sx(2.9) - sx(0.4) - 8} h={RH} p={stop} color={LANE.error} text="stopped" dashed />
-      <Bar x={sx(2.9)} y={ROW[0]} w={sx(3.2) - sx(2.9)} h={RH} p={seg2} color={LANE.client} />
-      <Bar x={sx(0.3)} y={ROW[1]} w={sx(2.4) - sx(0.3)} h={RH} p={css} color={LANE.wait} text="download" focus={focusDl} />
-      <Bar x={sx(0.35)} y={ROW[2]} w={sx(1.6) - sx(0.35)} h={RH} p={js} color={LANE.wait} text="download" focus={focusDl || (f >= at('S15', 7) && f < at('S15', 8))} />
-      {/* the run bar: a dashed place on b6, filled only after styles.css ends */}
-      <Bar x={sx(2.4)} y={ROW[3]} w={sx(2.9) - sx(2.4)} h={RH} p={on(f, at('S15', 6), 12)} color="#FFFFFF" dashed o={1 - run} />
-      <Bar x={sx(2.4)} y={ROW[3]} w={sx(2.9) - sx(2.4)} h={RH} p={run} color="#FFFFFF" text="run" focus={f >= at('S16', 2) && f < at('S16', 3)} />
-      <Tag x={sx(0.1)} y={ROW[3] + 4} text="can't run yet" size={30} color={LANE.wait} o={span(f, at('S15', 8), at('S15', 14))} />
-      {/* tags on the bars */}
-      <Tag x={sx(2.4) + 22} y={ROW[1] + 4} text="render-blocking" size={30} color={LANE.error} fill o={on(f, at('S14', 6))} focus={f >= at('S14', 6) && f < at('S15', 0)} />
-      <Arrow a={[sx(2.4), ROW[1] + RH + 4]} b={[sx(2.4), ROW[3] - 6]} p={prog(f, at('S15', 14), at('S15', 14) + 14)} color={LANE.wait} width={5} />
-      <Tag x={sx(2.4) + 22} y={ROW[2] + 4} text="waits for CSS" size={30} color={LANE.wait} o={on(f, at('S15', 14) + 10)} />
-      <Tag x={sx(3.2) + 14} y={ROW[0] + 6} text="paint" size={28} color={LANE.commit} fill o={on(f, at('S16', 4))} />
-      {/* time axis and the white-screen bracket */}
-      <div style={{position: 'absolute', left: 0, top: 0, opacity: on(f, at('S14', 0) + 10)}}>
-        <div style={{position: 'absolute', left: X0, top: 834, width: sx(3.5) - X0, height: 3, background: 'rgba(255,255,255,0.35)'}} />
-        {[0, 1, 2, 3].map((s) => (
-          <div key={s} style={{position: 'absolute', left: sx(s) - 40, width: 80, top: 844, textAlign: 'center', fontFamily: FONT, fontSize: 28, color: SYS.dim}}>{s} s</div>
-        ))}
+      {/* lanes: track + name (+ the blocking pill under the name) */}
+      {lanes.map((l, i) => (
+        <React.Fragment key={l.name}>
+          <div style={{position: 'absolute', left: X0 - 14, top: LANE_Y[i] + 6, width: sx(T_END) - X0 + 28, height: LH - 12, borderRadius: 20, background: 'rgba(255,255,255,0.035)', opacity: l.o}} />
+          <div style={{position: 'absolute', left: 110, top: LANE_Y[i] + (i === 1 || i === 2 ? 2 : 22), display: 'flex', alignItems: 'center', gap: 16, opacity: l.o}}>
+            <div style={{width: 16, height: 16, borderRadius: 8, background: l.dot, boxShadow: `0 0 12px ${l.dot}`}} />
+            <div style={{fontFamily: FONT, fontSize: 36, fontWeight: 800, color: SYS.text}}>{l.name}</div>
+          </div>
+        </React.Fragment>
+      ))}
+      <Pill x={142} y={LANE_Y[1] + 50} text="render-blocking" color={LANE.error} o={on(f, at('S14', 6))} focus={f >= at('S14', 6) && f < at('S15', 0)} />
+      <Pill x={142} y={LANE_Y[2] + 50} text="parser-blocking" color={LANE.error} o={on(f, at('S15', 12)) * showJs} focus={f >= at('S15', 12) && f < at('S15', 13)} />
+
+      {/* parser: HTML → stopped → HTML again */}
+      <ModernBar i={0} a={0} b={0.4} tc={tc} color={LANE.client} text="HTML" />
+      <ModernBar i={0} a={0.4} b={2.9} tc={tc} color={LANE.error} text="stopped" dashed o={showStop} />
+      <ModernBar i={0} a={2.9} b={3.2} tc={tc} color={LANE.client} text="HTML" />
+      {/* styles.css */}
+      <ModernBar i={1} a={0.3} b={2.4} tc={tc} color={LANE.wait} text="download" focus={focusDl} />
+      {/* app.js: download → waits → run, on one lane */}
+      <ModernBar i={2} a={0.35} b={1.6} tc={tc} color={LANE.wait} text="download" o={showJs} focus={focusDl || (f >= at('S15', 7) && f < at('S15', 8))} />
+      <ModernBar i={2} a={1.6} b={2.4} tc={tc} color={LANE.wait} text={f < at('S15', 14) ? "can't run yet" : 'waits for CSS'} dashed o={showWait * showJs}
+        focus={f >= at('S15', 14) && f < at('S16', 0)} />
+      <ModernBar i={2} a={2.4} b={2.9} tc={tc} color="#FFFFFF" text="run" o={showJs} focus={f >= at('S16', 2) && f < at('S16', 3)} />
+      {/* screen: white until the first paint */}
+      <ModernBar i={3} a={0} b={3.2} tc={Math.max(tc, 0.001)} color="#E5E7EB" text={f >= at('S16', 0) ? 'white screen · 3 s on a slow phone' : 'white screen'} o={showScreen}
+        focus={f >= at('S16', 5)} />
+      {/* first paint: a pink marker across the lanes + the paint chip on the screen lane */}
+      <div style={{position: 'absolute', left: sx(3.2) - 1, top: LANE_Y[0] - 8, width: 3, height: LANE_Y[3] + LH - LANE_Y[0] + 16, background: LANE.commit, opacity: painted, boxShadow: `0 0 16px ${LANE.commit}`}} />
+      <div style={{position: 'absolute', left: sx(3.2) + 12, top: barY(3), height: BH, display: 'flex', alignItems: 'center', opacity: painted}}>
+        <div style={{fontFamily: FONT, fontSize: 30, fontWeight: 800, color: SYS.desk, background: LANE.commit, padding: '8px 18px', borderRadius: 14, boxShadow: `0 0 24px ${LANE.commit}88`}}>paint</div>
       </div>
-      <div style={{position: 'absolute', left: 0, top: 0, opacity: on(f, at('S16', 0))}}>
-        <svg style={{position: 'absolute', left: 0, top: 0, overflow: 'visible'}} width={1} height={1}>
-          <path d={`M${sx(0)} 896 V912 H${sx(3.2)} V896`} fill="none" stroke={f >= at('S16', 5) ? '#FFFFFF' : 'rgba(255,255,255,0.6)'} strokeWidth={4} />
-        </svg>
-        <div style={{position: 'absolute', left: sx(0), width: sx(3.2) - sx(0), top: 922, textAlign: 'center', fontFamily: FONT, fontSize: 36, fontWeight: 800, color: SYS.text}}>white screen: 3 s on a slow phone</div>
+      {/* the "now" line */}
+      <div style={{position: 'absolute', left: sx(tc) - 1, top: LANE_Y[0] - 14, width: 2, height: LANE_Y[3] + LH - LANE_Y[0] + 28, background: 'rgba(255,255,255,0.55)',
+        opacity: on(f, at('S14', 0) + 10) * (1 - painted)}} />
+      {/* time axis */}
+      <div style={{position: 'absolute', left: 0, top: 0, opacity: on(f, at('S14', 0) + 10)}}>
+        {[0, 1, 2, 3].map((s) => (
+          <div key={s} style={{position: 'absolute', left: sx(s) - 40, width: 80, top: 904, textAlign: 'center', fontFamily: FONT, fontSize: 28, fontWeight: 600, color: SYS.dim}}>{s} s</div>
+        ))}
       </div>
     </div>
   );
