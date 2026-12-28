@@ -63,7 +63,7 @@ export const Shot: React.FC<{
       </div>
       <div style={{position: 'relative', width: w, height: vh, overflow: 'hidden'}}>
         <div style={{position: 'absolute', left: 0, top: 0, width: w, height: vh, transformOrigin: '0 0', transform: `translate(${tx}px, ${ty}px) scale(${s})`}}>
-          {segs.map((g, i) =>
+          {[...segs, ...tailHold(segs)].map((g, i) =>
             g.to > g.from ? (
               <Sequence key={i} from={g.from} durationInFrames={g.to - g.from} layout="none">
                 {g.t1 === undefined || Math.abs(g.t1 - g.t0) < 0.01 ? (
@@ -84,6 +84,15 @@ export const Shot: React.FC<{
       </div>
     </div>
   );
+};
+
+/** The last picture stays on screen for 20 frames after the last segment, so a Shot that fades out with its scene never
+ * goes blank before the fade ends (it did at the ends of S12 and S16). */
+const tailHold = (segs: Seg[]): Seg[] => {
+  if (!segs.length) return [];
+  const last = segs.reduce((m, g) => (g.to > m.to ? g : m), segs[0]);
+  const t = last.t1 === undefined ? last.t0 : last.t1 - 1 / FPS;
+  return [{from: last.to, to: last.to + 20, t0: Math.max(0, t)}];
 };
 
 /** Height of a Shot of width w (window bar included). */
