@@ -2,7 +2,13 @@ node_modules/
 out/
 audio/
 tools/
-public/lessons/
 *.wav
 *.mp4
 .DS_Store
+# lesson files are kept out, except the silent screen-recording clips a lesson shows (owner 2026-12-28);
+# sync_render_repo.sh blocks any clip that has an audio track or sits outside public/lessons/<ID>/rec/
+public/lessons/*
+!public/lessons/*/
+public/lessons/*/*
+!public/lessons/*/rec/
+!public/lessons/*/rec/*.mp4
