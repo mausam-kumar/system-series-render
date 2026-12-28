@@ -1,7 +1,16 @@
 import React from 'react';
 import {Composition} from 'remotion';
+import {N01, N01_TOTAL} from './lessons/N01/N01';
+import {N02, N02_TOTAL} from './lessons/N02/N02';
+import {N03, N03_TOTAL} from './lessons/N03/N03';
 // One <Composition> per lesson is added here (src/lessons/<ID>/<ID>.tsx, timing from src/lessons/<ID>/timing.json).
 export const RemotionRoot: React.FC = () => (
   <>
+    {/* N01: "What is Frontend System Design?" (lessons/N01) */}
+    <Composition id="N01" component={N01} durationInFrames={N01_TOTAL} fps={30} width={1920} height={1080} />
+    {/* N02: "The Critical Rendering Path" (lessons/N02) */}
+    <Composition id="N02" component={N02} durationInFrames={N02_TOTAL} fps={30} width={1920} height={1080} />
+    {/* N03: "The Main Thread and Long Tasks" (lessons/N03) */}
+    <Composition id="N03" component={N03} durationInFrames={N03_TOTAL} fps={30} width={1920} height={1080} />
   </>
 );
