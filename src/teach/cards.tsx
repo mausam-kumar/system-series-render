@@ -5,7 +5,7 @@
  * the summary card has five lines and no step chips. Card lines are short keywords, never the voice's sentences.
  */
 import React from 'react';
-import {on, span, pulse} from '../../system';
+import {on, span, pulse} from '../system';
 import {FONT, LANE, SYS, FOCUS_RING, ring, fw, PANEL_BG, PANEL_BORDER, PANEL_SHADOW} from './theme';
 import {clamp01} from './clock';
 

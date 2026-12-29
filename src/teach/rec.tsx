@@ -9,7 +9,6 @@
 import React from 'react';
 import {Freeze, OffthreadVideo, Sequence, staticFile} from 'remotion';
 import {FONT, MONO, SYS} from './theme';
-import {MARKS} from './recmarks';
 import {clamp01} from './clock';
 
 export const FPS = 30;
@@ -17,7 +16,8 @@ export const CLIP_W = 1920, CLIP_H = 1200;
 export type Seg = {from: number; to: number; t0: number; t1?: number};
 export type Zoom = [number, number, number, number]; // [frame, scale, centre x, centre y]
 
-export const mark = (clip: string, k: string): number => {
+export type Marks = Record<string, Record<string, number>>;
+export const markOf = (MARKS: Marks) => (clip: string, k: string): number => {
   const v = MARKS[clip]?.[k];
   if (typeof v !== 'number') throw new Error(`no mark ${k} in clip ${clip}`);
   return v;
@@ -38,8 +38,8 @@ function zoomAt(keys: Zoom[], f: number, dur = 24): [number, number, number] {
 const Dot: React.FC<{c: string}> = ({c}) => <div style={{width: 14, height: 14, borderRadius: 7, background: c, opacity: 0.9}} />;
 
 export const Shot: React.FC<{
-  f: number; clip: string; segs: Seg[]; x: number; y: number; w: number; o?: number; title: string; kind?: 'page' | 'devtools'; zoom?: Zoom[]; badge?: string;
-}> = ({f, clip, segs, x, y, w, o = 1, title, kind = 'page', zoom = [], badge}) => {
+  f: number; lesson: string; clip: string; segs: Seg[]; x: number; y: number; w: number; o?: number; title: string; kind?: 'page' | 'devtools'; zoom?: Zoom[]; badge?: string;
+}> = ({f, lesson, clip, segs, x, y, w, o = 1, title, kind = 'page', zoom = [], badge}) => {
   if (o <= 0) return null;
   const vh = (w * CLIP_H) / CLIP_W;
   const bar = 48;
@@ -49,7 +49,7 @@ export const Shot: React.FC<{
   const half = [CLIP_W / (2 * s), CLIP_H / (2 * s)];
   const ccx = Math.min(CLIP_W - half[0], Math.max(half[0], cx)), ccy = Math.min(CLIP_H - half[1], Math.max(half[1], cy));
   const tx = w / 2 - ccx * k * s, ty = vh / 2 - ccy * k * s; // clip point (ccx, ccy) sits at the window centre
-  const src = staticFile(`lessons/N03/rec/${clip}.mp4`);
+  const src = staticFile(`lessons/${lesson}/rec/${clip}.mp4`);
   return (
     <div style={{position: 'absolute', left: x, top: y, width: w, height: vh + bar, opacity: o, borderRadius: 22, overflow: 'hidden',
       background: '#0B1020', border: '1px solid rgba(148,163,184,0.28)', boxShadow: '0 40px 90px rgba(0,0,0,0.55), 0 0 0 1px rgba(255,255,255,0.03) inset'}}>
@@ -111,3 +111,13 @@ export const play = (from: number, to: number, t0: number, t1: number, holdBefor
 /** Show clip seconds t0 → t1 stretched or squeezed to fit frames [from, to). */
 export const fit = (from: number, to: number, t0: number, t1: number): Seg[] => [{from, to, t0, t1}];
 export const hold = (from: number, to: number, t: number): Seg[] => [{from, to, t0: t}];
+
+/** True when the clip and its mark exist (the recording job has run). */
+export const hasMark = (MARKS: Marks) => (clip: string, k: string) => typeof MARKS[clip]?.[k] === 'number';
+
+/** A Shot when the clip is recorded; before that, a plain frame with the clip name (never in a final render: the stills check fails on it). */
+export const ShotOr: React.FC<React.ComponentProps<typeof Shot> & {ready: boolean}> = ({ready, ...p}) =>
+  ready ? <Shot {...p} /> : (
+    <div style={{position: 'absolute', left: p.x, top: p.y, width: p.w, height: shotH(p.w), borderRadius: 22, border: '3px dashed #FB7185', display: 'flex', alignItems: 'center', justifyContent: 'center',
+      fontFamily: FONT, fontSize: 40, color: '#FB7185', opacity: p.o ?? 1}}>MISSING RECORDING · {p.clip}</div>
+  );

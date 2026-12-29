@@ -7,7 +7,7 @@
  * focus ring at that strength, so no highlight switches on or off in one frame.
  */
 import type React from 'react';
-import {FONT, MONO, SYS as BASE, on} from '../../system';
+import {FONT, MONO, SYS as BASE, on} from '../system';
 
 export {FONT, MONO};
 

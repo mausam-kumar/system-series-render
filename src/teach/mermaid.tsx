@@ -1,6 +1,6 @@
 /**
  * Animated Mermaid diagrams (owner 2026-12-28: "for diagrams use mermaid … premium looking").
- * ./diagrams.ts holds the SVGs that production/tools/mermaid/render.mjs made from lessons/N03/diagrams/*.mmd, drawn with
+ * Each lesson's diagrams.ts holds the SVGs that production/tools/mermaid/render.mjs made from lessons/<ID>/diagrams/*.mmd, drawn with
  * the same Inter woff2 files Remotion loads, so every label fits exactly. This file only adds motion: each step names
  * pieces of the diagram and the frame they appear at, and a per-frame <style> fades / grows / draws them.
  *
@@ -13,7 +13,6 @@
  * focus: [key, from, to][] puts a soft glow on a piece, fading in and out (no one-frame switches).
  */
 import React from 'react';
-import {DIAGRAMS} from './diagrams';
 import {clamp01} from './clock';
 
 export type Step = {keys: string[]; at: number; dur?: number};
@@ -36,9 +35,9 @@ function sel(name: string, key: string): {shape: string; label?: string; kind: '
 }
 
 export const Diagram: React.FC<{
-  name: string; f: number; x: number; y: number; w: number; h: number; o?: number; steps?: Step[]; focus?: Focus[]; dim?: [string[], number][];
-}> = ({name, f, x, y, w, h, o = 1, steps = [], focus = [], dim = []}) => {
-  const raw = DIAGRAMS[name];
+  diagrams: Record<string, string>; name: string; f: number; x: number; y: number; w: number; h: number; o?: number; steps?: Step[]; focus?: Focus[]; dim?: [string[], number][];
+}> = ({diagrams, name, f, x, y, w, h, o = 1, steps = [], focus = [], dim = []}) => {
+  const raw = diagrams[name];
   if (!raw || o <= 0) return null;
   const svg = raw.replace(/<svg([^>]*?)\swidth="[^"]*"/, '<svg$1 width="100%"').replace(/<svg([^>]*?)\sheight="[^"]*"/, '<svg$1 height="100%"')
     .replace(/<svg /, '<svg preserveAspectRatio="xMidYMid meet" ');
