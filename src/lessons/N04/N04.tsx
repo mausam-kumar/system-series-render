@@ -38,8 +38,8 @@ const SCENES: SceneDef[] = [
         <Chip f={f} in={b('S01', 0)} x={1430} y={60} cx text="fast page" color={C.ssr} />
         <ShotOr ready={has('load-csr', 'nav')} f={f} lesson={ID} clip="load-csr" x={60} y={140} w={860} title="localhost · /csr" segs={segsOf('load-csr', 'nav', 3.4, b('S01', 0), a, to)} />
         <ShotOr ready={has('load-ssr', 'nav')} f={f} lesson={ID} clip="load-ssr" x={1000} y={140} w={860} title="localhost · /ssr" segs={segsOf('load-ssr', 'nav', 3.4, b('S01', 0), a, to)} />
-        <Chip f={f} in={a} x={490} y={738} cx mono text={`${secs(f, a, 3).toFixed(1)} s`} color="#94A3B8" size={34} />
-        <Chip f={f} in={a} x={1430} y={738} cx mono text={`${secs(f, a, 3).toFixed(1)} s`} color="#94A3B8" size={34} />
+        <Chip f={f} in={a} x={490} y={738} cx mono text={`${secs(f, a, m('load-csr', 'title') - m('load-csr', 'nav')).toFixed(1)} s`} color="#94A3B8" size={34} />
+        <Chip f={f} in={a} x={1430} y={738} cx mono text={`${secs(f, a, m('load-ssr', 'title') - m('load-ssr', 'nav')).toFixed(1)} s`} color="#94A3B8" size={34} />
         <Chip f={f} in={b('S01', 3)} x={960} y={745} cx text={SLOW} color="#94A3B8" size={26} />
         <Chip f={f} in={b('S01', 6)} x={490} y={850} cx text="main part empty > 2 s" color={C.bad} />
         <Chip f={f} in={b('S01', 8)} x={1430} y={850} cx text="shoes in ≈ 0.5 s" color={C.ssr} />
@@ -50,7 +50,7 @@ const SCENES: SceneDef[] = [
   // Part 1: view page source of both
   {ids: ['S02'], draw: ({f, b, to}) => (
     <>
-      <ShotOr ready={has('source-csr', 'shown')} f={f} lesson={ID} clip="source-csr" x={300} y={60} w={1320} title="view-source · slow page" zoom={[[0, 2, 480, 300]]} segs={hold(b('S02', 0) - 14, to + 30, m('source-csr', 'shown') + 1)} />
+      <ShotOr ready={has('source-csr', 'shown')} f={f} lesson={ID} clip="source-csr" x={370} y={50} w={1180} title="view-source · slow page" zoom={[[0, 2, 480, 300]]} segs={hold(b('S02', 0) - 14, to + 30, m('source-csr', 'shown') + 1)} />
       <Chip f={f} in={b('S02', 2)} out={b('S02', 4)} x={960} y={900} cx text="Right-click → View page source" color={C.srv} />
       <Chip f={f} in={b('S02', 5)} out={b('S02', 7)} x={960} y={900} cx text="main part: empty" color={C.bad} size={44} />
       <Chip f={f} in={b('S02', 7)} x={960} y={900} cx text="only one script tag" color={C.js} size={44} />
@@ -58,7 +58,7 @@ const SCENES: SceneDef[] = [
   )},
   {ids: ['S03'], draw: ({f, b, to}) => (
     <>
-      <ShotOr ready={has('source-ssr', 'shown')} f={f} lesson={ID} clip="source-ssr" x={300} y={60} w={1320} title="view-source · fast page" zoom={[[0, 2, 480, 300]]} segs={hold(b('S03', 0) - 14, to + 30, m('source-ssr', 'shown') + 1)} />
+      <ShotOr ready={has('source-ssr', 'shown')} f={f} lesson={ID} clip="source-ssr" x={370} y={50} w={1180} title="view-source · fast page" zoom={[[0, 2, 480, 300]]} segs={hold(b('S03', 0) - 14, to + 30, m('source-ssr', 'shown') + 1)} />
       <Chip f={f} in={b('S03', 2)} out={b('S03', 3)} x={960} y={900} cx text="the shoe name" color={C.ssr} />
       <Chip f={f} in={b('S03', 3)} out={b('S03', 4)} x={960} y={900} cx text="the price · the reviews" color={C.ssr} />
       <Chip f={f} in={b('S03', 4)} x={960} y={900} cx text="fast page: full HTML · slow page: empty" color={C.csr} size={40} />
