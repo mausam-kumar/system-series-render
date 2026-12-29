@@ -4,6 +4,7 @@ import {N01, N01_TOTAL} from './lessons/N01/N01';
 import {N02, N02_TOTAL} from './lessons/N02/N02';
 import {N03, N03_TOTAL} from './lessons/N03/N03';
 import {N04, N04_TOTAL} from './lessons/N04/N04';
+import {N05, N05_TOTAL} from './lessons/N05/N05';
 // One <Composition> per lesson is added here (src/lessons/<ID>/<ID>.tsx, timing from src/lessons/<ID>/timing.json).
 export const RemotionRoot: React.FC = () => (
   <>
@@ -15,5 +16,7 @@ export const RemotionRoot: React.FC = () => (
     <Composition id="N03" component={N03} durationInFrames={N03_TOTAL} fps={30} width={1920} height={1080} />
     {/* N04: "CSR vs SSR" (lessons/N04) */}
     <Composition id="N04" component={N04} durationInFrames={N04_TOTAL} fps={30} width={1920} height={1080} />
+    {/* N05: "Pages Built Ahead of Time" (lessons/N05) */}
+    <Composition id="N05" component={N05} durationInFrames={N05_TOTAL} fps={30} width={1920} height={1080} />
   </>
 );
