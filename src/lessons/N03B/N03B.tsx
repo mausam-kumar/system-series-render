@@ -15,7 +15,7 @@ import {PAUSES, HOLDS, REC} from './marks';
 import timingJson from './timing.json';
 import {C, Pill, Head, GrowBar, Timeline, Drop, Rows, Code, Zone, up} from './anim/ui';
 import {Scale, P75Dots} from './anim/views';
-import {Clip, track, frameOf, KeyTimer, Key, R, Rect, Seg, Ring, Zoom} from './anim/clip';
+import {Clip, track, frameOf, KeyTimer, Key, R, Rect, Seg, Ring, Zoom, Anchor} from './anim/clip';
 import {ScoreBoard, RowKey, FixHeader, FixCards} from './anim/score';
 import {ThreadLane, VirtualList, DebThr, YieldPieces, SeqRun, NarrowSets, WorkerSeq, PhoneFile, FixTable, Clone} from './anim/kit';
 import {DebounceTimer, DeferredLanes, WorkerPair, DomOnly, RowHeights, NextPiece, BestFifty, ImeSteps, KeepOld, Catalogue, PairCards, CannotStop} from './anim/more';
@@ -55,12 +55,37 @@ const TIP = {
   slow: tip3(DS.tip1), top50: R(164, 237, 255, 114), virtual: R(162, 237, 254, 114), debounce: R(396, 237, 244, 114),
   deferred: tip3(R(533, 237, 655, 114)), deferred2: tip3(R(126, 237, 655, 114)), worker: tip3(R(560, 237, 613, 114)), best: R(1239, 263, 244, 114),
 };
-const recRings = (segs: Seg[], end0: number): Ring[] => [
-  {r: DS.cpu, a: frameOf(segs, 4.0), b: frameOf(segs, 7.4), label: 'CPU: 4× slowdown'},
-  {r: DS.rec, a: frameOf(segs, 8.2), b: frameOf(segs, 9.4), label: 'Record', side: 'right'},
-  {r: DS.pip, a: frameOf(segs, 9.6), b: frameOf(segs, 12.3), label: 'the page · we type "phone case"', side: 'above', color: C.key},
-  {r: DS.stop, a: frameOf(segs, 12.4), b: Math.min(end0, frameOf(segs, 13.3)), label: 'Stop', side: 'right'},
-];
+/**
+ * Starting a recording, from a dt-* clip's own marks, between frames a and b: (cpu) the CPU menu changes to
+ * "4× slowdown" (zoomed + ringed), Record (zoomed + ringed), the typing in the page inset (zoomed, fast-forward),
+ * Stop (the status box turns to "Loading trace"; the inset hides Chrome's Stop button, so the box is ringed).
+ * Returns anchors (to join with the anchors that follow), camera keys, rings and the badge for frame f.
+ */
+const STATUS = R(720, 506, 470, 146);
+const recFlow = (clip: string, a: number, b: number, cpu = true, start = a - 14) => {
+  const m = (k: string) => M(clip, k), n = b - a;
+  const ca = a + Math.max(8, Math.round(n * 0.16)), fc = cpu ? Math.max(ca + 50, a + Math.round(n * 0.4)) : a;
+  const fr = fc + Math.max(28, Math.round(n * (cpu ? 0.17 : 0.24)));
+  const fs = b - Math.max(26, Math.round(n * 0.15));
+  const anchors: Anchor[] = [
+    ...(cpu ? ([[start, m('cpu4x') - 0.85], [ca, m('cpu4x') - 0.85], [ca + 36, m('cpu4x') + 0.35, 'fit']] as Anchor[]) : []),
+    [fc, m('recStart') - 0.45, cpu ? 'cut' : undefined], [fc + 24, m('recStart') + 0.35, 'fit'],
+    [fr, m('typeStart') - 0.15, 'cut'], [fs - 2, m('typeEnd') + 0.1, 'fit'],
+    [fs, m('recStop') - 0.35, 'cut'], [fs + 22, m('recStop') + 0.4, 'fit'],
+  ];
+  if (!cpu) anchors.unshift([start, m('recStart') - 0.45]);
+  const zoom: Zoom[] = [
+    ...(cpu ? ([[start, 2.7, 360, 120]] as Zoom[]) : []),
+    [cpu ? fc - 8 : start, 3.4, 160, 110], [fr - 8, 1.95, 1448, 769], [fs - 8, 1.3, 620, 420],
+  ];
+  const rings: Ring[] = [
+    ...(cpu ? ([{r: R(58, 87, 440, 36), a: a + 10, b: fc - 6, label: 'CPU: 4× slowdown', side: 'below', size: 34}] as Ring[]) : []),
+    {r: DS.rec, a: fc + 6, b: fr - 4, label: 'Record', side: 'right', size: 34},
+    {r: STATUS, a: fs + 12, b, label: 'Stop → Chrome loads the trace', side: 'below', size: 30},
+  ];
+  const badge = (f: number) => (f >= fr && f < fs ? 'we type "phone case" · fast-forward' : undefined);
+  return {anchors, zoom, rings, badge, fr, fs};
+};
 
 // ── the score board: when each row is filled (frames) ─────────────────────────────────────────────────────────────
 const ORDER: RowKey[] = ['slow', 'top50', 'virtual', 'debounce', 'deferred', 'worker', 'best'];
@@ -102,50 +127,56 @@ const SCENES: SceneDef[] = [
   // ── Opening ─────────────────────────────────────────────────────────────────────────────────────────────────
   {ids: ['S01'], draw: ({f, b, from, to}) => {
     const t = (n: number) => b('S01', n);
-    // b0: the slow page in real time, then the first key again, slowed down
-    const s1: Seg[] = [hd(from - 14, t(0) + 15, 1.2), rt(t(0) + 15, 1.2, 6.4)];
-    s1.push(hd(end(s1[1]), end(s1[1]) + 14, 6.4), rt(end(s1[1]) + 14, 1.3, 3.15, 0.66));
-    s1.push(hd(end(s1[3]), t(1) + 20, 3.15));
-    const p1 = frameOf(s1, M('type-slow', 'key0-shown'), t(0)), p2 = frameOf(s1, M('type-slow', 'key0-shown'), end(s1[2]));
+    // b0: the slow page in one real-time take (first key waits ≈ 1.47 s), then DevTools: the CPU menu set to 4× slowdown
+    const s1: Seg[] = [hd(from - 14, t(0) + 55, 1.2), rt(t(0) + 55, 1.2, 6.4)];
+    s1.push(hd(end(s1[1]), t(1) + 20, 6.4));
+    const p1 = frameOf(s1, M('type-slow', 'key0-shown'), t(0));
+    const dv = end(s1[1]) + 2;
+    const dsegs = track([[dv - 14, M('dt-slow', 'cpu4x') - 0.85], [dv + 12, M('dt-slow', 'cpu4x') - 0.85], [dv + 48, M('dt-slow', 'cpu4x') + 0.35, 'fit']], t(1) + 20);
     // b1: the worker build
     const s2: Seg[] = [hd(t(1) - 14, t(1) + 10, 1.3), rt(t(1) + 10, 1.3, 4.8), hd(t(1) + 115, t(2) + 20, 4.8)];
     const h2 = frameOf(s2, M('type-worker', 'key1-shown'), t(1));
-    // b2–b3: three panels
-    const s3: Seg[] = [hd(t(2) - 14, t(2) + 20, 1.3), rt(t(2) + 20, 1.3, 3.8), hd(t(2) + 95, to + 20, 3.8)];
-    const fin = (c: string): Seg[] => [hd(t(2) - 14, to + 20, M(c, 'end') - 0.2)];
-    const dsegs: Seg[] = [hd(t(0) + 150, t(1) + 20, 4.6)];
+    // b2: the best build alone, large; b3: the three side by side
+    const s3: Seg[] = [hd(t(2) - 14, t(2) + 12, 1.3), rt(t(2) + 12, 1.3, 3.8), hd(t(2) + 87, to + 20, 3.8)];
+    const fin = (c: string): Seg[] => [hd(t(3) - 14, to + 20, M(c, 'end') - 0.2)];
     const P3 = [30, 660, 1290];
-    const three = v01(f, t(2), t(4));
+    const three = v01(f, t(3), t(4));
+    const big = {x: 20, y: 30, w: 1400, zoom: PZ};
     return (
       <>
         <div style={{position: 'absolute', inset: 0, opacity: 1 - up(f, t(1), 12)}}>
-          <Clip f={f} lesson={ID} clip="type-slow" segs={s1} x={30} y={40} w={1130} title="localhost · shop search · slow page" zoom={PZ} badge={f >= end(s1[2]) ? 'first key again · slowed' : 'real time'}
-            rings={[{r: BOX, a: p1, b: p1 + 60, label: '"p" on screen · 1.47 s after the key', color: C.ok}, {r: BOX, a: p2, b: p2 + 60, label: '"p" on screen · 1.47 s after the key', color: C.ok}]} />
-          <KeyTimer f={f} in={t(0)} segs={s1} keys={keysOf('type-slow')} x={1190} y={40} size={23} title="KEY PRESSED → LETTER ON SCREEN" hi={f >= p1 ? 0 : undefined} />
-          <Clip f={f} o={v01(f, t(0) + 150)} lesson={ID} clip="dt-slow" segs={dsegs} x={1190} y={720} w={540} zoom={[[0, 2.1, 520, 150]]} badge="DevTools"
-            rings={[{r: DS.cpu, a: t(0) + 160, label: '4× slowdown', side: 'below', size: 22}]} />
-          <Pill f={f} in={t(0) + 170} x={30} y={760} text="CPU 4× slowdown (DevTools)" color={C.timer} size={30} strong />
+          <Clip f={f} lesson={ID} clip="type-slow" segs={s1} {...big} o={1 - up(f, dv, 10)} title="localhost · shop search · slow page" badge="real time"
+            rings={[{r: BOX, a: p1, b: p1 + 75, label: '"p" on screen · 1.47 s after the key', color: C.ok, size: 34}]} />
+          <Clip f={f} lesson={ID} clip="dt-slow" segs={dsegs} {...big} o={up(f, dv, 10)} title="Chrome DevTools · Performance" kind="devtools" zoom={[[0, 2.7, 360, 120]]}
+            rings={[{r: R(58, 87, 440, 36), a: dv + 8, label: 'CPU: 4× slowdown', side: 'below', size: 40}]} />
+          <KeyTimer f={f} in={t(0)} segs={s1} keys={keysOf('type-slow')} x={1440} y={40} size={30} title="KEY → LETTER ON SCREEN" hi={f >= p1 ? 0 : undefined} />
+          <Pill f={f} in={dv + 20} x={720} y={900} cx text="the CPU made 4× slower in Chrome DevTools" color={C.timer} size={34} strong />
         </div>
         <div style={{position: 'absolute', inset: 0, opacity: v01(f, t(1), t(2))}}>
-          <Clip f={f} lesson={ID} clip="type-worker" segs={s2} x={30} y={40} w={1130} title="localhost · search moved to a second thread" zoom={PZ} badge="real time"
-            rings={[{r: BOX, a: h2, b: h2 + 70, label: '"h" on screen · 1.42 s after the key', color: C.bad}]} />
-          <KeyTimer f={f} in={t(1)} segs={s2} keys={keysOf('type-worker')} x={1190} y={40} size={23} title="KEY PRESSED → LETTER ON SCREEN" hi={f >= h2 ? 1 : undefined} />
-          <Pill f={f} in={t(1) + 30} x={30} y={760} text="search in a Web Worker · CPU 4× slowdown" color="#7DD3FC" size={30} />
+          <Clip f={f} lesson={ID} clip="type-worker" segs={s2} {...big} title="localhost · search moved to a second thread" badge="real time"
+            rings={[{r: BOX, a: h2, b: h2 + 70, label: '"h" on screen · 1.42 s after the key', color: C.bad, size: 34}]} />
+          <KeyTimer f={f} in={t(1)} segs={s2} keys={keysOf('type-worker')} x={1440} y={40} size={30} title="KEY → LETTER ON SCREEN" hi={f >= h2 ? 1 : undefined} />
+          <Pill f={f} in={t(1) + 30} x={720} y={900} cx text="search in a Web Worker · CPU 4× slowdown" color="#7DD3FC" size={34} />
+        </div>
+        <div style={{position: 'absolute', inset: 0, opacity: v01(f, t(2), t(3))}}>
+          <Clip f={f} lesson={ID} clip="type-best" segs={s3} {...big} title="localhost · the same box · another fix" badge="real time" />
+          <KeyTimer f={f} in={t(2)} segs={s3} keys={keysOf('type-best')} x={1440} y={40} size={30} title="KEY → LETTER ON SCREEN" />
+          <Pill f={f} in={t(2) + 90} x={720} y={900} cx text="every key ≤ 32 ms · CPU 4× slowdown" color={C.ok} size={38} strong />
         </div>
         <div style={{position: 'absolute', inset: 0, opacity: three}}>
           {(['type-slow', 'type-worker', 'type-best'] as const).map((c, i) => {
-            const segs = i === 2 ? s3 : fin(c);
+            const segs = fin(c);
             return (
               <React.Fragment key={c}>
-                <Clip f={f} lesson={ID} clip={c} segs={segs} x={P3[i]} y={40} w={600} title={['slow page', 'search in a worker', '?'][i]} zoom={PZ} />
-                <KeyTimer f={f} in={t(2)} segs={segs} keys={keysOf(c)} x={P3[i]} y={440} cols={2} size={17} hi={i === 0 ? 0 : i === 1 ? 1 : undefined} />
+                <Clip f={f} lesson={ID} clip={c} segs={segs} x={P3[i]} y={40} w={600} wh={300} title={['slow page', 'search in a worker', 'another fix · ?'][i]} zoom={[[0, 1.55, 960, 330]]} />
+                <KeyTimer f={f} in={t(3)} segs={segs} keys={keysOf(c)} x={P3[i] + 111} y={404} cols={2} size={21} hi={i === 0 ? 0 : i === 1 ? 1 : undefined} />
               </React.Fragment>
             );
           })}
           {[['first key · 1.47 s', C.bad], ['worst key · 1.42 s', C.bad], ['every key ≤ 32 ms', C.ok]].map(([s, c], i) => (
-            <Pill key={i} f={f} in={t(3) + i * 8} x={P3[i] + 300} y={740} cx text={s} color={c} size={38} strong />
+            <Pill key={i} f={f} in={t(3) + i * 8} x={P3[i] + 300} y={720} cx text={s} color={c} size={38} strong />
           ))}
-          <Pill f={f} in={t(3) + 30} x={960} y={850} cx text="same page · same keys · CPU 4× slowdown" color={C.dim} size={28} />
+          <Pill f={f} in={t(3) + 30} x={960} y={830} cx text="same page · same keys · CPU 4× slowdown" color={C.dim} size={30} />
         </div>
         <FixCards f={f} at={t(4)} toRow={t(5)} o={up(f, t(4), 12)} hi={[[5, t(4) + 130, t(4) + 200]]} />
         <Pill f={f} in={t(4) + 120} out={t(5)} x={960} y={880} cx text="measured in Chrome: 01 · 02 · 03 · 04 · 06   ·   05 explained" color={C.timer} size={30} strong />
@@ -175,7 +206,7 @@ const SCENES: SceneDef[] = [
     const t = (n: number) => b('S03', n);
     return (
       <>
-        <ThreadLane f={f} at={from} jobsAt={t(0) + 30} taskAt={t(2) + 10} />
+        <ThreadLane f={f} at={from} jobsAt={t(0) + 6} taskAt={t(2) + 10} />
         <Pill f={f} in={t(1) + 20} out={t(2)} x={960} y={870} cx text="JavaScript + event handlers + style · layout · paint" color={C.timer} size={34} strong />
         <Pill f={f} in={t(2) + 40} out={t(3)} x={960} y={870} cx text="one task at a time · each runs to the end" color={C.bad} size={34} strong />
         <Pill f={f} in={t(3)} x={960} y={870} cx text="task = macrotask (same thing)" color={C.task} size={36} strong />
@@ -240,7 +271,8 @@ const SCENES: SceneDef[] = [
   }},
   {ids: ['S06'], draw: ({f, b, from, to}) => {
     const t = (n: number) => b('S06', n);
-    const segs = track([[from - 14, 2.0], [from, 2.0], [t(0) + 250, 17.4, 'fit'], [t(1), 24.2, 'cut'], [t(1) + 30, 27.9],
+    const fl = recFlow('dt-slow', t(0), t(1), true, from - 14);
+    const segs = track([...fl.anchors, [t(1), 24.2, 'cut'], [t(1) + 30, 27.9],
       [t(2), 31.9, 'cut'], [t(2) + 70, 33.4], [t(5), 35.6, 'cut'], [t(5) + 70, 37.6], [t(6), 40.0, 'cut'], [t(6) + 30, 40.9],
       [t(7), 44.3, 'cut'], [t(8) + 40, 44.6, 'cut'], [t(8) + 65, 45.5], [t(8) + 165, 49.1, 'cut'], [t(8) + 190, 50.0],
       [t(10), 63.6, 'cut'], [t(10) + 40, 65.3], [t(11), 50.0, 'cut']], to + 20);
@@ -248,10 +280,10 @@ const SCENES: SceneDef[] = [
     return (
       <>
         <div style={{position: 'absolute', inset: 0, opacity: dim}}>
-          <Clip f={f} lesson={ID} clip="dt-slow" {...DT} title="Chrome DevTools · Performance · slow page" kind="devtools" segs={segs}
-            zoom={[[from, 1, 960, 540], [t(1), 1.2, 960, 520], [t(2), 1.7, 640, 300], [t(5), 1, 960, 540], [t(6), 1.6, 520, 470], [t(7), 1.35, 700, 360], [t(9), 1, 960, 540], [t(10), 1.5, 620, 840], [t(11), 1, 960, 540]]}
+          <Clip f={f} lesson={ID} clip="dt-slow" {...DT} title="Chrome DevTools · Performance · slow page" kind="devtools" segs={segs} badge={fl.badge(f)}
+            zoom={[...fl.zoom, [t(1), 1.2, 960, 520], [t(2), 1.7, 640, 300], [t(5), 1, 960, 540], [t(6), 1.6, 520, 470], [t(7), 1.35, 700, 360], [t(9), 1, 960, 540], [t(10), 1.5, 620, 840], [t(11), 1, 960, 540]]}
             rings={[
-              ...recRings(track([[from - 14, 2.0], [from, 2.0], [t(0) + 250, 17.4, 'fit']], t(1)), t(1)),
+              ...fl.rings,
               ...LONG11.map((r, i): Ring => ({r, a: t(1) + 30 + i * 12, b: t(2), label: `${i + 1}`, side: 'above', color: i === 1 ? C.timer : C.bad, size: 24, pad: 4})),
               {r: LONG11[1], a: t(1) + 180, b: t(2), label: 'one more · after key 1', side: 'below', color: C.timer, pad: 4},
               {r: DS.corner, a: t(1) + 235, b: t(2), side: 'below', color: C.bad, pad: 4},
@@ -271,7 +303,7 @@ const SCENES: SceneDef[] = [
               {r: DS.purple, a: t(11) + 240, b: t(12), label: 'browser: style + layout', side: 'above', color: '#C4B5FD'},
             ]} />
         </div>
-        <Pill f={f} in={t(0)} out={frameOf(segs, 4.0)} x={960} y={PB} cx text="DevTools: F12 · Mac: Cmd+Option+I → Performance" color="#7DD3FC" size={28} />
+        <Pill f={f} in={t(0)} out={fl.fr} x={960} y={PB} cx text="DevTools: F12 · Mac: Cmd+Option+I → Performance" color="#7DD3FC" size={28} />
         <Pill f={f} in={t(1) + 170} out={t(2)} x={960} y={PB} cx text="11 long tasks (red corners) · 10 keys + 1 more" color={C.bad} size={30} strong />
         <Pill f={f} in={t(3)} out={t(5)} x={960} y={PB} cx text="at the start: 1.47 s · in a recording: 1.75 s (recording adds work)" color={C.dim} size={28} />
         <Pill f={f} in={t(11) + 300} out={t(12)} x={960} y={PB} cx text="search 16 ms of 1,750 · the rest: the rows" color={C.timer} size={30} strong />
@@ -293,7 +325,7 @@ const SCENES: SceneDef[] = [
     return (
       <>
         <div style={{position: 'absolute', inset: 0, opacity: phaseA}}>
-          <Pill f={f} in={t(0) + 20} x={260} y={90} text="lab: our recording" color={C.task} size={32} strong />
+          <Pill f={f} in={t(0)} x={260} y={90} text="lab: our recording" color={C.task} size={32} strong />
           <Pill f={f} in={t(0) + 150} x={760} y={90} text="real users: their browsers measure it too" color={C.ok} size={32} strong />
           <Drop f={f} in={t(0) + 40} x={X} y={Y} label="key press" />
           <div style={{position: 'absolute', left: X, top: Y + 10, width: W, height: 96, borderRadius: 14, border: '3px dashed rgba(148,163,184,0.5)', opacity: up(f, t(0) + 40)}} />
@@ -381,7 +413,8 @@ const SCENES: SceneDef[] = [
     const csegs = track([[t(3) - 14, 1.4], [t(3) + 4, 1.4, 'cut'], [t(4) + 40, 7.9, 'fit'], [t(4) + 195, 10.5], [t(4) + 285, 15.8]], t(5) + 20);
     const gsegs = track([[t(3) - 14, 4.6], [t(4) + 230, 4.6, 'cut'], [t(4) + 310, 7.5, 'fit']], t(5) + 20);
     const sa = frameOf(gsegs, M('page-top50-seeall', 'seeAllVisible'), t(4) + 230);
-    const dsegs = track([[t(5) - 14, 7.0], [t(5) + 5, 7.0], [t(5) + 100, 13.0, 'fit'], [t(5) + 110, 25.6, 'cut'], [t(5) + 150, 26.8],
+    const fl = recFlow('dt-top50', t(5), t(5) + 110, false);
+    const dsegs = track([...fl.anchors, [t(5) + 110, 25.6, 'cut'], [t(5) + 150, 26.8],
       [t(6), 33.8, 'cut'], [t(6) + 40, 34.8], [t(8), 38.4, 'cut'], [t(8) + 30, 39.2]], to + 20);
     const dt = up(f, t(5), 12);
     const si = M('page-top50-seeall', 'seeAllVisible');
@@ -403,15 +436,16 @@ const SCENES: SceneDef[] = [
               {r: R(110, 426, 1300, 85), a: t(4) + 285, b: t(5), label: '"see all 12,921 results"', side: 'below', color: '#C4B5FD'},
             ]} />
           <Pill f={f} in={t(3)} x={650} y={940} cx text="show fewer results" color={C.ok} size={34} strong />
-          <Pill f={f} in={t(4) + 60} out={t(4) + 190} x={650} y={1010} cx text="search() already sorts: best match first" color={C.dim} size={26} />
+          <Clip f={f} o={v01(f, t(4) + 25, t(4) + 140)} lesson={ID} clip="code-search" segs={[hd(t(4) + 10, t(4) + 160, 18.6)]} x={30} y={180} w={1240} title="VS Code · src/search.js" kind="code" zoom={[[0, 1.25, 800, 760]]}
+            rings={[{r: LN(991, 900), a: t(4) + 40, b: t(4) + 140, label: 'search() already sorts · best match first', side: 'above', color: C.ok, size: 32}]} />
           <Clip f={f} o={up(f, t(3), 12)} lesson={ID} clip="page-top50-seeall" segs={gsegs} x={1290} y={240} w={600} title="localhost · top 50" zoom={[[0, 1.5, 960, 740]]}
             rings={[{r: R(421, 976, 1077, 57), a: sa + 4, label: 'see all 12,921', side: 'above', color: '#C4B5FD', size: 22}]} />
         </div>
         <div style={{position: 'absolute', inset: 0, opacity: dt}}>
-          <Clip f={f} lesson={ID} clip="dt-top50" {...DT} title="Chrome DevTools · Performance · top 50" kind="devtools" segs={dsegs}
-            zoom={[[t(5), 1, 960, 540], [t(5) + 112, 1.7, 420, 320], [t(6), 1, 960, 540], [t(8), 1.5, 620, 470]]}
+          <Clip f={f} lesson={ID} clip="dt-top50" {...DT} title="Chrome DevTools · Performance · top 50" kind="devtools" segs={dsegs} badge={fl.badge(f)}
+            zoom={[...fl.zoom, [t(5) + 112, 1.7, 420, 320], [t(6), 1, 960, 540], [t(8), 1.5, 620, 470]]}
             rings={[
-              ...recRings(track([[t(5) - 14, 7.0], [t(5) + 5, 7.0], [t(5) + 100, 13.0, 'fit']], t(5) + 110), t(5) + 110),
+              ...fl.rings,
               {r: TIP.top50, a: t(5) + 152, b: t(6), label: 'slowest key · 66.31 ms', side: 'right', color: C.ok},
               {r: DS.task, a: t(6) + 20, b: t(8), label: 'the first key: one long task', side: 'above', color: C.bad},
               {r: DS.sumTask, a: t(6) + 45, b: t(8), label: 'Long task · 53.78 ms', side: 'right'},
@@ -479,15 +513,18 @@ const SCENES: SceneDef[] = [
     const a: Seg[] = [hd(from - 14, t(0) + 30, 1.2), rt(t(0) + 30, 1.2, 6.4), hd(t(0) + 186, t(1) + 20, 6.4)];
     const c: Seg[] = [hd(from - 14, t(0) + 30, 1.2), rt(t(0) + 30, 1.2, 3.9), hd(t(0) + 111, t(1) + 20, 3.9)];
     const dsegs = track([[t(1) - 14, 25.4], [t(1) + 40, 26.7]], t(2) + 20);
-    const ssegs: Seg[] = [hd(t(2) - 14, t(2) + 4, 7.3), rt(t(2) + 4, 7.3, 13.88), hd(t(2) + 201, to + 20, 13.88)];
+    const sa = frameOf(a, M('type-slow', 'key0-shown'), t(0)), sc = frameOf(c, M('type-virtual', 'key9-shown'), t(0));
+    // b2: the virtual list holding all 12,921 results for "p" (count ringed), then the recorded scroll (after "phone case")
+    const ssegs: Seg[] = [hd(t(2) - 14, t(2) + 84, 1.75), hd(t(2) + 84, t(2) + 90, 7.3), rt(t(2) + 90, 7.3, 13.88, 1.6), hd(t(2) + 90 + 123, to + 20, 13.88)];
     return (
       <>
         <div style={{position: 'absolute', inset: 0, opacity: 1 - up(f, t(1), 12)}}>
-          <Clip f={f} lesson={ID} clip="type-slow" segs={a} x={20} y={30} w={930} title="slow page" zoom={PZ} badge="real time" />
-          <Clip f={f} lesson={ID} clip="type-virtual" segs={c} x={970} y={30} w={930} title="virtual list" zoom={PZ} badge="real time" />
-          <KeyTimer f={f} in={t(0)} segs={a} keys={keysOf('type-slow')} x={30} y={610} cols={5} size={18} title="PRESSED → SHOWN" />
-          <KeyTimer f={f} in={t(0)} segs={c} keys={keysOf('type-virtual')} x={980} y={610} cols={5} size={18} title="PRESSED → SHOWN" />
-          <Pill f={f} in={t(0) + 60} x={960} y={900} cx text="same keys · CPU 4× slowdown · left letters late, right almost at once" color={C.dim} size={28} />
+          <Clip f={f} lesson={ID} clip="type-slow" segs={a} x={20} y={20} w={930} wh={400} title="slow page" zoom={[[0, 1.55, 960, 370]]} badge="real time" />
+          <Clip f={f} lesson={ID} clip="type-virtual" segs={c} x={970} y={20} w={930} wh={400} title="virtual list" zoom={[[0, 1.55, 960, 370]]} badge="real time" />
+          <KeyTimer f={f} in={t(0)} segs={a} keys={keysOf('type-slow')} x={225} y={486} cols={2} size={28} title="PRESSED → SHOWN" hi={f >= sa ? 0 : undefined} />
+          <KeyTimer f={f} in={t(0)} segs={c} keys={keysOf('type-virtual')} x={1175} y={486} cols={2} size={28} title="PRESSED → SHOWN" />
+          <Pill f={f} in={sa} x={485} y={900} cx text="first key · 1,472 ms late" color={C.bad} size={34} strong />
+          <Pill f={f} in={sc} x={1435} y={900} cx text="keys 2–10 · 18–33 ms" color={C.ok} size={34} strong />
         </div>
         <div style={{position: 'absolute', inset: 0, opacity: v01(f, t(1), t(2))}}>
           <Clip f={f} lesson={ID} clip="dt-virtual" {...DT} title="Chrome DevTools · Performance · virtual list" kind="devtools" segs={dsegs} zoom={[[t(1), 1.6, 420, 330], [t(1) + 110, 1, 960, 540]]}
@@ -495,10 +532,11 @@ const SCENES: SceneDef[] = [
           <Corner f={f} b={b} last="virtual" focus={[['virtual', t(1) + 140, t(2)]]} />
         </div>
         <div style={{position: 'absolute', inset: 0, opacity: up(f, t(2), 12)}}>
-          <Clip f={f} lesson={ID} clip="type-virtual" segs={ssegs} {...DT} title="localhost · virtual list · scrolling" zoom={[[0, 1.3, 960, 560]]}
-            rings={[{r: R(1474, 250, 40, 790), a: t(2) + 30, label: 'scroll bar', side: 'left', color: '#7DD3FC'}]} />
+          <Clip f={f} lesson={ID} clip="type-virtual" segs={ssegs} {...DT} title="localhost · virtual list" zoom={[[0, 1.3, 960, 560]]} badge={f >= t(2) + 84 ? 'scrolling · sped up 1.6×' : undefined}
+            rings={[{r: COUNT, a: t(2) + 8, b: t(2) + 84, label: '"p" · 12,921 results in the virtual list', side: 'right', color: C.ok, size: 34},
+              {r: COUNT, a: t(2) + 92, label: 'this recorded scroll: 1,099 for "phone case"', side: 'right', color: '#7DD3FC', size: 28}]} />
           <Corner f={f} b={b} last="virtual" />
-          <Pill f={f} in={t(2) + 20} x={960} y={PB} cx text="every result can be scrolled · this run: 1,099 for &quot;phone case&quot;" color={C.ok} size={28} />
+          <Pill f={f} in={t(2) + 20} x={960} y={PB} cx text="every result can be scrolled" color={C.ok} size={30} strong />
         </div>
       </>
     );
@@ -522,7 +560,7 @@ const SCENES: SceneDef[] = [
   {ids: ['S13'], draw: ({f, b, from, to}) => {
     const t = (n: number) => b('S13', n);
     const d: Seg[] = [hd(t(2) - 14, t(2) + 6, 1.3), rt(t(2) + 6, 1.3, 3.4), hd(t(2) + 69, t(3) + 20, 3.4)];
-    const s: Seg[] = [hd(t(3) - 14, t(3) + 5, 2.8), rt(t(3) + 5, 2.8, 4.6, 0.55), hd(t(3) + 5 + 98, to + 20, 4.6)];
+    const s: Seg[] = [hd(t(3) - 14, t(3) + 5, 1.3), rt(t(3) + 5, 1.3, 4.5), hd(t(3) + 101, to + 20, 4.5)];
     const r0 = frameOf(d, M('type-debounce', 'count0'), t(2));
     const cs = [0, 1, 2].map((i) => frameOf(s, M('type-slow', `count${i}`), t(3)));
     return (
@@ -539,7 +577,7 @@ const SCENES: SceneDef[] = [
           <KeyTimer f={f} in={t(2)} segs={d} keys={keysOf('type-debounce')} x={1270} y={180} size={29} title="PRESSED → SHOWN" />
         </div>
         <div style={{position: 'absolute', inset: 0, opacity: up(f, t(3), 12)}}>
-          <Clip f={f} lesson={ID} clip="type-slow" segs={s} x={30} y={180} w={1200} title="localhost · slow page" zoom={PZ} badge="slowed down 2×"
+          <Clip f={f} lesson={ID} clip="type-slow" segs={s} x={30} y={180} w={1200} title="localhost · slow page" zoom={PZ} badge="real time · CPU 4×"
             rings={[
               {r: COUNT, a: cs[0], b: cs[1], label: '"p" → 12,921 results', side: 'right', color: C.bad},
               {r: COUNT, a: cs[1], b: cs[2], label: '"ph" → replaced: 4,191', side: 'right', color: C.bad},
@@ -557,7 +595,7 @@ const SCENES: SceneDef[] = [
       [t(1) + 30, 20.45, 'cut'], [t(1) + 100, 28.5, 'cut'], [t(3) + 10, 24.5, 'cut'], [t(3) + 80, 28.5, 'cut']], to + 20);
     return (
       <>
-        <Clip f={f} lesson={ID} clip="code-debounce" segs={segs} x={20} y={40} w={1180} title="VS Code · src/builds.jsx · useDebounced" kind="code" zoom={[[t(0) + 80, 1, 960, 540], [t(0) + 100, 1.35, 820, 500]]}
+        <Clip f={f} lesson={ID} clip="code-debounce" segs={segs} x={20} y={40} w={1040} title="VS Code · src/builds.jsx · useDebounced" kind="code" zoom={[[t(0) + 80, 1, 960, 540], [t(0) + 100, 1.35, 820, 500]]}
           rings={[
             {r: LN(266, 760), a: t(0) + 200, b: t(0) + 250, label: 'a new key: clear the old timer', side: 'below', color: C.bad},
             {r: LN(224, 1050), a: t(0) + 250, b: t(1) + 30, label: 'start a new one · 300 ms', side: 'below', color: C.timer},
@@ -566,15 +604,18 @@ const SCENES: SceneDef[] = [
             {r: LN(776, 560), a: t(3) + 10, label: 'the letter: query · every key', side: 'right', color: C.key},
             {r: LN(606, 1340), a: t(3) + 80, label: 'the search: q · debounced', side: 'above', color: C.ok},
           ]} />
-        <DebounceTimer f={f} in={t(0) + 40} x={1220} y={150} w={630} />
-        <Pill f={f} in={t(2)} x={610} y={900} cx text="delay which: letter or search?" color="#C4B5FD" size={32} strong />
-        <Pill f={f} in={t(3) + 120} x={1560} y={760} cx text="only the search" color={C.ok} size={34} strong />
+        <div style={{position: 'absolute', left: 1080, top: 60, transform: 'scale(1.36)', transformOrigin: '0 0'}}>
+          <DebounceTimer f={f} in={t(0) + 40} x={0} y={0} w={600} />
+        </div>
+        <Pill f={f} in={t(2)} x={540} y={760} cx text="delay which: letter or search?" color="#C4B5FD" size={34} strong />
+        <Pill f={f} in={t(3) + 120} x={1485} y={880} cx text="only the search" color={C.ok} size={38} strong />
       </>
     );
   }},
   {ids: ['S15'], draw: ({f, b, from, to}) => {
     const t = (n: number) => b('S15', n);
-    const segs = track([[from - 14, 7.0], [t(0) + 4, 7.0], [t(0) + 80, 13.0, 'fit'], [t(0) + 88, 24.9, 'cut'], [t(0) + 115, 26.3],
+    const fl = recFlow('dt-debounce', t(0) + 4, t(0) + 86, false, from - 14);
+    const segs = track([...fl.anchors, [t(0) + 88, 24.9, 'cut'], [t(0) + 115, 26.3],
       [t(3), 29.9, 'cut'], [t(3) + 60, 31.0], [t(3) + 90, 35.9, 'cut'], [t(3) + 150, 37.0], [t(5), 41.4, 'cut'], [t(5) + 40, 42.6]], t(7) + 20);
     const isegs = track([[t(12) - 14, 1.5], [t(12) + 4, 1.5, 'cut'], [t(12) + 110, 5.4, 'fit'], [t(13) + 50, 8.0], [t(13) + 140, 12.0]], to + 20);
     const dv = 1 - up(f, t(7), 12);
@@ -582,14 +623,16 @@ const SCENES: SceneDef[] = [
     return (
       <>
         <div style={{position: 'absolute', inset: 0, opacity: dv}}>
-          <Clip f={f} lesson={ID} clip="dt-debounce" {...DT} title="Chrome DevTools · Performance · debounce" kind="devtools" segs={segs}
-            zoom={[[t(0) + 88, 1.7, 520, 300], [t(3), 1, 960, 540], [t(5), 1.2, 1200, 560], [t(5) + 125, 1, 960, 540]]}
+          <Clip f={f} lesson={ID} clip="dt-debounce" {...DT} title="Chrome DevTools · Performance · debounce" kind="devtools" segs={segs} badge={fl.badge(f)}
+            zoom={[...fl.zoom, [t(0) + 88, 1.7, 520, 300], [t(3), 1, 960, 540], [t(5), 1.2, 1200, 560], [t(5) + 125, 1, 960, 540]]}
             rings={[
+              ...fl.rings,
               {r: TIP.debounce, a: t(0) + 115, b: t(3), label: 'slowest key · 18.62 ms', side: 'right', color: C.ok},
               {r: R(423, 158, 1056, 623), a: t(3) + 150, b: t(5), label: 'selected: last key → final commit', side: 'above', color: C.key},
               {r: DS.range, a: t(3) + 155, b: t(5), label: '377.65 ms', side: 'right', size: 34},
               {r: R(1262, 554, 230, 26), a: t(5) + 50, b: t(6), label: 'long task 1', side: 'above', color: C.bad, pad: 4},
-              {r: R(1492, 554, 200, 26), a: t(5) + 70, b: t(6), label: '2', side: 'above', color: C.bad, pad: 4},
+              {r: R(1492, 554, 200, 26), a: t(5) + 70, b: t(5) + 196, label: '2', side: 'above', color: C.bad, pad: 4},
+              {r: R(1492, 554, 200, 26), a: t(5) + 196, b: t(6), label: '2 · ≈ 66 ms (saved trace)', side: 'below', color: C.bad, pad: 4, dx: -260},
               {r: DS.sumTask, a: t(5) + 150, b: t(7), label: 'Long task · 81.83 ms', side: 'right'},
             ]} />
           <Corner f={f} b={b} last="debounce" focus={[['debounce', t(3) + 200, t(5)]]} col={[[3, t(4), t(5)]]} />
@@ -597,7 +640,7 @@ const SCENES: SceneDef[] = [
           <Pill f={f} in={t(2)} out={t(3) + 150} x={960} y={PB} cx text="what did we pay?" color="#C4B5FD" size={30} strong />
           <Pill f={f} in={t(3) + 170} out={t(4)} x={960} y={PB} cx text="300 ms wait + the search + the rows" color={C.timer} size={28} />
           <Pill f={f} in={t(4)} out={t(5)} x={960} y={PB} cx text="slow page: 40 ms · debounce: 378 ms" color="#7DD3FC" size={30} strong />
-          <Pill f={f} in={t(5) + 200} out={t(6)} x={960} y={PB} cx text="the second long task ≈ 66 ms (trace) · a key now waits" color={C.bad} size={26} />
+          <Pill f={f} in={t(5) + 200} out={t(6)} x={960} y={PB} cx text="80 + 66 ms · a key pressed now waits" color={C.bad} size={30} strong />
           <Pill f={f} in={t(6)} x={960} y={PB} cx text="less often ≠ smaller" color={C.bad} size={34} strong />
         </div>
         <div style={{position: 'absolute', left: 300, top: 120, transform: 'scale(1.6)', transformOrigin: '0 0'}}><KeepOld f={f} in={t(7)} out={t(8)} x={0} y={0} /></div>
@@ -657,20 +700,21 @@ const SCENES: SceneDef[] = [
     const k = up(f, t(3) - 10, 20);
     return (
       <>
-        <Clip f={f} lesson={ID} clip="code-yield" segs={segs} x={180 - 160 * k} y={30} w={1560 - 380 * k} title="VS Code · src/search-in-pieces.js" kind="code" zoom={[[t(0) + 130, 1, 960, 540], [t(0) + 150, 1.3, 840, 430]]}
+        <Clip f={f} o={1 - 0.93 * v01(f, t(4), t(8))} lesson={ID} clip="code-yield" segs={segs} x={180 - 160 * k} y={30} w={1560 - 380 * k} title="VS Code · src/search-in-pieces.js" kind="code" zoom={[[t(0) + 130, 1, 960, 540], [t(0) + 150, 1.3, 840, 430]]}
           rings={[
             {r: LN(214, 960), a: t(1) + 40, b: t(1) + 120, label: 'pieces of 500 products', side: 'below'},
             {r: LN(256, 700), a: t(1) + 120, b: t(1) + 200, label: 'check 500', side: 'right', color: C.ok},
-            {r: LN(299, 600), a: t(1) + 200, b: t(3), label: 'a break: input + a frame can run', side: 'below', color: C.ok},
-            {r: R(700, 299, 820, 43), a: t(2), b: t(3), label: 'Safari: setTimeout(r, 0)', side: 'above', color: C.timer},
+            {r: LN(299, 600), a: t(1) + 200, b: t(3), label: 'a break: input + a frame can run', side: 'below', color: C.ok, dy: 160},
+            {r: R(700, 299, 820, 43), a: t(2), b: t(3), label: 'Safari: setTimeout(r, 0)', side: 'above', color: C.timer, dy: -115},
             {r: LN(341, 1000), a: t(8) + 40, b: t(9), label: 'a newer key came → stop', side: 'below', color: C.bad},
             {r: LN(639, 900), a: t(10) + 60, label: 'check the clock', side: 'below', color: C.timer},
           ]} />
         <Pill f={f} in={t(0) + 20} out={t(3) - 10} x={960} y={PB + 40} cx text="plain JavaScript · shown, not measured" color={C.dim} size={26} strong />
-        <Pill f={f} in={t(3) + 10} x={610} y={760} cx text="plain JavaScript · shown, not measured" color={C.dim} size={28} strong />
+        <Pill f={f} in={t(3) + 10} out={t(4)} x={610} y={760} cx text="plain JavaScript · shown, not measured" color={C.dim} size={28} strong />
+        <Pill f={f} in={t(8)} x={610} y={760} cx text="plain JavaScript · shown, not measured" color={C.dim} size={28} strong />
         <Pill f={f} in={t(3)} out={t(8)} x={1550} y={70} cx text="why not await Promise.resolve()?" color="#C4B5FD" size={28} strong />
-        <NextPiece f={f} in={t(4)} out={t(8)} x={1240} y={150} microAt={t(4) + 20} timerAt={t(5) + 20} yieldAt={t(7) + 10} />
-        <Pill f={f} in={t(6)} out={t(8)} x={1240} y={548} text="5 nested timers → ≥ 4 ms each" color={C.bad} size={22} />
+        <NextPiece f={f} in={t(4)} out={t(8)} x={110} y={170} microAt={t(4) + 20} timerAt={t(5) + 20} yieldAt={t(7) + 10} />
+        <Pill f={f} in={t(6)} out={t(8)} x={750} y={578} text="5 nested timers → each waits ≥ 4 ms" color={C.bad} size={30} strong />
         <div style={{position: 'absolute', left: 1230, top: 200, transform: 'scale(0.5)', transformOrigin: '0 0', opacity: v01(f, t(8), t(9))}}>
           <SeqRun f={f} x={0} y={0} starts={[t(8) + 70, t(8) + 150, t(8) + 230]} />
         </div>
@@ -682,9 +726,10 @@ const SCENES: SceneDef[] = [
   }},
   {ids: ['S19'], draw: ({f, b, from, to}) => {
     const t = (n: number) => b('S19', n), dc = 'dt-deferred';
-    const rsegs = track([[from - 14, 2.5], [t(0) + 4, 2.5], [t(0) + 170, 13.1, 'fit']], t(1) + 20);
-    const a: Seg[] = [hd(t(1) - 14, t(1) + 10, 1.3), rt(t(1) + 10, 1.3, 6.3), hd(t(1) + 160, t(2) + 20, 6.3)];
-    const c: Seg[] = [hd(t(1) - 14, t(1) + 10, 1.3), rt(t(1) + 10, 1.3, 3.4), hd(t(1) + 73, t(2) + 20, 3.4)];
+    const fl = recFlow(dc, t(0) + 4, t(1) + 14, true, from - 14);
+    const rsegs = track(fl.anchors, t(1) + 34);
+    const a: Seg[] = [hd(t(1) - 14, t(1) + 24, 1.3), rt(t(1) + 24, 1.3, 6.3), hd(t(1) + 174, t(2) + 20, 6.3)];
+    const c: Seg[] = [hd(t(1) - 14, t(1) + 24, 1.3), rt(t(1) + 24, 1.3, 3.4), hd(t(1) + 87, t(2) + 20, 3.4)];
     const dsegs = track([[t(2) - 14, 29.9], [t(2) + 40, 31.1], [t(3), 22.3, 'cut'], [t(4), 25.9, 'cut'], [t(7), 42.5, 'cut'], [t(7) + 30, 43.4],
       [t(7) + 170, 54.9, 'cut'], [t(7) + 200, 56.0], [t(8), 59.6, 'cut'], [t(8) + 40, 60.7], [t(9), 64.2, 'cut'], [t(9) + 30, 65.0], [t(9) + 60, 70.0, 'cut'], [t(9) + 120, 71.3]], to + 20);
     const S = (REC[dc] ? [126, 243, 683, 887, 1052, 1203, 1317, 1445, 1560, 1677] : []);
@@ -692,16 +737,16 @@ const SCENES: SceneDef[] = [
     const dim = 1 - 0.75 * v01(f, t(5), t(7));
     return (
       <>
-        <div style={{position: 'absolute', inset: 0, opacity: 1 - up(f, t(1), 12)}}>
-          <Clip f={f} lesson={ID} clip={dc} segs={rsegs} {...DT} title="Chrome DevTools · Performance · Fix 04 (useDeferredValue)" kind="devtools" rings={recRings(rsegs, t(1))} />
+        <div style={{position: 'absolute', inset: 0, opacity: 1 - up(f, t(1) + 14, 12)}}>
+          <Clip f={f} lesson={ID} clip={dc} segs={rsegs} {...DT} title="Chrome DevTools · Performance · Fix 04 (useDeferredValue)" kind="devtools" rings={fl.rings} zoom={fl.zoom} badge={fl.badge(f)} />
           <Pill f={f} in={t(0) + 10} x={960} y={PB} cx text="same word · same CPU 4× slowdown" color={C.dim} size={28} />
         </div>
-        <div style={{position: 'absolute', inset: 0, opacity: v01(f, t(1), t(2))}}>
-          <Clip f={f} lesson={ID} clip="type-slow" segs={a} x={20} y={30} w={930} title="slow page" zoom={PZ} badge="real time" />
-          <Clip f={f} lesson={ID} clip="type-deferred" segs={c} x={970} y={30} w={930} title="Fix 04 · useDeferredValue" zoom={PZ} badge="real time" />
-          <KeyTimer f={f} in={t(1)} segs={a} keys={keysOf('type-slow')} x={30} y={610} cols={5} size={18} title="PRESSED → SHOWN" />
-          <KeyTimer f={f} in={t(1)} segs={c} keys={keysOf('type-deferred')} x={980} y={610} cols={5} size={18} title="PRESSED → SHOWN" hi={f >= t(1) + 50 ? 2 : undefined} />
-          <Pill f={f} in={t(1) + 40} x={1435} y={900} cx text="most letters next frame · the list a moment later" color={C.ok} size={26} />
+        <div style={{position: 'absolute', inset: 0, opacity: v01(f, t(1) + 14, t(2))}}>
+          <Clip f={f} lesson={ID} clip="type-slow" segs={a} x={20} y={20} w={930} wh={400} title="slow page" zoom={[[0, 1.55, 960, 370]]} badge="real time" />
+          <Clip f={f} lesson={ID} clip="type-deferred" segs={c} x={970} y={20} w={930} wh={400} title="Fix 04 · useDeferredValue" zoom={[[0, 1.55, 960, 370]]} badge="real time" />
+          <KeyTimer f={f} in={t(1)} segs={a} keys={keysOf('type-slow')} x={225} y={486} cols={2} size={28} title="PRESSED → SHOWN" />
+          <KeyTimer f={f} in={t(1)} segs={c} keys={keysOf('type-deferred')} x={1175} y={486} cols={2} size={28} title="PRESSED → SHOWN" hi={f >= t(1) + 64 ? 2 : undefined} />
+          <Pill f={f} in={t(1) + 54} x={1435} y={900} cx text="most letters next frame · the list a moment later" color={C.ok} size={30} />
         </div>
         <div style={{position: 'absolute', inset: 0, opacity: up(f, t(2), 12) * dim}}>
           <Clip f={f} lesson={ID} clip={dc} segs={dsegs} {...DT} title="Chrome DevTools · Performance · Fix 04" kind="devtools"
@@ -740,7 +785,7 @@ const SCENES: SceneDef[] = [
           <ScoreBoard f={f} x={280} y={60} rows={rowsTo(b, 'deferred')} focus={[['slow', from, t(2)], ['deferred', from, t(2)], ['top50', t(4), to], ['virtual', t(4), to]]} col={[[1, t(4), to]]} />
           <div style={{position: 'absolute', inset: 0, opacity: 1 - up(f, t(4), 12)}}>
             <Scale f={f} in={from + 20} x={210} y={720} w={1500} max={2000} value={433} valueAt={t(0) + 60} valueLabel="433 ms" />
-            <Pill f={f} in={t(1)} x={960} y={960} cx text="433 ms > 200 ms (good) · alone it is not enough" color={C.timer} size={30} strong />
+            <Pill f={f} in={t(1)} x={960} y={628} cx text="433 ms · above the 200 ms good line · not enough alone" color={C.timer} size={30} strong />
           </div>
           <Pill f={f} in={t(4) + 20} x={960} y={720} cx text="even in React: fewer rows matter most (01 · 02)" color={C.ok} size={34} strong />
         </div>
@@ -793,11 +838,11 @@ const SCENES: SceneDef[] = [
         <FixHeader f={f} at={from} n={6} title="Web Worker" purpose="move the JavaScript off the main thread" />
         <WorkerPair f={f} in={from} x={90} y={200} workerAt={t(0) + 40} noDomAt={t(2) + 10} msgAt={t(2) + 80} backLabel={back ? 'count + the rows you draw' : undefined} backAt={back ? t(8) : undefined}
           fileAt={t(7)} scrollAt={t(9)} xferAt={t(10)} />
-        <Clone f={f} x={580} y={760} at={t(3) + 20} />
-        <Pill f={f} in={t(4)} x={1560} y={790} cx text="= structured clone" color="#C4B5FD" size={32} strong />
-        <Pill f={f} in={t(5)} x={90} y={770} text="a big copy costs main-thread time" color={C.bad} size={24} />
-        <Pill f={f} in={t(6)} x={90} y={850} text="move the least data possible" color={C.ok} size={24} strong />
-        <Pill f={f} in={t(11)} x={1400} y={870} text="our lab: products once →  ← all the results" color={C.dim} size={24} />
+        <Clone f={f} x={850} y={770} at={t(3) + 20} out={t(10)} />
+        <Pill f={f} in={t(4)} out={t(10)} x={1675} y={800} cx text="= structured clone" color="#C4B5FD" size={38} strong />
+        <Pill f={f} in={t(5)} x={90} y={760} text="a big copy costs main-thread time" color={C.bad} size={34} />
+        <Pill f={f} in={t(6)} x={90} y={850} text="move the least data possible" color={C.ok} size={34} strong />
+        <Pill f={f} in={t(11)} x={1330} y={890} cx text="our lab: products once →  ← all the results" color={C.dim} size={32} strong />
       </>
     );
   }},
@@ -822,20 +867,17 @@ const SCENES: SceneDef[] = [
   }},
   {ids: ['S24'], draw: ({f, b, from, to}) => {
     const t = (n: number) => b('S24', n), wc = 'dt-worker';
-    const s: Seg[] = [hd(from - 14, t(0) + 6, 1.3), rt(t(0) + 6, 1.3, 4.8), hd(t(0) + 111, t(0) + 140, 4.8)];
-    const dsegs = track([[t(0) + 110, 28.4], [t(0) + 170, 29.6], [t(1), 24.4, 'cut'], [t(3), 35.3, 'cut'], [t(3) + 30, 36.3], [t(3) + 110, 40.0, 'cut'], [t(3) + 140, 40.8], [t(4), 47.2, 'cut'], [t(4) + 30, 48.0]], to + 20);
+    const fl = recFlow(wc, t(0) + 2, t(0) + 114, false, from - 14);
+    const dsegs = track([...fl.anchors, [t(0) + 116, 28.4, 'cut'], [t(0) + 170, 29.6], [t(1), 24.4, 'cut'], [t(3), 35.3, 'cut'], [t(3) + 30, 36.3], [t(3) + 110, 40.0, 'cut'], [t(3) + 140, 40.8], [t(4), 47.2, 'cut'], [t(4) + 30, 48.0]], to + 20);
     const LT13: [number, number][] = [[87, 497], [584, 303], [888, 48], [942, 107], [1049, 105], [1179, 41], [1220, 72], [1296, 29], [1326, 62], [1392, 27], [1419, 59], [1545, 29], [1574, 33]];
-    const dk = up(f, t(0) + 120, 12);
+    const dk = 1;
     return (
       <>
-        <div style={{position: 'absolute', inset: 0, opacity: 1 - dk}}>
-          <Clip f={f} lesson={ID} clip="type-worker" segs={s} x={30} y={60} w={1200} title="localhost · Web Worker build" zoom={PZ} badge="real time" />
-          <KeyTimer f={f} in={from} segs={s} keys={keysOf('type-worker')} x={1270} y={60} size={22} title="PRESSED → SHOWN" hi={1} />
-        </div>
         <div style={{position: 'absolute', inset: 0, opacity: dk}}>
-          <Clip f={f} lesson={ID} clip={wc} segs={dsegs} {...DT} title="Chrome DevTools · Performance · Web Worker" kind="devtools"
-            zoom={[[t(0) + 120, 1.6, 860, 300], [t(1), 1, 960, 540], [t(3), 1.5, 920, 520], [t(4), 1, 960, 540]]}
+          <Clip f={f} lesson={ID} clip={wc} segs={dsegs} {...DT} title="Chrome DevTools · Performance · Web Worker" kind="devtools" badge={fl.badge(f)}
+            zoom={[...fl.zoom, [t(0) + 120, 1.6, 860, 300], [t(1), 1, 960, 540], [t(3), 1.5, 920, 520], [t(4), 1, 960, 540]]}
             rings={[
+              ...fl.rings,
               {r: TIP.worker.all, a: t(0) + 175, b: t(1), label: 'slowest key · 1.60 s', side: 'below', color: C.bad},
               ...LT13.map(([x, w], i): Ring => ({r: R(x, 579, w, 26), a: t(1) + 10 + i * 7, b: t(3), label: `${i + 1}`, side: 'above', color: C.bad, size: 20, pad: 4})),
               {r: R(761, 431, 92, 26), a: t(3) + 30, b: t(3) + 110, label: 'Shop search', side: 'above', color: C.ok, pad: 4},
@@ -927,6 +969,10 @@ const SCENES: SceneDef[] = [
         <div style={{position: 'absolute', inset: 0, opacity: 1 - up(f, t(2) - 10, 12)}}>
           <Zone f={f} in={from + 10} x={160} y={250} w={760} h={240} title="names" sub="change rarely" color={C.ok} />
           <Zone f={f} in={from + 60} x={1000} y={250} w={760} h={240} title="prices · stock" sub="change every minute" color={C.timer} />
+          {['Pixel pro charger', 'Tula eco pen set', 'Aero phone case'].map((n, i) => (
+            <div key={n} style={{position: 'absolute', left: 200 + (i % 2) * 350, top: 340 + Math.floor(i / 2) * 64, padding: '8px 18px', borderRadius: 12, background: 'rgba(52,211,153,0.12)', border: '2px solid #34D399',
+              fontFamily: 'monospace', fontSize: 26, fontWeight: 800, color: '#A7F3D0', opacity: up(f, from + 30 + i * 12, 10)}}>{n}</div>
+          ))}
           {[0, 1, 2].map((i) => {
             const k = up(f, from + 90 + i * 18, 10);
             return <div key={i} style={{position: 'absolute', left: 1040 + (i % 2) * 330, top: 340 + Math.floor(i / 2) * 64, padding: '8px 18px', borderRadius: 12, background: 'rgba(251,191,36,0.15)', border: '2px solid #FBBF24',

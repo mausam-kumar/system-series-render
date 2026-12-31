@@ -196,7 +196,7 @@ export const Timeline: React.FC<{f: number; in: number; out?: number; x: number;
         );
       })}
       {(p.ticks ?? []).map((ms, i) => (
-        <div key={i} style={{position: 'absolute', left: ms * p.scale, top: h + 56, transform: 'translateX(-50%)', fontFamily: FONT, fontSize: 26, fontWeight: 700, color: SYS.dim, opacity: up(p.f, p.in, 20)}}>{ms} ms</div>
+        <div key={i} style={{position: 'absolute', left: ms * p.scale, top: h + 56, transform: 'translateX(-50%)', fontFamily: FONT, fontSize: 26, fontWeight: 700, color: SYS.dim, whiteSpace: 'nowrap', opacity: up(p.f, p.in, 20)}}>{ms} ms</div>
       ))}
     </div>
   );

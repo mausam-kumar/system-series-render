@@ -67,10 +67,10 @@ export const Pipeline: React.FC<{f: number; in: number; x: number; y: number; at
   if (o <= 0) return null;
   const names = ['your JS', 'style', 'layout', 'paint', 'raster', 'composite'];
   const cols = [C.timer, C.style, C.style, C.paint, '#7DD3FC', '#7DD3FC'];
-  const W = 250, G = 44, H = 170;
+  const W = 272, G = 26, H = 190;
   const tr = p.transformAt ?? 1e9;
   const grey = up(p.f, tr + 20, 14);
-  const tokX = ez((p.f - tr) / 90) * (6 * (W + G) - G);
+  const tokX = 100 + ez((p.f - tr) / 90) * (6 * (W + G) - G - 200);
   const mf = foc(p.f, p.mainFocus?.[0], p.mainFocus?.[1]);
   return (
     <div style={{position: 'absolute', left: p.x, top: p.y, width: 6 * (W + G), height: 520, opacity: o}}>
@@ -89,30 +89,30 @@ export const Pipeline: React.FC<{f: number; in: number; x: number; y: number; at
             <div style={{position: 'absolute', left: i * (W + G), top: 80 + (1 - k) * 20, width: W, height: H, opacity: k * (1 - 0.7 * dim), borderRadius: 24, boxSizing: 'border-box',
               background: `linear-gradient(180deg, ${cols[i]}55 0%, rgba(17,23,39,0.92) 100%)`, border: `3px solid ${cols[i]}`,
               boxShadow: g + lit > 0 ? `0 0 ${40 * (g + lit)}px ${12 * (g + lit)}px ${cols[i]}${hex(0.5 * (g + lit))}` : '0 20px 50px rgba(0,0,0,0.45)',
-              display: 'flex', alignItems: 'center', justifyContent: 'center', fontFamily: FONT, fontSize: 48, fontWeight: 800, color: SYS.text}}>{n}</div>
-            {i < 5 ? <div style={{position: 'absolute', left: i * (W + G) + W + 4, top: 80 + H / 2 - 18, fontFamily: FONT, fontSize: 36, fontWeight: 800, color: SYS.dim, opacity: up(p.f, p.at[i + 1], 14)}}>→</div> : null}
+              display: 'flex', alignItems: 'center', justifyContent: 'center', fontFamily: FONT, fontSize: 44, fontWeight: 800, color: SYS.text}}>{n}</div>
+            {i < 5 ? <div style={{position: 'absolute', left: i * (W + G) + W - 2, top: 80 + H / 2 - 18, fontFamily: FONT, fontSize: 30, fontWeight: 800, color: SYS.dim, opacity: up(p.f, p.at[i + 1], 14)}}>→</div> : null}
           </React.Fragment>
         );
       })}
       {p.purpleAt !== undefined ? (
-        <div style={{position: 'absolute', left: (W + G), top: 270, width: 2 * W + G, opacity: up(p.f, p.purpleAt, 14), textAlign: 'center'}}>
+        <div style={{position: 'absolute', left: (W + G), top: 80 + H + 20, width: 2 * W + G, opacity: up(p.f, p.purpleAt, 14), textAlign: 'center'}}>
           <div style={{height: 14, borderLeft: `4px solid ${C.style}`, borderRight: `4px solid ${C.style}`, borderBottom: `4px solid ${C.style}`, borderRadius: '0 0 10px 10px'}} />
           <div style={{display: 'inline-block', marginTop: 12, fontFamily: FONT, fontSize: 32, fontWeight: 800, color: SYS.text, padding: '8px 22px', borderRadius: 999, background: `${C.style}55`, border: `3px solid ${C.style}`,
             boxShadow: foc(p.f, p.purplePulse?.[0], p.purplePulse?.[1]) > 0 ? `0 0 0 5px rgba(236,254,255,${foc(p.f, p.purplePulse?.[0], p.purplePulse?.[1])}), 0 0 40px 10px ${C.style}88` : undefined}}>DevTools: purple = style + layout</div>
         </div>
       ) : null}
       {mf > 0 ? (
-        <div style={{position: 'absolute', left: 0, top: 270, width: W, textAlign: 'center', opacity: mf}}>
+        <div style={{position: 'absolute', left: 0, top: 80 + H + 20, width: W, textAlign: 'center', opacity: mf}}>
           <div style={{fontFamily: FONT, fontSize: 30, fontWeight: 800, color: C.timer}}>runs first</div>
           <div style={{fontFamily: FONT, fontSize: 30, fontWeight: 800, color: C.timer}}>style · layout · paint wait →</div>
         </div>
       ) : null}
       {p.f >= tr ? (
-        <div style={{position: 'absolute', left: tokX - 90, top: 400, width: 180, height: 64, borderRadius: 16, background: `${C.ok}55`, border: `3px solid ${C.ok}`,
+        <div style={{position: 'absolute', left: tokX - 90, top: 430, width: 180, height: 64, borderRadius: 16, background: `${C.ok}55`, border: `3px solid ${C.ok}`,
           display: 'flex', alignItems: 'center', justifyContent: 'center', fontFamily: MONO, fontSize: 28, fontWeight: 800, color: SYS.text, opacity: up(p.f, tr, 10)}}>transform</div>
       ) : null}
       {p.f >= tr + 30 ? (
-        <div style={{position: 'absolute', left: (W + G), top: 480, width: 3 * W + 2 * G, textAlign: 'center', fontFamily: FONT, fontSize: 32, fontWeight: 800, color: C.ok, opacity: up(p.f, tr + 30, 12)}}>skips layout + paint</div>
+        <div style={{position: 'absolute', left: (W + G), top: 510, width: 3 * W + 2 * G, textAlign: 'center', fontFamily: FONT, fontSize: 32, fontWeight: 800, color: C.ok, opacity: up(p.f, tr + 30, 12)}}>skips layout + paint</div>
       ) : null}
     </div>
   );
@@ -189,7 +189,7 @@ export const EventGroup: React.FC<{f: number; in: number; x: number; y: number; 
         </div>
       ) : null}
       {p.f >= p.apiAt ? (
-        <div style={{position: 'absolute', left: end + 420, top: 60, opacity: up(p.f, p.apiAt, 10), display: 'flex', flexDirection: 'column', alignItems: 'center'}}>
+        <div style={{position: 'absolute', left: end + 250, top: 60, opacity: up(p.f, p.apiAt, 10), display: 'flex', flexDirection: 'column', alignItems: 'center'}}>
           <div style={{width: 8, height: 120, background: C.net, borderRadius: 4}} />
           <div style={{fontFamily: FONT, fontSize: 28, fontWeight: 800, color: C.net, whiteSpace: 'nowrap', marginTop: 8}}>API answer · not counted</div>
         </div>

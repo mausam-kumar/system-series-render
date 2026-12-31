@@ -145,7 +145,7 @@ export const VirtualList: React.FC<{f: number; x: number; y: number; at: number;
       {spacerAt !== undefined ? (
         <>
           <div style={{position: 'absolute', left: 440, top: top0, width: 6, height: N * RH, background: C.violet, borderRadius: 3, opacity: up(f, spacerAt)}} />
-          <Txt x={460} y={top0 + N * RH - 40} text="list height = all rows" size={26} color={C.violet} o={up(f, spacerAt)} />
+          <Txt x={460} y={top0 + N * RH + 14} text="list height = all rows" size={26} color={C.violet} o={up(f, spacerAt)} />
         </>
       ) : null}
     </div>
@@ -373,19 +373,19 @@ export const AnswerList: React.FC<{f: number; from: number; to: number; lines: s
 };
 
 /* ── Structured clone: one side packs a copy, the other unpacks it ─────────────────────────── */
-export const Clone: React.FC<{f: number; x: number; y: number; at: number}> = ({f, x, y, at}) => {
-  const o = up(f, at);
+export const Clone: React.FC<{f: number; x: number; y: number; at: number; out?: number}> = ({f, x, y, at, out}) => {
+  const o = up(f, at) * (out === undefined ? 1 : 1 - up(f, out, 12));
   if (o <= 0) return null;
   const p = ease((f - at - 10) / 36);
-  const box = (l: number, label: string, c: string, q: number) => <div style={{position: 'absolute', left: l, top: 0, width: 200, height: 130, opacity: q, ...glass(c), display: 'flex', alignItems: 'center',
-    justifyContent: 'center', fontFamily: MONO, fontSize: 28, fontWeight: 800, color: SYS.text}}>{label}</div>;
+  const box = (l: number, label: string, c: string, q: number) => <div style={{position: 'absolute', left: l, top: 0, width: 200, height: 120, opacity: q, ...glass(c), display: 'flex', alignItems: 'center',
+    justifyContent: 'center', fontFamily: MONO, fontSize: 36, fontWeight: 800, color: SYS.text}}>{label}</div>;
   return (
-    <div style={{position: 'absolute', left: x, top: y, width: 760, height: 220, opacity: o}}>
+    <div style={{position: 'absolute', left: x, top: y, width: 600, height: 200, opacity: o}}>
       {box(0, '{ … }', C.ok, 1)}
-      {box(80 + 460 * p, 'copy', C.wait, clamp01(p * 3))}
-      {box(560, '{ … }', C.wait, up(f, at + 46))}
-      <Txt x={100} y={150} cx text="pack" size={26} color={SYS.dim} />
-      <Txt x={660} y={150} cx text="unpack" size={26} color={SYS.dim} o={up(f, at + 46)} />
+      {box(60 + 340 * p, 'copy', C.wait, clamp01(p * 3) * (1 - clamp01((p - 0.8) / 0.2)))}
+      {box(400, '{ … }', C.wait, up(f, at + 46))}
+      <Txt x={100} y={134} cx text="pack" size={36} color={SYS.text} />
+      <Txt x={500} y={134} cx text="unpack" size={36} color={SYS.text} o={up(f, at + 46)} />
     </div>
   );
 };

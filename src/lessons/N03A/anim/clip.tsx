@@ -78,22 +78,23 @@ const Dot: React.FC<{c: string}> = ({c}) => <div style={{width: 14, height: 14, 
 
 export const Clip: React.FC<{
   f: number; lesson: string; clip: string; segs: Seg[]; x: number; y: number; w: number; ch?: number; o?: number; title?: string; kind?: 'page' | 'devtools' | 'code';
-  zoom?: Zoom[]; rings?: Ring[]; masks?: Mask[]; badge?: string; children?: React.ReactNode;
-}> = ({f, lesson, clip, segs, x, y, w, ch = 1080, o = 1, title, kind = 'page', zoom = [], rings = [], masks = [], badge, children}) => {
+  zoom?: Zoom[]; rings?: Ring[]; masks?: Mask[]; badge?: string; children?: React.ReactNode; wh?: number;
+}> = ({f, lesson, clip, segs, x, y, w, ch = 1080, o = 1, title, kind = 'page', zoom = [], rings = [], masks = [], badge, children, wh}) => {
   if (o <= 0) return null;
   const CW = 1920;
   const vh = (w * ch) / CW;
+  const H = wh ?? vh; // window height: a shorter window crops the clip (camera still follows the zoom)
   const bar = title ? 46 : 0;
   const [s, cx, cy] = zoomAt(zoom, f, CW, ch);
   const k = w / CW;
-  const half = [CW / (2 * s), ch / (2 * s)];
+  const half = [CW / (2 * s), Math.min(ch / 2, H / (2 * k * s))];
   const ccx = Math.min(CW - half[0], Math.max(half[0], cx)), ccy = Math.min(ch - half[1], Math.max(half[1], cy));
-  const tx = w / 2 - ccx * k * s, ty = vh / 2 - ccy * k * s;
+  const tx = w / 2 - ccx * k * s, ty = H / 2 - ccy * k * s;
   const toS = (px: number, py: number): [number, number] => [tx + px * k * s, ty + py * k * s];
   const src = staticFile(`lessons/${lesson}/rec/${clip}.mp4`);
   const all = [...segs, ...tailHold(segs)];
   return (
-    <div style={{position: 'absolute', left: x, top: y, width: w, height: vh + bar, opacity: o, borderRadius: 18, overflow: 'hidden',
+    <div style={{position: 'absolute', left: x, top: y, width: w, height: H + bar, opacity: o, borderRadius: 18, overflow: 'hidden',
       background: '#0B1020', border: '1px solid rgba(148,163,184,0.30)', boxShadow: '0 40px 90px rgba(0,0,0,0.55)'}}>
       {title ? (
         <div style={{height: bar, display: 'flex', alignItems: 'center', gap: 10, padding: '0 18px', background: 'linear-gradient(180deg, #1B2236 0%, #141A2A 100%)', borderBottom: '1px solid rgba(148,163,184,0.18)'}}>
@@ -105,7 +106,7 @@ export const Clip: React.FC<{
           <div style={{width: 62}} />
         </div>
       ) : null}
-      <div style={{position: 'relative', width: w, height: vh, overflow: 'hidden'}}>
+      <div style={{position: 'relative', width: w, height: H, overflow: 'hidden'}}>
         <div style={{position: 'absolute', left: 0, top: 0, width: w, height: vh, transformOrigin: '0 0', transform: `translate(${tx}px, ${ty}px) scale(${s})`}}>
           {all.map((g, i) =>
             g.to > g.from ? (

@@ -47,16 +47,17 @@ export const DebounceTimer: React.FC<{f: number; in: number; out?: number; x: nu
           <React.Fragment key={i}>
             <div style={{position: 'absolute', left: X(t), top: yy, width: 300 * k, height: 40, borderRadius: 10, border: `2px dashed ${c}88`}} />
             <div style={{position: 'absolute', left: X(t), top: yy, width: Math.max(2, (end - t) * k), height: 40, borderRadius: 10, background: cut ? 'rgba(100,116,139,0.45)' : `linear-gradient(90deg, ${C.timer}EE, ${C.timer}99)`}} />
-            {cut ? <div style={{position: 'absolute', left: X(next) - 14, top: yy - 4, fontFamily: FONT, fontSize: 34, fontWeight: 900, color: C.bad, lineHeight: 1}}>✕</div> : null}
+            {cut ? <div style={{position: 'absolute', left: X(next) - 14, top: yy - 4, fontFamily: FONT, fontSize: 34, fontWeight: 900, color: C.bad, lineHeight: 1,
+              transform: `scale(${1 + 0.9 * clamp01(1 - (T - next) / mpf / 9)})`, textShadow: `0 0 ${Math.round(18 * clamp01(1 - (T - next) / mpf / 9))}px ${C.bad}`}}>✕</div> : null}
           </React.Fragment>
         );
       })}
-      {T >= keys[1] && !done ? <Lbl x={X(Math.min(T, last)) + 30} y={372} text="clearTimeout → new timer" size={24} color={C.bad} /> : null}
+      {T >= keys[1] && !done ? <Lbl x={Math.min(X(Math.min(T, last)) + 30, p.w - 320)} y={372} text="clearTimeout → new timer" size={24} color={C.bad} /> : null}
       {done ? (
         <>
           <div style={{position: 'absolute', left: X(last + 300), top: 360, width: 150 * k + 60, height: 56, ...chip(C.ok, true), fontSize: 26, display: 'flex', alignItems: 'center', justifyContent: 'center',
             opacity: up(T / mpf, (last + 300) / mpf, 4)}}>search</div>
-          <Lbl x={X(last + 300) - 120} y={430} text="timer reached its end → the search runs once" size={24} color={C.ok} o={up(T / mpf, (last + 300) / mpf, 6)} />
+          <Lbl x={Math.min(X(last + 300) - 120, p.w - 400)} y={430} text="timer ends → search runs once" size={24} color={C.ok} o={up(T / mpf, (last + 300) / mpf, 6)} />
         </>
       ) : null}
       <Lbl x={20} y={500} text="the letter: every key, next frame" size={26} color={C.key} />
@@ -151,22 +152,23 @@ export const DeferredLanes: React.FC<{f: number; in: number; out?: number; x: nu
 export const WorkerPair: React.FC<{f: number; in: number; out?: number; x: number; y: number; workerAt: number; noDomAt: number; msgAt: number; backLabel?: string; backAt?: number; fileAt?: number; scrollAt?: number; xferAt?: number}> = (p) => {
   const o = vis(p.f, p.in, p.out);
   if (o <= 0) return null;
-  const M = {x: 0, w: 560}, Wk = {x: 1180, w: 560}, H = 520;
+  const M = {x: 0, w: 560}, Wk = {x: 1180, w: 560}, H = 520, MID = (M.x + M.w + Wk.x) / 2;
   const zone = (x: number, w: number, t: string, c: string, a: number) => {
     const k = up(p.f, a, 14);
     return k > 0 ? <div style={{position: 'absolute', left: x, top: 0, width: w, height: H, opacity: k, borderRadius: 26, border: `2px solid ${c}AA`, background: `linear-gradient(180deg, ${c}26 0%, rgba(17,23,39,0.94) 70%)`}}>
-      <Lbl x={26} y={18} text={t} size={34} color={c} />
+      <Lbl x={26} y={16} text={t} size={44} color={c} />
     </div> : null;
   };
+  // a message: an arrow across the gap and a chip that slides a little in the arrow's direction, centred in the gap
   const msg = (a: number, y: number, right: boolean, text: string, c: string) => {
-    const k = ez((p.f - a) / 30);
+    const k = ez((p.f - a) / 24);
     if (k <= 0) return null;
-    const x0 = right ? M.x + M.w - 40 : Wk.x + 40, x1 = right ? Wk.x - 330 : M.x + M.w + 20;
     return (
       <>
-        <div style={{position: 'absolute', left: M.x + M.w + 10, top: y + 30, width: Wk.x - M.w - 20, height: 3, background: `${c}88`, opacity: clamp01(k * 3)}} />
-        <div style={{position: 'absolute', left: right ? Wk.x - 26 : M.x + M.w + 4, top: y + 18, fontFamily: FONT, fontSize: 30, color: c, opacity: clamp01(k * 3)}}>{right ? '▶' : '◀'}</div>
-        <div style={{position: 'absolute', left: x0 + (x1 - x0) * k, top: y, height: 62, padding: '0 18px', ...chip(c, true), fontFamily: MONO, fontSize: 24, display: 'flex', alignItems: 'center'}}>{text}</div>
+        <div style={{position: 'absolute', left: M.x + M.w + 10, top: y + 36, width: Wk.x - M.w - 20, height: 3, background: `${c}88`, opacity: clamp01(k * 3)}} />
+        <div style={{position: 'absolute', left: right ? Wk.x - 30 : M.x + M.w + 4, top: y + 20, fontFamily: FONT, fontSize: 34, color: c, opacity: clamp01(k * 3)}}>{right ? '▶' : '◀'}</div>
+        <div style={{position: 'absolute', left: MID + (right ? -50 + 50 * k : 50 - 50 * k), top: y, height: 74, padding: '0 20px', ...chip(c, true), fontFamily: MONO, fontSize: 31,
+          display: 'flex', alignItems: 'center', transform: 'translateX(-50%)', opacity: clamp01(k * 2)}}>{text}</div>
       </>
     );
   };
@@ -175,28 +177,31 @@ export const WorkerPair: React.FC<{f: number; in: number; out?: number; x: numbe
     <div style={{position: 'absolute', left: p.x, top: p.y, width: 1740, height: H, opacity: o}}>
       {zone(M.x, M.w, 'main thread', C.timer, p.in)}
       {zone(Wk.x, Wk.w, 'Web Worker', '#7DD3FC', p.workerAt)}
-      <div style={{position: 'absolute', left: 30, top: 300, width: 500, height: 190, borderRadius: 18, border: `2px solid ${C.ok}`, background: `${C.ok}1A`, opacity: up(p.f, p.in + 10)}}>
-        <Lbl x={24} y={18} text="the page (DOM)" size={30} color={C.ok} />
-        <Lbl x={24} y={66} text="React · rows · layout" size={24} color={SYS.dim} />
+      <div style={{position: 'absolute', left: 30, top: 290, width: 500, height: 200, borderRadius: 18, border: `2px solid ${C.ok}`, background: `${C.ok}1A`, opacity: up(p.f, p.in + 10)}}>
+        <Lbl x={24} y={18} text="the page (DOM)" size={38} color={C.ok} />
+        <Lbl x={24} y={76} text="React · rows · layout" size={32} color={SYS.dim} />
       </div>
-      <Lbl x={Wk.x + 30} y={84} text="its own JavaScript" size={26} color={SYS.dim} o={up(p.f, p.workerAt + 10)} />
+      <Lbl x={Wk.x + 30} y={84} text="its own JavaScript" size={32} color={SYS.dim} o={up(p.f, p.workerAt + 10)} />
       {nd > 0 ? (
         <>
-          <div style={{position: 'absolute', left: 540, top: 400, width: Wk.x - 520, height: 4, background: `repeating-linear-gradient(90deg, ${C.bad} 0 18px, transparent 18px 32px)`, opacity: nd}} />
-          <div style={{position: 'absolute', left: 820, top: 352, fontFamily: FONT, fontSize: 80, fontWeight: 900, color: C.bad, opacity: nd, lineHeight: 1}}>✕</div>
-          <Lbl x={870} y={440} cx text="no access to the page" size={28} color={C.bad} o={nd} />
+          <div style={{position: 'absolute', left: 540, top: 420, width: Wk.x - 520, height: 4, background: `repeating-linear-gradient(90deg, ${C.bad} 0 18px, transparent 18px 32px)`, opacity: nd}} />
+          <div style={{position: 'absolute', left: MID - 30, top: 376, fontFamily: FONT, fontSize: 80, fontWeight: 900, color: C.bad, opacity: nd, lineHeight: 1}}>✕</div>
+          <Lbl x={MID} y={462} cx text="no access to the page" size={36} color={C.bad} o={nd} />
         </>
       ) : null}
-      {msg(p.msgAt, 120, true, 'postMessage({ q, seq })', C.key)}
-      {msg(p.backAt ?? p.msgAt + 40, 210, false, p.backLabel ?? 'postMessage({ seq, res })', C.ok)}
+      {msg(p.msgAt, 92, true, 'postMessage({ q, seq })', C.key)}
+      {msg(p.backAt ?? p.msgAt + 40, 186, false, p.backLabel ?? 'postMessage({ seq, res })', C.ok)}
+      {p.scrollAt !== undefined ? msg(p.scrollAt, 280, true, 'scroll → next rows?', C.timer) : null}
       {p.fileAt !== undefined ? (() => {
-        const k = ez((p.f - p.fileAt) / 30);
-        return k > 0 ? <div style={{position: 'absolute', left: Wk.x + 120, top: -90 + 230 * k, height: 58, padding: '0 16px', ...chip('#7DD3FC', true), fontFamily: MONO, fontSize: 24, display: 'flex', alignItems: 'center', opacity: clamp01(k * 3)}}>products.json → fetch + parse</div> : null;
+        const k = up(p.f, p.fileAt, 14);
+        return k > 0 ? <div style={{position: 'absolute', left: Wk.x + 26, top: 150, width: Wk.w - 52, padding: '12px 18px', ...chip('#7DD3FC', true), fontFamily: MONO, fontSize: 30, opacity: k, whiteSpace: 'normal', lineHeight: 1.2}}>products.json<br />→ fetch + parse here</div> : null;
       })() : null}
-      {p.scrollAt !== undefined ? msg(p.scrollAt, 300 - 60, true, 'scroll → next rows?', C.timer) : null}
       {p.xferAt !== undefined ? (() => {
         const k = ez((p.f - p.xferAt) / 36);
-        return k > 0 ? <div style={{position: 'absolute', left: 120 + (Wk.x + 120 - 120) * k, top: 470, height: 52, padding: '0 16px', ...chip('#C4B5FD', true), fontFamily: MONO, fontSize: 22, display: 'flex', alignItems: 'center'}}>ArrayBuffer · moved, not copied</div> : null;
+        return k > 0 ? (
+          <div style={{position: 'absolute', left: 1010 + 300 * k, top: 580, height: 72, padding: '0 20px', ...chip('#C4B5FD', true), fontFamily: MONO, fontSize: 32, display: 'flex', alignItems: 'center',
+            transform: 'translateX(-50%)', opacity: clamp01(k * 3)}}>ArrayBuffer → moved, not copied</div>
+        ) : null;
       })() : null}
     </div>
   );
@@ -281,24 +286,29 @@ export const RowHeights: React.FC<{f: number; in: number; out?: number; x: numbe
 export const NextPiece: React.FC<{f: number; in: number; out?: number; x: number; y: number; microAt: number; timerAt: number; yieldAt: number}> = (p) => {
   const o = vis(p.f, p.in, p.out);
   if (o <= 0) return null;
+  const X0 = 640, SW = 280, CW = 260, CH = 80;
   const row = (y: number, a: number, title: string, c: string, items: [string, string][], pieceAt: number, note: string, nc: string) => {
     const k = up(p.f, a, 12);
     if (k <= 0) return null;
     const pk = ez((p.f - a - 24) / 24);
+    const box = (l: number, t: number, extra: React.CSSProperties, text: string, ic: string, strong = false) => (
+      <div style={{position: 'absolute', left: l, top: t, width: CW, height: CH, ...chip(ic, strong), fontSize: 32, display: 'flex', alignItems: 'center', justifyContent: 'center', ...extra}}>{text}</div>
+    );
     return (
-      <div style={{position: 'absolute', left: 0, top: y, width: 640, height: 200, opacity: k}}>
-        <Lbl x={0} y={0} text={title} size={26} color={c} />
-        {items.map(([t, ic], i) => <div key={t} style={{position: 'absolute', left: i * 150 + (i >= pieceAt ? 150 * pk : 0), top: 46, width: 140, height: 56, ...chip(ic), fontSize: 20, display: 'flex', alignItems: 'center', justifyContent: 'center'}}>{t}</div>)}
-        <div style={{position: 'absolute', left: pieceAt * 150, top: 46 - 70 * (1 - pk), width: 140, height: 56, ...chip('#A78BFA', true), fontSize: 20, display: 'flex', alignItems: 'center', justifyContent: 'center', opacity: clamp01(pk * 2)}}>next piece</div>
-        <Lbl x={0} y={118} text={note} size={22} color={nc} o={up(p.f, a + 40)} w={640} />
+      <div style={{position: 'absolute', left: 0, top: y, width: 1700, height: 240, opacity: k}}>
+        <Lbl x={0} y={18} text={title} size={40} color={c} />
+        <Lbl x={0} y={74} text="the queue →" size={26} color={SYS.dim} />
+        {items.map(([t, ic], i) => <React.Fragment key={t}>{box(X0 + i * SW + (i >= pieceAt ? SW * pk : 0), 0, {}, t, ic)}</React.Fragment>)}
+        {box(X0 + pieceAt * SW, -90 * (1 - pk), {opacity: clamp01(pk * 2)}, 'next piece', '#A78BFA', true)}
+        <Lbl x={X0} y={98} text={note} size={30} color={nc} o={up(p.f, a + 40)} w={1060} />
       </div>
     );
   };
   return (
-    <div style={{position: 'absolute', left: p.x, top: p.y, width: 640, height: 700, opacity: o}}>
+    <div style={{position: 'absolute', left: p.x, top: p.y, width: 1700, height: 760, opacity: o}}>
       {row(0, p.microAt, 'await Promise.resolve()', C.micro, [['frame', '#64748B'], ['key', '#64748B']], 0, 'microtask: runs before any frame → no break', C.bad)}
-      {row(230, p.timerAt, 'setTimeout(r, 0)', C.timer, [['frame', C.ok], ['key', C.key], ['timer A', C.timer]], 3, 'a task: a break · but at the back of the queue', C.timer)}
-      {row(460, p.yieldAt, 'scheduler.yield()', C.ok, [['frame', C.ok], ['key', C.key], ['timer A', C.timer]], 2, 'a break · and it goes before timer A', C.ok)}
+      {row(250, p.timerAt, 'setTimeout(r, 0)', C.timer, [['frame', C.ok], ['key', C.key], ['timer A', C.timer]], 3, 'a task: a break · but at the back of the queue', C.timer)}
+      {row(500, p.yieldAt, 'scheduler.yield()', C.ok, [['frame', C.ok], ['key', C.key], ['timer A', C.timer]], 2, 'a break · and it goes before timer A', C.ok)}
     </div>
   );
 };
@@ -352,25 +362,24 @@ export const ImeSteps: React.FC<{f: number; in: number; out?: number; x: number;
 export const KeepOld: React.FC<{f: number; in: number; out?: number; x: number; y: number}> = (p) => {
   const o = vis(p.f, p.in, p.out);
   if (o <= 0) return null;
-  const cyc = (p.f - p.in) % 90, waiting = cyc >= 20 && cyc < 60;
-  const list = (x: number, title: string, c: string, blank: boolean, oldName: string, newName: string) => (
+  const T = p.f - p.in, waiting = T >= 22 && T < 96, fresh = T >= 96;
+  const list = (x: number, title: string, c: string, blank: boolean, oldName: string, newName: string, tag: string) => (
     <div style={{position: 'absolute', left: x, top: 0, width: 400}}>
       <Lbl x={0} y={0} text={title} size={26} color={c} />
       <div style={{position: 'absolute', left: 0, top: 46, width: 380, height: 300, borderRadius: 14, border: `2px solid ${c}88`, background: 'rgba(255,255,255,0.03)'}}>
-        {Array.from({length: 6}, (_, i) => (
+        {blank && waiting ? null : Array.from({length: 6}, (_, i) => (
           <div key={i} style={{position: 'absolute', left: 12, right: 12, top: 12 + i * 46, height: 36, borderRadius: 8, display: 'flex', alignItems: 'center', paddingLeft: 12,
-            fontFamily: FONT, fontSize: 18, fontWeight: 600, color: '#0B1020', background: blank && waiting ? 'transparent' : cyc < 60 ? 'rgba(148,163,184,0.6)' : 'rgba(52,211,153,0.7)'}}>
-            {blank && waiting ? '' : cyc < 60 ? oldName : newName}
-          </div>
+            fontFamily: FONT, fontSize: 18, fontWeight: 600, color: '#0B1020', background: fresh ? 'rgba(52,211,153,0.7)' : 'rgba(148,163,184,0.6)'}}>{fresh ? newName : oldName}</div>
         ))}
-        {waiting ? <div style={{position: 'absolute', right: 14, bottom: -40, fontFamily: FONT, fontSize: 20, color: SYS.dim}}>loading…</div> : null}
+        {blank && waiting ? <div style={{position: 'absolute', inset: 0, display: 'flex', alignItems: 'center', justifyContent: 'center', fontFamily: FONT, fontSize: 24, fontWeight: 700, color: SYS.dim}}>(empty)</div> : null}
       </div>
+      {waiting ? <Lbl x={0} y={358} text={tag} size={20} color={SYS.dim} /> : null}
     </div>
   );
   return (
     <div style={{position: 'absolute', left: p.x, top: p.y, width: 860, height: 420, opacity: o}}>
-      {list(0, '✕ blank while waiting', C.bad, true, 'phone stand', 'phone case')}
-      {list(450, '✓ old results stay', C.ok, false, 'phone stand', 'phone case')}
+      {list(0, '✕ blank while waiting', C.bad, true, 'phone stand', 'phone case', 'waiting for "phone case"…')}
+      {list(450, '✓ old results stay', C.ok, false, 'phone stand', 'phone case', 'waiting · old rows stay')}
     </div>
   );
 };

@@ -72,28 +72,29 @@ function zoomAt(keys: Zoom[], f: number, cw: number, ch: number, dur = 22): [num
   return [s, x, y];
 }
 
-export type Ring = {r: Rect; a: number; b?: number; color?: string; label?: string; side?: 'above' | 'below' | 'left' | 'right'; pad?: number; size?: number; dx?: number};
+export type Ring = {r: Rect; a: number; b?: number; color?: string; label?: string; side?: 'above' | 'below' | 'left' | 'right'; pad?: number; size?: number; dx?: number; dy?: number};
 export type Mask = {r: Rect; a?: number; b?: number; color?: string};
 const Dot: React.FC<{c: string}> = ({c}) => <div style={{width: 14, height: 14, borderRadius: 7, background: c, opacity: 0.9}} />;
 
 export const Clip: React.FC<{
   f: number; lesson: string; clip: string; segs: Seg[]; x: number; y: number; w: number; ch?: number; o?: number; title?: string; kind?: 'page' | 'devtools' | 'code';
-  zoom?: Zoom[]; rings?: Ring[]; masks?: Mask[]; badge?: string; children?: React.ReactNode;
-}> = ({f, lesson, clip, segs, x, y, w, ch = 1080, o = 1, title, kind = 'page', zoom = [], rings = [], masks = [], badge, children}) => {
+  zoom?: Zoom[]; rings?: Ring[]; masks?: Mask[]; badge?: string; children?: React.ReactNode; wh?: number;
+}> = ({f, lesson, clip, segs, x, y, w, ch = 1080, o = 1, title, kind = 'page', zoom = [], rings = [], masks = [], badge, children, wh}) => {
   if (o <= 0) return null;
   const CW = 1920;
   const vh = (w * ch) / CW;
   const bar = title ? 46 : 0;
+  const H = wh ?? vh; // window height: a shorter window crops the clip (the camera still follows the zoom)
   const [s, cx, cy] = zoomAt(zoom, f, CW, ch);
   const k = w / CW;
-  const half = [CW / (2 * s), ch / (2 * s)];
+  const half = [CW / (2 * s), Math.min(ch / 2, H / (2 * k * s))];
   const ccx = Math.min(CW - half[0], Math.max(half[0], cx)), ccy = Math.min(ch - half[1], Math.max(half[1], cy));
-  const tx = w / 2 - ccx * k * s, ty = vh / 2 - ccy * k * s;
+  const tx = w / 2 - ccx * k * s, ty = H / 2 - ccy * k * s;
   const toS = (px: number, py: number): [number, number] => [tx + px * k * s, ty + py * k * s];
   const src = staticFile(`lessons/${lesson}/rec/${clip}.mp4`);
   const all = [...segs, ...tailHold(segs)];
   return (
-    <div style={{position: 'absolute', left: x, top: y, width: w, height: vh + bar, opacity: o, borderRadius: 18, overflow: 'hidden',
+    <div style={{position: 'absolute', left: x, top: y, width: w, height: H + bar, opacity: o, borderRadius: 18, overflow: 'hidden',
       background: '#0B1020', border: '1px solid rgba(148,163,184,0.30)', boxShadow: '0 40px 90px rgba(0,0,0,0.55)'}}>
       {title ? (
         <div style={{height: bar, display: 'flex', alignItems: 'center', gap: 10, padding: '0 18px', background: 'linear-gradient(180deg, #1B2236 0%, #141A2A 100%)', borderBottom: '1px solid rgba(148,163,184,0.18)'}}>
@@ -105,7 +106,7 @@ export const Clip: React.FC<{
           <div style={{width: 62}} />
         </div>
       ) : null}
-      <div style={{position: 'relative', width: w, height: vh, overflow: 'hidden'}}>
+      <div style={{position: 'relative', width: w, height: H, overflow: 'hidden'}}>
         <div style={{position: 'absolute', left: 0, top: 0, width: w, height: vh, transformOrigin: '0 0', transform: `translate(${tx}px, ${ty}px) scale(${s})`}}>
           {all.map((g, i) =>
             g.to > g.from ? (
@@ -132,7 +133,7 @@ export const Clip: React.FC<{
           const [x0, y0] = toS(g.r.x - pad, g.r.y - pad), [x1, y1] = toS(g.r.x + g.r.w + pad, g.r.y + g.r.h + pad);
           const side = g.side ?? 'below', fs = g.size ?? 30;
           const lx = (side === 'left' ? x0 - 12 : side === 'right' ? x1 + 12 : Math.min(Math.max(x0, 12), w - 12)) + (g.dx ?? 0);
-          const ly = side === 'above' ? y0 - 12 : side === 'below' ? y1 + 12 : (y0 + y1) / 2;
+          const ly = (side === 'above' ? y0 - 12 : side === 'below' ? y1 + 12 : (y0 + y1) / 2) + (g.dy ?? 0);
           return (
             <React.Fragment key={i}>
               <div style={{position: 'absolute', left: x0, top: y0, width: x1 - x0, height: y1 - y0, borderRadius: 10, border: `4px solid ${c}`, opacity: ro,
@@ -167,11 +168,11 @@ const tailHold = (segs: Seg[]): Seg[] => {
 /** Key-press timer from a typing clip's marks: each key gets a chip when pressed (clip time); a red counter runs
  * until the letter is on screen, then the chip turns green with the measured delay. */
 export type Key = {c: string; t: number; shown: number};
-export const KeyTimer: React.FC<{f: number; segs: Seg[]; keys: Key[]; x: number; y: number; in: number; out?: number; title?: string; cols?: number; size?: number; hi?: number}> = (p) => {
+export const KeyTimer: React.FC<{f: number; segs: Seg[]; keys: Key[]; x: number; y: number; in: number; out?: number; title?: string; cols?: number; size?: number; hi?: number | number[]}> = (p) => {
   const o = vis(p.f, p.in, p.out);
   if (o <= 0) return null;
   const ct = clipT(p.segs, p.f), cols = p.cols ?? 1, s = p.size ?? 30;
-  const W = 250 * (s / 30), H = 64 * (s / 30);
+  const W = 272 * (s / 30), H = 64 * (s / 30);
   return (
     <div style={{position: 'absolute', left: p.x, top: p.y, opacity: o}}>
       {p.title ? <div style={{fontFamily: FONT, fontSize: s * 0.85, fontWeight: 800, color: SYS.dim, marginBottom: 12, letterSpacing: 1}}>{p.title}</div> : null}
@@ -181,7 +182,7 @@ export const KeyTimer: React.FC<{f: number; segs: Seg[]; keys: Key[]; x: number;
           const done = ct >= k.shown;
           const ms = Math.round(((done ? k.shown : ct) - k.t) * 1000);
           const c = done ? C.ok : C.bad;
-          const hl = p.hi === i;
+          const hl = Array.isArray(p.hi) ? p.hi.includes(i) : p.hi === i;
           return (
             <div key={i} style={{position: 'absolute', left: (i % cols) * (W + 14), top: Math.floor(i / cols) * (H + 10), width: W, height: H, borderRadius: 14, boxSizing: 'border-box',
               display: 'flex', alignItems: 'center', gap: 14, padding: '0 14px', background: `linear-gradient(180deg, ${c}40 0%, ${c}18 100%)`, border: `${hl ? 4 : 2}px solid ${hl ? '#FDE047' : c}`,
