@@ -514,8 +514,8 @@ const SCENES: SceneDef[] = [
     const c: Seg[] = [hd(from - 14, t(0) + 30, 1.2), rt(t(0) + 30, 1.2, 3.9), hd(t(0) + 111, t(1) + 20, 3.9)];
     const dsegs = track([[t(1) - 14, 25.4], [t(1) + 40, 26.7]], t(2) + 20);
     const sa = frameOf(a, M('type-slow', 'key0-shown'), t(0)), sc = frameOf(c, M('type-virtual', 'key9-shown'), t(0));
-    // b2: the virtual list holding all 12,921 results for "p" (count ringed), then the recorded scroll (after "phone case")
-    const ssegs: Seg[] = [hd(t(2) - 14, t(2) + 84, 1.75), hd(t(2) + 84, t(2) + 90, 7.3), rt(t(2) + 90, 7.3, 13.88, 1.6), hd(t(2) + 90 + 123, to + 20, 13.88)];
+    // b2: the virtual list holding all 12,921 results for "p" (count ringed), then the same list scrolled far down
+    const ssegs: Seg[] = [hd(t(2) - 14, t(2) + 60, 1.6), rt(t(2) + 60, 4.9, 12.45, 1.6), hd(t(2) + 60 + 142, to + 20, 12.45)];
     return (
       <>
         <div style={{position: 'absolute', inset: 0, opacity: 1 - up(f, t(1), 12)}}>
@@ -532,9 +532,8 @@ const SCENES: SceneDef[] = [
           <Corner f={f} b={b} last="virtual" focus={[['virtual', t(1) + 140, t(2)]]} />
         </div>
         <div style={{position: 'absolute', inset: 0, opacity: up(f, t(2), 12)}}>
-          <Clip f={f} lesson={ID} clip="type-virtual" segs={ssegs} {...DT} title="localhost · virtual list" zoom={[[0, 1.3, 960, 560]]} badge={f >= t(2) + 84 ? 'scrolling · sped up 1.6×' : undefined}
-            rings={[{r: COUNT, a: t(2) + 8, b: t(2) + 84, label: '"p" · 12,921 results in the virtual list', side: 'right', color: C.ok, size: 34},
-              {r: COUNT, a: t(2) + 92, label: 'this recorded scroll: 1,099 for "phone case"', side: 'right', color: '#7DD3FC', size: 28}]} />
+          <Clip f={f} lesson={ID} clip="page-virtual-p" segs={ssegs} {...DT} title="localhost · virtual list" zoom={[[0, 1.3, 960, 500]]} badge={f >= t(2) + 60 ? 'scrolling · sped up 1.6×' : undefined}
+            rings={[{r: COUNT, a: t(2) + 8, label: '"p" · 12,921 results', side: 'right', color: C.ok, size: 34}]} />
           <Corner f={f} b={b} last="virtual" />
           <Pill f={f} in={t(2) + 20} x={960} y={PB} cx text="every result can be scrolled" color={C.ok} size={30} strong />
         </div>
