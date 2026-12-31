@@ -1,0 +1,606 @@
+{
+ "lesson": "E02",
+ "series_line": "System series · Episode 2",
+ "title": "Your first answer: a star-rating widget",
+ "points": [
+  "How to scope a component question",
+  "A component's data and API",
+  "Picking the right element for the keyboard"
+ ],
+ "scenes": [
+  {
+   "id": "S01",
+   "screens": [
+    "[LAYOUT title] Title card (kit TitleCard): \"System series · Episode 2\", the title \"Your first answer: a star-rating widget\", then \"In this video you'll learn:\".",
+    "Point 1 appears on \"First\": \"How to scope a component question\".",
+    "Point 2 appears: \"A component's data and API\".",
+    "Point 3 appears: \"Picking the right element for the keyboard\".",
+    "The three points stay; the card holds to the end of the beat."
+   ],
+   "pause": [
+    false,
+    false,
+    false,
+    false,
+    false
+   ]
+  },
+  {
+   "id": "S02",
+   "screens": [
+    "[LAYOUT lab] [LABEL Traced · local lab server (no CDN)] The card cross-fades into the real screenshot `captures/page-radio.png` (1280 × 800 at 2×, scaled so body text ≥ 16 px): a made-up bookshop page for the novel \"The Ninth Lighthouse\". [DATA captures/look.json#versions.radio.page]",
+    "Focus band on the \"Rate this book\" block (heading, \"Your rating\", five grey stars).",
+    "The star row cross-fades to `crops/rating-radio-after-click.png` (four gold stars) in place, same size [DATA captures/clicks.json#versions.radio.value] [ACT @0.4 a small pointer-free ring pulses once on the fourth star].",
+    "The screenshot cross-fades to `captures/page-div.png`; the star row shows `crops/rating-div.png` (grey, unrated). The widget crops are 0 pixels apart [DATA captures/look.json#pixelDiffVsRadio.div.differingPixels]; no claim about the whole page."
+   ],
+   "pause": [
+    false,
+    false,
+    false,
+    false
+   ]
+  },
+  {
+   "id": "S03",
+   "screens": [
+    "Focus band on \"Add to basket\" (where the Tab run starts) [DATA captures/tabs.json#versions.div.log].",
+    "[/LABEL] [LABEL Counted · local lab server · 5 runs] A kit outline (the captured focus path) moves basket → review box, skipping the stars [ACT @0.5 a count panel (≥ 56 px) \"0\" with the words \"stops on the stars\" appears right of the page] [DATA captures/tabs.json#versions.div.stops].",
+    "[PLANT PL-a] Focus band on the star row; the count panel stays."
+   ],
+   "pause": [
+    false,
+    false,
+    false
+   ]
+  },
+  {
+   "id": "S04",
+   "screens": [
+    "[LAYOUT diagram] [/LABEL] [SD10 TRADE-OFF] [Q] The page cross-fades out; a small sketch of five white-outline stars sits on the desk with a \"?\" beside it (a spoken question, answered at once: no pause prompt).",
+    "[SHOW] The table frame appears with two column heads: \"application\" · \"component\".",
+    "[TERM application question] Row \"example\": \"movie listing\" · (empty).",
+    "[TERM component question] The same row fills: \"star rating\"; the star sketch moves into the cell."
+   ],
+   "pause": [
+    false,
+    false,
+    false,
+    false
+   ]
+  },
+  {
+   "id": "S05",
+   "screens": [
+    "Row \"goes deep on\": \"data · network · states\" · (empty).",
+    "The component cell fills: \"props · keyboard · edge cases\".",
+    "Focus on the component column; a small strip of the five step titles appears above the table (as in E01).",
+    "[WHY] Focus moves between the two \"goes deep on\" cells [ACT @0.5 focus on the component cell].",
+    "[RULE] Focus on the two column heads."
+   ],
+   "pause": [
+    false,
+    false,
+    false,
+    false,
+    false
+   ]
+  },
+  {
+   "id": "S06",
+   "screens": [
+    "[SD12 DESIGN-BOARD] For one beat the five step titles (≥ 34 px, one line each); then the board cross-fades to panel 1 \"Scope\", empty. The SD10 table is gone.",
+    "The prompt appears at the top of the panel: \"design a star-rating widget\".",
+    "[Q] Focus on the empty panel.",
+    "The only label: \"⏸ Pause and think\"; nothing new is revealed · hold 1.5s"
+   ],
+   "pause": [
+    false,
+    false,
+    false,
+    true
+   ]
+  },
+  {
+   "id": "S07",
+   "screens": [
+    "[SHOW] List 1 header: \"the user can\".",
+    "Items, one per clause: \"pick 1–5 whole stars\", \"see the choice\", \"change it\" [ACT @0.45 second item] [ACT @0.75 third item].",
+    "Item 4: \"send it with the review\".",
+    "List 2 header \"how well\"; items \"mouse · touch · keyboard\" [ACT @0.6 the items arrive].",
+    "Item: \"screen reader\"."
+   ],
+   "pause": [
+    false,
+    false,
+    false,
+    false,
+    false
+   ]
+  },
+  {
+   "id": "S08",
+   "screens": [
+    "Focus on \"keyboard\". [SOURCE] One-beat overlay on the keyboard row: \"All functionality of the content is operable through a keyboard interface\" · \"W3C · WCAG 2.2, 2.1.1 Keyboard\".",
+    "List 3 header \"not in scope\"; items \"half-star input\", \"the average rating\", \"review text\" [ACT @0.5 second item] [ACT @0.8 third item].",
+    "[PLANT PL-b] Focus on \"half-star input\".",
+    "[WHY] Focus on \"the average rating\".",
+    "[RULE] Focus moves list 1 → list 2 → list 3 [ACT @0.4 list 2] [ACT @0.75 list 3]."
+   ],
+   "pause": [
+    false,
+    false,
+    false,
+    false,
+    false
+   ]
+  },
+  {
+   "id": "S09",
+   "screens": [
+    "For one beat the earlier panel titles; then panel 2 \"Building blocks\" opens. [SD6 COMPONENT-TREE]",
+    "[SHOW] Nodes: ProductPage → ReviewForm → StarRating, one per clause [ACT @0.5 ReviewForm] [ACT @0.8 StarRating].",
+    "Under StarRating: a group of five Star nodes (one block with \"× 5\") and a \"label\" node.",
+    "A separate node RatingDisplay under ProductPage, outside ReviewForm.",
+    "[WHY] Focus on StarRating and its label node.",
+    "[RULE] Focus on StarRating."
+   ],
+   "pause": [
+    false,
+    false,
+    false,
+    false,
+    false,
+    false
+   ]
+  },
+  {
+   "id": "S10",
+   "screens": [
+    "For one beat the earlier panel titles; then panel 3 \"Data\" opens, empty.",
+    "The StarRating node from panel 2 sits small at the left; a \"4\" appears over it [ACT @0.6 a \"?\" between it and a small ReviewForm node].",
+    "[Q] A dashed arrow from StarRating to a blue \"Server\" box, with a \"?\".",
+    "The only label: \"⏸ Pause and think\"; nothing new is revealed · hold 1.5s"
+   ],
+   "pause": [
+    false,
+    false,
+    false,
+    true
+   ]
+  },
+  {
+   "id": "S11",
+   "screens": [
+    "[SHOW] [SD7 STATE-MAP] The dashed arrow fades; row 1: \"your rating\" · client (green) · owner \"ReviewForm\".",
+    "Focus on the owner cell \"ReviewForm\".",
+    "Row 2: \"not rated yet\" · client (green) · \"no value (not 0)\".",
+    "[PLANT PL-c] Focus on row 2.",
+    "Row 3: \"the average\" · server (blue) · \"RatingDisplay (read only)\"."
+   ],
+   "pause": [
+    false,
+    false,
+    false,
+    false,
+    false
+   ]
+  },
+  {
+   "id": "S12",
+   "screens": [
+    "[WHY] Focus moves between row 2 and row 1 [ACT @0.6 focus on row 1].",
+    "[RULE] Focus on the three rows' owner column."
+   ],
+   "pause": [
+    false,
+    false
+   ]
+  },
+  {
+   "id": "S13",
+   "screens": [
+    "For one beat the earlier panel titles; then panel 4 \"API\" opens with two columns: \"in (props)\" · \"out (events)\".",
+    "[Q] Focus on the empty columns.",
+    "[SHOW] Props, one per clause: \"label\", \"value\" [ACT @0.6 \"value\"].",
+    "Props: \"max\", \"name\" [ACT @0.6 \"name\"].",
+    "Out column: \"onChange(value)\"."
+   ],
+   "pause": [
+    false,
+    false,
+    false,
+    false,
+    false
+   ]
+  },
+  {
+   "id": "S14",
+   "screens": [
+    "[LAYOUT code] [CODE lab/e02-rating/site/star-rating.js#L22-L33] The code panel is typed at about 14 characters a second; focus band on L22.",
+    "Focus band on L22 (the props). [SOURCE] One-beat overlay, right third: \"Often you'll want the parent component to specify a child's event handler.\" · \"react.dev · Responding to events\".",
+    "Focus band on the first `h(` call in L23.",
+    "Focus band moves to L25–L28 (the input, its change listener and the label) [ACT @0.6 focus band on L27]."
+   ],
+   "pause": [
+    false,
+    false,
+    false,
+    false
+   ]
+  },
+  {
+   "id": "S15",
+   "screens": [
+    "[LAYOUT lab] [LABEL Traced · local lab server (no CDN)] A kit-drawn log beside the radio crop: one row per key, from the capture: key · focused star · checked [DATA captures/keys.json#radio.values] [ACT @0.5 the rows arrive one by one].",
+    "Focus band on the log's first row (star 1 focused, checked: none) [DATA captures/keys.json#radio.values]; then the last column fills with the reported values [DATA captures/keys.json#radio.changes] ([2, 3, 4, 3]).",
+    "[WHY] Focus band on the change column.",
+    "Focus off the log; the radio crop shows the stars filled to the last value.",
+    "[RULE] Focus band on the whole log."
+   ],
+   "pause": [
+    false,
+    false,
+    false,
+    false,
+    false
+   ]
+  },
+  {
+   "id": "S16",
+   "screens": [
+    "[Q] The log fades; a kit-drawn \"form data\" panel appears beside the radio crop, empty.",
+    "[SHOW] The panel fills from the capture: `text` only [DATA captures/form.json#versions.radio.before]. [SOURCE] One-beat overlay: \"the radio group is not included in the submitted form data at all\" · \"MDN · input type=radio\".",
+    "The panel's second state: `rating=4`, `text` [DATA captures/form.json#versions.radio.afterStar4].",
+    "[PAYOFF PL-c] The crop stays at four stars; a small \"still checked\" note by the panel [DATA captures/form.json#versions.radio.reclick.checked].",
+    "Focus band on the panel."
+   ],
+   "pause": [
+    false,
+    false,
+    false,
+    false,
+    false
+   ]
+  },
+  {
+   "id": "S17",
+   "screens": [
+    "[LAYOUT diagram] [/LABEL] Panel 4 \"API\" returns; a new row in the in column: \"clear (optional)\" [ACT @0.6 the out column adds \"onChange(no value)\", drawn in the same style as the SD7 \"no value (not 0)\" cell]. A design choice, not built in the lab.",
+    "[WHY] A small blue \"Server\" box appears right of the panel; a thin line from \"not rated\" to it.",
+    "[RULE] Focus on the line."
+   ],
+   "pause": [
+    false,
+    false,
+    false
+   ]
+  },
+  {
+   "id": "S18",
+   "screens": [
+    "For one beat the earlier panel titles; then panel 5 \"Deep dives\" opens with one candidate: \"keyboard and screen reader\".",
+    "A thin line from the candidate back to the small \"Scope\" title.",
+    "Three small empty frames appear under the candidate."
+   ],
+   "pause": [
+    false,
+    false,
+    false
+   ]
+  },
+  {
+   "id": "S19",
+   "screens": [
+    "[LAYOUT lab] [LABEL Traced · local lab server (no CDN)] The three widget crops stacked: `crops/rating-div.png`, `crops/rating-button.png`, `crops/rating-radio.png`, each with its name (≥ 34 px): \"divs\", \"buttons\", \"radio buttons\".",
+    "Focus band on the divs crop.",
+    "Focus band on the buttons crop.",
+    "Focus band on the radio crop.",
+    "Focus stays on the radio crop [ACT @0.6 a thin outline round the \"Your rating\" text]."
+   ],
+   "pause": [
+    false,
+    false,
+    false,
+    false,
+    false
+   ]
+  },
+  {
+   "id": "S20",
+   "screens": [
+    "[SHOW] Each crop cross-fades to its after-click crop (four gold stars) [DATA captures/clicks.json#versions.div.value] [DATA captures/clicks.json#versions.button.value] [DATA captures/clicks.json#versions.radio.value] [ACT @0.4 the second crop] [ACT @0.7 the third crop].",
+    "[WHY] Focus band on all three crops.",
+    "[RULE] The crops go back to unrated."
+   ],
+   "pause": [
+    false,
+    false,
+    false
+   ]
+  },
+  {
+   "id": "S21",
+   "screens": [
+    "The full page `captures/page-radio.png` shrinks to the left; the three crops stay on the right.",
+    "[TERM Tab stop] The focus outline from S03 flashes once on \"Add to basket\", then on the review box.",
+    "[/LABEL] [LABEL Counted · local lab server · 5 runs] [Q] Three count panels, one beside each crop: the divs panel shows \"0\" at once, dimmed (already shown in S03) [DATA captures/tabs.json#versions.div.stops]; the other two are empty.",
+    "The only label: \"⏸ Pause and think\"; nothing new is revealed · hold 1.5s"
+   ],
+   "pause": [
+    false,
+    false,
+    false,
+    true
+   ]
+  },
+  {
+   "id": "S22",
+   "screens": [
+    "[SHOW] The divs panel shows \"0\" (≥ 56 px) [DATA captures/tabs.json#versions.div.stops].",
+    "The buttons panel: \"5\" [DATA captures/tabs.json#versions.button.stops]; `crops/focus-button.png` shows the focus outline on star one.",
+    "The radio panel: \"1\" [DATA captures/tabs.json#versions.radio.stops]; `crops/focus-radio.png` shows the outline round star one.",
+    "Focus on the three panels [DATA captures/tabs.json#versions.radio.agree]."
+   ],
+   "pause": [
+    false,
+    false,
+    false,
+    false
+   ]
+  },
+  {
+   "id": "S23",
+   "screens": [
+    "[/LABEL] [LABEL Traced · local lab server (no CDN)] The key log from S15 returns beside the radio crop [DATA captures/keys.json#radio.values].",
+    "Focus band on the log's first row (focus star 1, checked: none) [ACT @0.3 a small added row \"Space · star 1 · checked 1\" from the Space run] [DATA captures/keys.json#radioSpace.values] [ACT @0.55 focus band moves down the arrow rows].",
+    "Focus band on the change column.",
+    "[SOURCE] One-beat overlay: \"Right Arrow and Down Arrow: move focus to the next radio button in the group\" · \"W3C · ARIA Authoring Practices Guide · Radio Group\".",
+    "The divs and buttons crops get a small \"no change\" note each [DATA captures/keys.json#div.changes] [DATA captures/keys.json#button.changes]."
+   ],
+   "pause": [
+    false,
+    false,
+    false,
+    false,
+    false
+   ]
+  },
+  {
+   "id": "S24",
+   "screens": [
+    "[/LABEL] [LABEL Counted · local lab server · 5 runs] [WHY] Focus band on the three count panels. [SOURCE] One-beat overlay: \"These elements are an <a> or <area> with href attribute, <button>, … <input>, … <select>, <textarea>\" · \"MDN · tabindex\".",
+    "Focus band on the divs panel, then the buttons panel [ACT @0.5 buttons panel].",
+    "Focus band on the radio panel.",
+    "[RULE] Focus band on the radio panel's \"1\"."
+   ],
+   "pause": [
+    false,
+    false,
+    false,
+    false
+   ]
+  },
+  {
+   "id": "S25",
+   "screens": [
+    "[LAYOUT diagram] [/LABEL] [SD17 AX-TREE] [Q] The crops fade; an empty tree frame with the heading \"divs\".",
+    "The only label: \"⏸ Pause and think\"; nothing new is revealed · hold 1.5s"
+   ],
+   "pause": [
+    false,
+    true
+   ]
+  },
+  {
+   "id": "S26",
+   "screens": [
+    "[SHOW] [LABEL Traced · local lab server (no CDN)] [TERM accessibility tree] The tree frame gets its root node (the widget).",
+    "Three small column heads appear on the frame: \"role\", \"name\", \"state\" [ACT @0.5 \"name\"] [ACT @0.8 \"state\"].",
+    "Focus on \"state\".",
+    "The divs tree from the capture, one group per beat: the \"Your rating\" text, then five `generic` nodes with empty name and state cells [DATA captures/axtree.json#versions.div.none.shown] [ACT @0.55 the five generic nodes arrive as one group].",
+    "Focus on the five empty name cells."
+   ],
+   "pause": [
+    false,
+    false,
+    false,
+    false,
+    false
+   ]
+  },
+  {
+   "id": "S27",
+   "screens": [
+    "Second tree, heading \"buttons\": five `button` nodes with names [DATA captures/axtree.json#versions.button.afterStar4.shown] [ACT @0.6 the \"four stars\" state cell shows \"pressed\"].",
+    "Third tree, heading \"radio buttons\": `group` \"Your rating\" with five `radio` children [DATA captures/axtree.json#versions.radio.none.shown]. [SOURCE] One-beat overlay: \"if the fieldset element has a child that is a legend element, then use the subtree of the first such element\" · \"W3C · HTML-AAM\".",
+    "[IGNORE] The LabelText and StaticText nodes dim. The \"four stars\" state cell shows \"checked\" [DATA captures/axtree.json#versions.radio.afterStar4.shown].",
+    "[WHY] [PAYOFF PL-a] Focus on the radio tree [ACT @0.7 the small radio count panel \"1\" from S22 appears beside it] [DATA captures/tabs.json#versions.radio.stops]."
+   ],
+   "pause": [
+    false,
+    false,
+    false,
+    false
+   ]
+  },
+  {
+   "id": "S28",
+   "screens": [
+    "Focus moves from the radio tree to the divs tree. [SOURCE] One-beat overlay: \"standard HTML controls already meet this success criterion when used according to specification\" · \"W3C · WCAG 2.2, 4.1.2\".",
+    "[RULE] Focus on the three column heads."
+   ],
+   "pause": [
+    false,
+    false
+   ]
+  },
+  {
+   "id": "S28b",
+   "screens": [
+    "The trees stay. The Traced label stays open, so the try-it is said in the voice only, with no shortcut label (FORMAT §4, as E01 S21).",
+    "[TERM focus ring] `crops/focus-radio.png` appears small beside the radio tree (the outline round star one).",
+    "[SOURCE] One-beat overlay: \"Show accessibility tree\" · \"Chrome DevTools · Accessibility features reference\".",
+    "Focus on the three column heads \"role\", \"name\", \"state\"."
+   ],
+   "pause": [
+    false,
+    false,
+    false,
+    false
+   ]
+  },
+  {
+   "id": "S29",
+   "screens": [
+    "[LAYOUT code] [/LABEL] [CODE lab/e02-rating/site/star-rating.js#L22-L33] Focus band on L23 (fieldset and legend).",
+    "Focus band moves to L26 (the class name).",
+    "Focus band moves to L28 (the label); `crops/focus-radio.png` appears small beside the panel (the ring round star one). The CSS rule is not on the panel, and the voice says the stylesheet draws it.",
+    "Focus band stays on L28, on `words(n)`."
+   ],
+   "pause": [
+    false,
+    false,
+    false,
+    false
+   ]
+  },
+  {
+   "id": "S30",
+   "screens": [
+    "[LAYOUT lab] [MISTAKE] [SHOW] [LABEL Counted · local lab server · 5 runs] The fourth build: `crops/rating-hidden.png` with its name \"display none\"; an empty count panel beside it.",
+    "`crops/rating-hidden-after-click.png` (four gold stars) [DATA captures/clicks.json#versions.hidden.value] [ACT @0.6 the count panel shows \"0\"] [DATA captures/tabs.json#versions.hidden.stops].",
+    "[/LABEL] [LABEL Traced · local lab server (no CDN)] A small SD17-style tree beside it: the group \"Your rating\" and label text only, no radio nodes [DATA captures/axtree.json#versions.hidden.none.shown]. [SOURCE] One-beat overlay: \"Using a display value of none on an element will remove it from the accessibility tree.\" · \"MDN · display\".",
+    "[WHY] Focus band on the tree.",
+    "[RULE] Focus band on the crop."
+   ],
+   "pause": [
+    false,
+    false,
+    false,
+    false,
+    false
+   ]
+  },
+  {
+   "id": "S31",
+   "screens": [
+    "[/LABEL] [LABEL Counted · local lab server · 5 runs] The tree fades; the divs crop returns small; the count panel stays. [SOURCE] One-beat overlay: \"The role attribute only adds semantics\" · \"MDN · ARIA radio role\".",
+    "Focus off; the crops stay."
+   ],
+   "pause": [
+    false,
+    false
+   ]
+  },
+  {
+   "id": "S32",
+   "screens": [
+    "[LAYOUT diagram] [/LABEL] [TRADEOFFS] [SD10 TRADE-OFF #2] Four column heads: \"divs\" · \"buttons\" · \"radio group\" · \"slider\".",
+    "[LABEL Counted · local lab server · 5 runs] Row \"Tab stops\": \"0\" · \"5\" · \"1\" (from tabs.json) · \"1\" (the slider cell: a native range input, not measured) [DATA captures/tabs.json#versions.button.stops] [ACT @0.7 the slider cell].",
+    "Row \"arrow keys\": \"no\" · \"no\" · \"yes\" (from keys.json) · \"yes\" (native range input, documented, not measured) [DATA captures/keys.json#radio.changes]. [SOURCE] One-beat overlay on the slider cell: \"By using <input>, we get an already-styled range-input widget with keyboard focus, focus styling, keyboard interactions, and value updated on user interaction for free.\" · \"MDN · ARIA slider role\".",
+    "Row \"told to a screen reader\": \"unnamed parts\" · \"5 named buttons\" · \"named group, checked\" (from axtree.json) · \"one value\" (native range input, not measured) [ACT @0.7 the third cell].",
+    "Row \"sent with the form\": \"no\" · \"no\" · \"yes\" (from form.json) · blank [DATA captures/form.json#versions.button.afterStar4]."
+   ],
+   "pause": [
+    false,
+    false,
+    false,
+    false,
+    false
+   ]
+  },
+  {
+   "id": "S33",
+   "screens": [
+    "[Q] Row \"half stars\" appears with four empty cells and a \"?\".",
+    "The only label: \"⏸ Pause and think\"; nothing new is revealed · hold 1.5s"
+   ],
+   "pause": [
+    false,
+    true
+   ]
+  },
+  {
+   "id": "S34",
+   "screens": [
+    "[SHOW] [PAYOFF PL-b] The radio cell: \"10 radios\"; the slider cell: \"one step setting\" [ACT @0.6 the slider cell]. [SOURCE] One-beat overlay: \"For inputs with seven or fewer choices, another pattern that could be used is radio group\" · \"W3C · APG · Rating Slider example\".",
+    "Focus on the slider column [ACT @0.6 a small \"display: easy\" note beside the row]."
+   ],
+   "pause": [
+    false,
+    false
+   ]
+  },
+  {
+   "id": "S34b",
+   "screens": [
+    "[MISTAKE] Focus on the divs column.",
+    "Focus on the buttons column; a small \"sends the form\" note [DATA captures/submit.json#buttontype_off.posts] (body `text=`, no rating field). [SOURCE] One-beat overlay: \"This is the default if the attribute is not specified for buttons associated with a <form>\" · \"MDN · button\".",
+    "Focus off; the table stays. The Counted label is open, so \"optional\" is said in the voice only, with no label (FORMAT §4)."
+   ],
+   "pause": [
+    false,
+    false,
+    false
+   ]
+  },
+  {
+   "id": "S35",
+   "screens": [
+    "[WHY] Focus on the divs column, then the buttons column [ACT @0.6 buttons column].",
+    "Focus on the radio column, then the slider column [ACT @0.5 slider column].",
+    "[RULE] Focus on the radio column."
+   ],
+   "pause": [
+    false,
+    false,
+    false
+   ]
+  },
+  {
+   "id": "S36",
+   "screens": [
+    "[/LABEL] The table shrinks away; the five step titles appear as one strip across the middle, all dim. No answer text on screen: the sample answer is voice only.",
+    "Focus (6 px glow) on \"Scope\"; the title lights.",
+    "Focus stays on \"Scope\".",
+    "Focus moves to \"Building blocks\"; it lights.",
+    "Focus moves to \"Data\"; it lights.",
+    "Focus moves to \"API\"; it lights."
+   ],
+   "pause": [
+    false,
+    false,
+    false,
+    false,
+    false,
+    false
+   ]
+  },
+  {
+   "id": "S36b",
+   "screens": [
+    "Focus moves to \"Deep dives\"; it lights; all five are lit.",
+    "Focus stays on \"Deep dives\" [DATA captures/tabs.json#versions.radio.stops].",
+    "Focus stays on \"Deep dives\" [DATA captures/tabs.json#versions.div.stops] [DATA captures/tabs.json#versions.button.stops].",
+    "Focus stays [ACT @0.8 focus off]."
+   ],
+   "pause": [
+    false,
+    false,
+    false,
+    false
+   ]
+  },
+  {
+   "id": "S37",
+   "screens": [
+    "[RECAP ← S07] [RECAP ← S11] [RECAP ← S15] [RECAP ← S22] [RECAP ← S35] The strip stays; focus moves Scope → Data → API → Deep dives [ACT @0.3 focus on Data] [ACT @0.5 focus on API] [ACT @0.75 focus on Deep dives].",
+    "Focus off; the diagram stays to the end."
+   ],
+   "pause": [
+    false,
+    false
+   ]
+  }
+ ]
+}

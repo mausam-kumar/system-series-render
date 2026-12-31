@@ -1,0 +1,506 @@
+{
+ "capturedAt": "2026-12-25T17:14:33.970Z",
+ "meta": {
+  "where": "local lab server (no CDN)",
+  "how": "Chrome over CDP",
+  "chrome": "Chrome/158.0.8127.110",
+  "protocol": "1.3",
+  "headless": true,
+  "flags": [
+   "--headless=new",
+   "--remote-debugging-port=9353",
+   "--no-first-run",
+   "--no-default-browser-check",
+   "--disable-extensions",
+   "--disable-background-networking",
+   "--disable-component-update",
+   "--hide-scrollbars",
+   "--disable-features=OptimizationGuideModelDownloading,OptimizationHintsFetching,OptimizationTargetPrediction,AutofillServerCommunication,MediaRouter",
+   "--disable-sync",
+   "--disable-domain-reliability",
+   "--no-pings",
+   "--metrics-recording-only"
+  ],
+  "gpu": {
+   "devices": [
+    "ANGLE (Apple, ANGLE Metal Renderer: Apple M4, Version 27.2.1 (Build 26B131))"
+   ],
+   "featureStatus": {
+    "2d_canvas": "enabled",
+    "direct_rendering_display_compositor": "disabled_off_ok",
+    "gpu_compositing": "enabled",
+    "multiple_raster_threads": "enabled_on",
+    "opengl": "enabled_on",
+    "rasterization": "enabled",
+    "skia_graphite": "enabled_on",
+    "trees_in_viz": "disabled_off",
+    "video_decode": "enabled",
+    "video_encode": "enabled",
+    "webgl": "enabled",
+    "webgpu": "enabled",
+    "webnn": "disabled_off"
+   }
+  },
+  "viewport": {
+   "width": 390,
+   "height": 844,
+   "deviceScaleFactor": 3,
+   "mobile": true
+  },
+  "colorScheme": "light (Emulation.setEmulatedMedia prefers-color-scheme)",
+  "throttle": {
+   "profile": "T1",
+   "latencyMs": 150,
+   "downMbps": 1.6,
+   "upMbps": 0.75,
+   "cpuSlowdown": 4,
+   "downloadThroughputBytesPerSec": 200000,
+   "uploadThroughputBytesPerSec": 93750,
+   "conversion": "Mbps × 1,000,000 ÷ 8 = bytes per second"
+  },
+  "build": "static files (no build step; build.mjs only generates them), served by our own node:http lab server",
+  "compression": "text files compressed like a real host (compress.mjs): brotli (quality 11) if the request offers it, else gzip (level 6). Chrome offers br to the local lab too (localhost counts as a secure context), so text files travel as brotli: see each request's contentEncoding and bodyBytesOnWire; the throttle applies to the compressed bytes",
+  "screencast": "Page.startScreencast (PNG) is on during every first-paint run, in both variants alike",
+  "cache": "every response Cache-Control: no-store; Network.setCacheDisabled; a new browser context per run",
+  "runsPerVariant": 5,
+  "order": "alternating blocking, defer",
+  "node": "v22.17.0",
+  "client": "this Mac (local lab)",
+  "startedAt": "2026-12-25T17:14:08.741Z",
+  "sizes": {
+   "index.html": {
+    "raw": 60920,
+    "gzip": 4818,
+    "br": 3695
+   },
+   "blocking.html": {
+    "raw": 60914,
+    "gzip": 4812,
+    "br": 3675
+   },
+   "styles.css": {
+    "raw": 2072,
+    "gzip": 886,
+    "br": 710
+   },
+   "print.css": {
+    "raw": 213,
+    "gzip": 187,
+    "br": 141
+   },
+   "js/deals.js": {
+    "raw": 293070,
+    "gzip": 39947,
+    "br": 29506
+   },
+   "img/hero.svg": {
+    "raw": 24353,
+    "gzip": 2671,
+    "br": 1456
+   }
+  },
+  "throttleMethod": "Network.emulateNetworkConditionsByRule (urlPattern \"\", global)"
+ },
+ "label": "Traced · local lab server (no CDN)",
+ "times": "ms after the document request was sent (Network.requestWillBeSent timestamps)",
+ "checks": {
+  "ev13_defer": {
+   "documentChunks": 2,
+   "documentChunksAllRuns": [
+    3,
+    3,
+    2,
+    2,
+    3
+   ],
+   "documentBytesOnWire": 3695,
+   "documentDecodedBytes": 60920,
+   "documentEncoding": "br",
+   "documentResponseMs": 153.9,
+   "documentFinishedMs": 169,
+   "stylesheetSentMs": 164.3,
+   "stylesheetSentBeforeDocumentFinished": true,
+   "allRuns": [
+    {
+     "variant": "blocking",
+     "run": 1,
+     "stylesheetSentMs": 171.6,
+     "documentFinishedMs": 176.6,
+     "lastChunkMs": 177.4,
+     "before": true
+    },
+    {
+     "variant": "blocking",
+     "run": 2,
+     "stylesheetSentMs": 173.8,
+     "documentFinishedMs": 176,
+     "lastChunkMs": 176.1,
+     "before": true
+    },
+    {
+     "variant": "blocking",
+     "run": 3,
+     "stylesheetSentMs": 168.3,
+     "documentFinishedMs": 172.1,
+     "lastChunkMs": 172.5,
+     "before": true
+    },
+    {
+     "variant": "blocking",
+     "run": 4,
+     "stylesheetSentMs": 165,
+     "documentFinishedMs": 171,
+     "lastChunkMs": 171.2,
+     "before": true
+    },
+    {
+     "variant": "blocking",
+     "run": 5,
+     "stylesheetSentMs": 166.1,
+     "documentFinishedMs": 172,
+     "lastChunkMs": 172.8,
+     "before": true
+    },
+    {
+     "variant": "defer",
+     "run": 1,
+     "stylesheetSentMs": 171.5,
+     "documentFinishedMs": 176.5,
+     "lastChunkMs": 176.6,
+     "before": true
+    },
+    {
+     "variant": "defer",
+     "run": 2,
+     "stylesheetSentMs": 173.9,
+     "documentFinishedMs": 176.8,
+     "lastChunkMs": 176.8,
+     "before": true
+    },
+    {
+     "variant": "defer",
+     "run": 3,
+     "stylesheetSentMs": 163.3,
+     "documentFinishedMs": 167,
+     "lastChunkMs": 167.1,
+     "before": true
+    },
+    {
+     "variant": "defer",
+     "run": 4,
+     "stylesheetSentMs": 164.3,
+     "documentFinishedMs": 169,
+     "lastChunkMs": 169.3,
+     "before": true
+    },
+    {
+     "variant": "defer",
+     "run": 5,
+     "stylesheetSentMs": 163.6,
+     "documentFinishedMs": 168.5,
+     "lastChunkMs": 168.6,
+     "before": true
+    }
+   ],
+   "everyRunBefore": true,
+   "voice": "option (c): say only that the stylesheet was asked for before the HTML had finished; never voice or draw the chunk count, the piece count or the milliseconds"
+  },
+  "ev14_blocking": {
+   "scriptBytesOnWire": 29506,
+   "scriptEncoding": "br",
+   "scriptSentMs": 168.4,
+   "scriptFinishedMs": 496.1,
+   "imageSentMs": 168.8,
+   "imageInitiator": "parser",
+   "imageSentBeforeScriptFinished": true,
+   "stylesheetSentBeforeScriptFinished": true,
+   "allRuns": [
+    {
+     "run": 1,
+     "imageSentMs": 172.2,
+     "scriptFinishedMs": 498.3
+    },
+    {
+     "run": 2,
+     "imageSentMs": 174.4,
+     "scriptFinishedMs": 499.9
+    },
+    {
+     "run": 3,
+     "imageSentMs": 168.8,
+     "scriptFinishedMs": 496.1
+    },
+    {
+     "run": 4,
+     "imageSentMs": 165.2,
+     "scriptFinishedMs": 485.9
+    },
+    {
+     "run": 5,
+     "imageSentMs": 166.2,
+     "scriptFinishedMs": 486.2
+    }
+   ]
+  }
+ },
+ "defer": {
+  "run": 4,
+  "url": "/index.html",
+  "firstPaintMs": 384,
+  "requests": [
+   {
+    "url": "/index.html",
+    "type": "Document",
+    "status": 200,
+    "protocol": "http/1.1",
+    "initialPriority": "VeryHigh",
+    "initiatorType": "other",
+    "sentMs": 0,
+    "responseMs": 153.9,
+    "finishedMs": 169,
+    "bytes": 3930,
+    "contentEncoding": "br",
+    "bodyBytesOnWire": 3695,
+    "decodedBytes": 60920,
+    "timing": {
+     "requestTimeMs": 0.3,
+     "sendStart": 0.078,
+     "sendEnd": 0.096,
+     "receiveHeadersStart": 150.096,
+     "receiveHeadersEnd": 153.38
+    },
+    "chunks": [
+     {
+      "atMs": 163.4,
+      "dataLength": 10449
+     },
+     {
+      "atMs": 169.3,
+      "dataLength": 50471
+     }
+    ]
+   },
+   {
+    "url": "/styles.css",
+    "type": "Stylesheet",
+    "status": 200,
+    "protocol": "http/1.1",
+    "initialPriority": "VeryHigh",
+    "initiatorType": "parser",
+    "sentMs": 164.3,
+    "responseMs": 319.7,
+    "finishedMs": 319.5,
+    "bytes": 943,
+    "contentEncoding": "br",
+    "bodyBytesOnWire": 710,
+    "decodedBytes": 2072,
+    "timing": {
+     "requestTimeMs": 164.5,
+     "sendStart": 0.382,
+     "sendEnd": 0.399,
+     "receiveHeadersStart": 150.399,
+     "receiveHeadersEnd": 154.865
+    }
+   },
+   {
+    "url": "/js/deals.js",
+    "type": "Script",
+    "status": 200,
+    "protocol": "http/1.1",
+    "initialPriority": "Low",
+    "initiatorType": "parser",
+    "sentMs": 164.4,
+    "responseMs": 491.7,
+    "finishedMs": 490.9,
+    "bytes": 29748,
+    "contentEncoding": "br",
+    "bodyBytesOnWire": 29506,
+    "decodedBytes": 293070,
+    "timing": {
+     "requestTimeMs": 164.6,
+     "sendStart": 0.275,
+     "sendEnd": 0.284,
+     "receiveHeadersStart": 150.284,
+     "receiveHeadersEnd": 168.692
+    }
+   },
+   {
+    "url": "/img/hero.svg",
+    "type": "Image",
+    "status": 200,
+    "protocol": "http/1.1",
+    "initialPriority": "Medium",
+    "changedPriority": [
+     {
+      "to": "High",
+      "atMs": 356.2
+     }
+    ],
+    "initiatorType": "parser",
+    "sentMs": 164.4,
+    "responseMs": 366.3,
+    "finishedMs": 350.1,
+    "bytes": 1680,
+    "contentEncoding": "br",
+    "bodyBytesOnWire": 1456,
+    "decodedBytes": 24353,
+    "timing": {
+     "requestTimeMs": 164.7,
+     "sendStart": 0.185,
+     "sendEnd": 0.194,
+     "receiveHeadersStart": 150.194,
+     "receiveHeadersEnd": 161.413
+    }
+   },
+   {
+    "url": "/print.css",
+    "type": "Stylesheet",
+    "status": 200,
+    "protocol": "http/1.1",
+    "initialPriority": "VeryLow",
+    "initiatorType": "parser",
+    "sentMs": 165.7,
+    "responseMs": 373.6,
+    "finishedMs": 340.9,
+    "bytes": 374,
+    "contentEncoding": "br",
+    "bodyBytesOnWire": 141,
+    "decodedBytes": 213,
+    "timing": {
+     "requestTimeMs": 165.9,
+     "sendStart": 0.14,
+     "sendEnd": 0.155,
+     "receiveHeadersStart": 150.155,
+     "receiveHeadersEnd": 174.998
+    }
+   }
+  ]
+ },
+ "blocking": {
+  "run": 3,
+  "url": "/blocking.html",
+  "firstPaintMs": 564,
+  "requests": [
+   {
+    "url": "/blocking.html",
+    "type": "Document",
+    "status": 200,
+    "protocol": "http/1.1",
+    "initialPriority": "VeryHigh",
+    "initiatorType": "other",
+    "sentMs": 0,
+    "responseMs": 157.3,
+    "finishedMs": 172.1,
+    "bytes": 3910,
+    "contentEncoding": "br",
+    "bodyBytesOnWire": 3675,
+    "decodedBytes": 60914,
+    "timing": {
+     "requestTimeMs": 0.2,
+     "sendStart": 0.054,
+     "sendEnd": 0.07,
+     "receiveHeadersStart": 150.07,
+     "receiveHeadersEnd": 156.791
+    },
+    "chunks": [
+     {
+      "atMs": 167.4,
+      "dataLength": 10753
+     },
+     {
+      "atMs": 172.5,
+      "dataLength": 50161
+     }
+    ]
+   },
+   {
+    "url": "/styles.css",
+    "type": "Stylesheet",
+    "status": 200,
+    "protocol": "http/1.1",
+    "initialPriority": "VeryHigh",
+    "initiatorType": "parser",
+    "sentMs": 168.3,
+    "responseMs": 330.4,
+    "finishedMs": 330.4,
+    "bytes": 943,
+    "contentEncoding": "br",
+    "bodyBytesOnWire": 710,
+    "decodedBytes": 2072,
+    "timing": {
+     "requestTimeMs": 168.5,
+     "sendStart": 0.232,
+     "sendEnd": 0.249,
+     "receiveHeadersStart": 150.249,
+     "receiveHeadersEnd": 161.761
+    }
+   },
+   {
+    "url": "/js/deals.js",
+    "type": "Script",
+    "status": 200,
+    "protocol": "http/1.1",
+    "initialPriority": "High",
+    "initiatorType": "parser",
+    "sentMs": 168.4,
+    "responseMs": 496.8,
+    "finishedMs": 496.1,
+    "bytes": 29748,
+    "contentEncoding": "br",
+    "bodyBytesOnWire": 29506,
+    "decodedBytes": 293070,
+    "timing": {
+     "requestTimeMs": 168.9,
+     "sendStart": 0.223,
+     "sendEnd": 0.234,
+     "receiveHeadersStart": 150.234,
+     "receiveHeadersEnd": 170.158
+    }
+   },
+   {
+    "url": "/img/hero.svg",
+    "type": "Image",
+    "status": 200,
+    "protocol": "http/1.1",
+    "initialPriority": "Medium",
+    "initiatorType": "parser",
+    "sentMs": 168.8,
+    "responseMs": 345.6,
+    "finishedMs": 360.5,
+    "bytes": 1680,
+    "contentEncoding": "br",
+    "bodyBytesOnWire": 1456,
+    "decodedBytes": 24353,
+    "timing": {
+     "requestTimeMs": 169,
+     "sendStart": 0.165,
+     "sendEnd": 0.174,
+     "receiveHeadersStart": 150.174,
+     "receiveHeadersEnd": 176.255
+    }
+   },
+   {
+    "url": "/print.css",
+    "type": "Stylesheet",
+    "status": 200,
+    "protocol": "http/1.1",
+    "initialPriority": "VeryLow",
+    "initiatorType": "parser",
+    "sentMs": 169.8,
+    "responseMs": 554.4,
+    "finishedMs": 516.9,
+    "bytes": 374,
+    "contentEncoding": "br",
+    "bodyBytesOnWire": 141,
+    "decodedBytes": 213,
+    "timing": {
+     "requestTimeMs": 361.7,
+     "sendStart": 0.059,
+     "sendEnd": 0.074,
+     "receiveHeadersStart": 150.074,
+     "receiveHeadersEnd": 155.047
+    }
+   }
+  ]
+ }
+}

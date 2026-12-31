@@ -1,0 +1,1115 @@
+{
+ "capturedAt": "2026-12-25T16:57:04.347Z",
+ "meta": {
+  "where": "local lab server (no CDN)",
+  "how": "Chrome over CDP",
+  "chrome": "Chrome/158.0.8127.110",
+  "protocol": "1.3",
+  "headless": true,
+  "flags": [
+   "--headless=new",
+   "--remote-debugging-port=9352",
+   "--no-first-run",
+   "--no-default-browser-check",
+   "--disable-extensions",
+   "--disable-background-networking",
+   "--disable-component-update"
+  ],
+  "gpu": {
+   "devices": [
+    "ANGLE (Apple, ANGLE Metal Renderer: Apple M4, Version 27.2.1 (Build 26B131))"
+   ],
+   "featureStatus": {
+    "2d_canvas": "enabled",
+    "direct_rendering_display_compositor": "disabled_off_ok",
+    "gpu_compositing": "enabled",
+    "multiple_raster_threads": "enabled_on",
+    "opengl": "enabled_on",
+    "rasterization": "enabled",
+    "skia_graphite": "enabled_on",
+    "trees_in_viz": "disabled_off",
+    "video_decode": "enabled",
+    "video_encode": "enabled",
+    "webgl": "enabled",
+    "webgpu": "enabled",
+    "webnn": "disabled_off"
+   }
+  },
+  "viewport": {
+   "width": 1280,
+   "height": 800,
+   "deviceScaleFactor": 2,
+   "mobile": false
+  },
+  "throttle": "none (nothing is timed)",
+  "build": "static files, no build step",
+  "cache": "every response Cache-Control: no-store; each run in a new browser context",
+  "input": "trusted CDP input: Input.dispatchMouseEvent, Input.dispatchKeyEvent (rawKeyDown + keyUp)",
+  "node": "v22.17.0",
+  "client": "this Mac (local lab)",
+  "startedAt": "2026-12-25T16:57:00.733Z",
+  "runs": 5,
+  "start": "focus on \"Add to basket\" (the element before the widget)",
+  "end": "focus on the review box (the element after it)",
+  "maxPresses": 12
+ },
+ "label": "Counted · local lab server · 5 runs",
+ "versions": {
+  "div": {
+   "version": "div",
+   "chosenFirst": null,
+   "stops": 0,
+   "agree": true,
+   "reachedReviewBox": true,
+   "presses": 1,
+   "log": [
+    {
+     "tag": "button",
+     "id": "basket",
+     "star": null,
+     "type": "button",
+     "inWidget": false,
+     "checked": null
+    },
+    {
+     "tag": "textarea",
+     "id": "review-text",
+     "star": null,
+     "type": "textarea",
+     "inWidget": false,
+     "checked": null
+    }
+   ],
+   "focusRing": null,
+   "runs": [
+    {
+     "run": 1,
+     "stops": 0,
+     "presses": 1,
+     "log": [
+      {
+       "tag": "button",
+       "id": "basket",
+       "star": null,
+       "type": "button",
+       "inWidget": false,
+       "checked": null
+      },
+      {
+       "tag": "textarea",
+       "id": "review-text",
+       "star": null,
+       "type": "textarea",
+       "inWidget": false,
+       "checked": null
+      }
+     ]
+    },
+    {
+     "run": 2,
+     "stops": 0,
+     "presses": 1,
+     "log": [
+      {
+       "tag": "button",
+       "id": "basket",
+       "star": null,
+       "type": "button",
+       "inWidget": false,
+       "checked": null
+      },
+      {
+       "tag": "textarea",
+       "id": "review-text",
+       "star": null,
+       "type": "textarea",
+       "inWidget": false,
+       "checked": null
+      }
+     ]
+    },
+    {
+     "run": 3,
+     "stops": 0,
+     "presses": 1,
+     "log": [
+      {
+       "tag": "button",
+       "id": "basket",
+       "star": null,
+       "type": "button",
+       "inWidget": false,
+       "checked": null
+      },
+      {
+       "tag": "textarea",
+       "id": "review-text",
+       "star": null,
+       "type": "textarea",
+       "inWidget": false,
+       "checked": null
+      }
+     ]
+    },
+    {
+     "run": 4,
+     "stops": 0,
+     "presses": 1,
+     "log": [
+      {
+       "tag": "button",
+       "id": "basket",
+       "star": null,
+       "type": "button",
+       "inWidget": false,
+       "checked": null
+      },
+      {
+       "tag": "textarea",
+       "id": "review-text",
+       "star": null,
+       "type": "textarea",
+       "inWidget": false,
+       "checked": null
+      }
+     ]
+    },
+    {
+     "run": 5,
+     "stops": 0,
+     "presses": 1,
+     "log": [
+      {
+       "tag": "button",
+       "id": "basket",
+       "star": null,
+       "type": "button",
+       "inWidget": false,
+       "checked": null
+      },
+      {
+       "tag": "textarea",
+       "id": "review-text",
+       "star": null,
+       "type": "textarea",
+       "inWidget": false,
+       "checked": null
+      }
+     ]
+    }
+   ]
+  },
+  "button": {
+   "version": "button",
+   "chosenFirst": null,
+   "stops": 5,
+   "agree": true,
+   "reachedReviewBox": true,
+   "presses": 6,
+   "log": [
+    {
+     "tag": "button",
+     "id": "basket",
+     "star": null,
+     "type": "button",
+     "inWidget": false,
+     "checked": null
+    },
+    {
+     "tag": "button",
+     "id": null,
+     "star": "1",
+     "type": "button",
+     "inWidget": true,
+     "checked": null
+    },
+    {
+     "tag": "button",
+     "id": null,
+     "star": "2",
+     "type": "button",
+     "inWidget": true,
+     "checked": null
+    },
+    {
+     "tag": "button",
+     "id": null,
+     "star": "3",
+     "type": "button",
+     "inWidget": true,
+     "checked": null
+    },
+    {
+     "tag": "button",
+     "id": null,
+     "star": "4",
+     "type": "button",
+     "inWidget": true,
+     "checked": null
+    },
+    {
+     "tag": "button",
+     "id": null,
+     "star": "5",
+     "type": "button",
+     "inWidget": true,
+     "checked": null
+    },
+    {
+     "tag": "textarea",
+     "id": "review-text",
+     "star": null,
+     "type": "textarea",
+     "inWidget": false,
+     "checked": null
+    }
+   ],
+   "focusRing": "crops/focus-button.png",
+   "runs": [
+    {
+     "run": 1,
+     "stops": 5,
+     "presses": 6,
+     "log": [
+      {
+       "tag": "button",
+       "id": "basket",
+       "star": null,
+       "type": "button",
+       "inWidget": false,
+       "checked": null
+      },
+      {
+       "tag": "button",
+       "id": null,
+       "star": "1",
+       "type": "button",
+       "inWidget": true,
+       "checked": null
+      },
+      {
+       "tag": "button",
+       "id": null,
+       "star": "2",
+       "type": "button",
+       "inWidget": true,
+       "checked": null
+      },
+      {
+       "tag": "button",
+       "id": null,
+       "star": "3",
+       "type": "button",
+       "inWidget": true,
+       "checked": null
+      },
+      {
+       "tag": "button",
+       "id": null,
+       "star": "4",
+       "type": "button",
+       "inWidget": true,
+       "checked": null
+      },
+      {
+       "tag": "button",
+       "id": null,
+       "star": "5",
+       "type": "button",
+       "inWidget": true,
+       "checked": null
+      },
+      {
+       "tag": "textarea",
+       "id": "review-text",
+       "star": null,
+       "type": "textarea",
+       "inWidget": false,
+       "checked": null
+      }
+     ]
+    },
+    {
+     "run": 2,
+     "stops": 5,
+     "presses": 6,
+     "log": [
+      {
+       "tag": "button",
+       "id": "basket",
+       "star": null,
+       "type": "button",
+       "inWidget": false,
+       "checked": null
+      },
+      {
+       "tag": "button",
+       "id": null,
+       "star": "1",
+       "type": "button",
+       "inWidget": true,
+       "checked": null
+      },
+      {
+       "tag": "button",
+       "id": null,
+       "star": "2",
+       "type": "button",
+       "inWidget": true,
+       "checked": null
+      },
+      {
+       "tag": "button",
+       "id": null,
+       "star": "3",
+       "type": "button",
+       "inWidget": true,
+       "checked": null
+      },
+      {
+       "tag": "button",
+       "id": null,
+       "star": "4",
+       "type": "button",
+       "inWidget": true,
+       "checked": null
+      },
+      {
+       "tag": "button",
+       "id": null,
+       "star": "5",
+       "type": "button",
+       "inWidget": true,
+       "checked": null
+      },
+      {
+       "tag": "textarea",
+       "id": "review-text",
+       "star": null,
+       "type": "textarea",
+       "inWidget": false,
+       "checked": null
+      }
+     ]
+    },
+    {
+     "run": 3,
+     "stops": 5,
+     "presses": 6,
+     "log": [
+      {
+       "tag": "button",
+       "id": "basket",
+       "star": null,
+       "type": "button",
+       "inWidget": false,
+       "checked": null
+      },
+      {
+       "tag": "button",
+       "id": null,
+       "star": "1",
+       "type": "button",
+       "inWidget": true,
+       "checked": null
+      },
+      {
+       "tag": "button",
+       "id": null,
+       "star": "2",
+       "type": "button",
+       "inWidget": true,
+       "checked": null
+      },
+      {
+       "tag": "button",
+       "id": null,
+       "star": "3",
+       "type": "button",
+       "inWidget": true,
+       "checked": null
+      },
+      {
+       "tag": "button",
+       "id": null,
+       "star": "4",
+       "type": "button",
+       "inWidget": true,
+       "checked": null
+      },
+      {
+       "tag": "button",
+       "id": null,
+       "star": "5",
+       "type": "button",
+       "inWidget": true,
+       "checked": null
+      },
+      {
+       "tag": "textarea",
+       "id": "review-text",
+       "star": null,
+       "type": "textarea",
+       "inWidget": false,
+       "checked": null
+      }
+     ]
+    },
+    {
+     "run": 4,
+     "stops": 5,
+     "presses": 6,
+     "log": [
+      {
+       "tag": "button",
+       "id": "basket",
+       "star": null,
+       "type": "button",
+       "inWidget": false,
+       "checked": null
+      },
+      {
+       "tag": "button",
+       "id": null,
+       "star": "1",
+       "type": "button",
+       "inWidget": true,
+       "checked": null
+      },
+      {
+       "tag": "button",
+       "id": null,
+       "star": "2",
+       "type": "button",
+       "inWidget": true,
+       "checked": null
+      },
+      {
+       "tag": "button",
+       "id": null,
+       "star": "3",
+       "type": "button",
+       "inWidget": true,
+       "checked": null
+      },
+      {
+       "tag": "button",
+       "id": null,
+       "star": "4",
+       "type": "button",
+       "inWidget": true,
+       "checked": null
+      },
+      {
+       "tag": "button",
+       "id": null,
+       "star": "5",
+       "type": "button",
+       "inWidget": true,
+       "checked": null
+      },
+      {
+       "tag": "textarea",
+       "id": "review-text",
+       "star": null,
+       "type": "textarea",
+       "inWidget": false,
+       "checked": null
+      }
+     ]
+    },
+    {
+     "run": 5,
+     "stops": 5,
+     "presses": 6,
+     "log": [
+      {
+       "tag": "button",
+       "id": "basket",
+       "star": null,
+       "type": "button",
+       "inWidget": false,
+       "checked": null
+      },
+      {
+       "tag": "button",
+       "id": null,
+       "star": "1",
+       "type": "button",
+       "inWidget": true,
+       "checked": null
+      },
+      {
+       "tag": "button",
+       "id": null,
+       "star": "2",
+       "type": "button",
+       "inWidget": true,
+       "checked": null
+      },
+      {
+       "tag": "button",
+       "id": null,
+       "star": "3",
+       "type": "button",
+       "inWidget": true,
+       "checked": null
+      },
+      {
+       "tag": "button",
+       "id": null,
+       "star": "4",
+       "type": "button",
+       "inWidget": true,
+       "checked": null
+      },
+      {
+       "tag": "button",
+       "id": null,
+       "star": "5",
+       "type": "button",
+       "inWidget": true,
+       "checked": null
+      },
+      {
+       "tag": "textarea",
+       "id": "review-text",
+       "star": null,
+       "type": "textarea",
+       "inWidget": false,
+       "checked": null
+      }
+     ]
+    }
+   ]
+  },
+  "radio": {
+   "version": "radio",
+   "chosenFirst": null,
+   "stops": 1,
+   "agree": true,
+   "reachedReviewBox": true,
+   "presses": 2,
+   "log": [
+    {
+     "tag": "button",
+     "id": "basket",
+     "star": null,
+     "type": "button",
+     "inWidget": false,
+     "checked": null
+    },
+    {
+     "tag": "input",
+     "id": "rating-1",
+     "star": "1",
+     "type": "radio",
+     "inWidget": true,
+     "checked": false
+    },
+    {
+     "tag": "textarea",
+     "id": "review-text",
+     "star": null,
+     "type": "textarea",
+     "inWidget": false,
+     "checked": null
+    }
+   ],
+   "focusRing": "crops/focus-radio.png",
+   "runs": [
+    {
+     "run": 1,
+     "stops": 1,
+     "presses": 2,
+     "log": [
+      {
+       "tag": "button",
+       "id": "basket",
+       "star": null,
+       "type": "button",
+       "inWidget": false,
+       "checked": null
+      },
+      {
+       "tag": "input",
+       "id": "rating-1",
+       "star": "1",
+       "type": "radio",
+       "inWidget": true,
+       "checked": false
+      },
+      {
+       "tag": "textarea",
+       "id": "review-text",
+       "star": null,
+       "type": "textarea",
+       "inWidget": false,
+       "checked": null
+      }
+     ]
+    },
+    {
+     "run": 2,
+     "stops": 1,
+     "presses": 2,
+     "log": [
+      {
+       "tag": "button",
+       "id": "basket",
+       "star": null,
+       "type": "button",
+       "inWidget": false,
+       "checked": null
+      },
+      {
+       "tag": "input",
+       "id": "rating-1",
+       "star": "1",
+       "type": "radio",
+       "inWidget": true,
+       "checked": false
+      },
+      {
+       "tag": "textarea",
+       "id": "review-text",
+       "star": null,
+       "type": "textarea",
+       "inWidget": false,
+       "checked": null
+      }
+     ]
+    },
+    {
+     "run": 3,
+     "stops": 1,
+     "presses": 2,
+     "log": [
+      {
+       "tag": "button",
+       "id": "basket",
+       "star": null,
+       "type": "button",
+       "inWidget": false,
+       "checked": null
+      },
+      {
+       "tag": "input",
+       "id": "rating-1",
+       "star": "1",
+       "type": "radio",
+       "inWidget": true,
+       "checked": false
+      },
+      {
+       "tag": "textarea",
+       "id": "review-text",
+       "star": null,
+       "type": "textarea",
+       "inWidget": false,
+       "checked": null
+      }
+     ]
+    },
+    {
+     "run": 4,
+     "stops": 1,
+     "presses": 2,
+     "log": [
+      {
+       "tag": "button",
+       "id": "basket",
+       "star": null,
+       "type": "button",
+       "inWidget": false,
+       "checked": null
+      },
+      {
+       "tag": "input",
+       "id": "rating-1",
+       "star": "1",
+       "type": "radio",
+       "inWidget": true,
+       "checked": false
+      },
+      {
+       "tag": "textarea",
+       "id": "review-text",
+       "star": null,
+       "type": "textarea",
+       "inWidget": false,
+       "checked": null
+      }
+     ]
+    },
+    {
+     "run": 5,
+     "stops": 1,
+     "presses": 2,
+     "log": [
+      {
+       "tag": "button",
+       "id": "basket",
+       "star": null,
+       "type": "button",
+       "inWidget": false,
+       "checked": null
+      },
+      {
+       "tag": "input",
+       "id": "rating-1",
+       "star": "1",
+       "type": "radio",
+       "inWidget": true,
+       "checked": false
+      },
+      {
+       "tag": "textarea",
+       "id": "review-text",
+       "star": null,
+       "type": "textarea",
+       "inWidget": false,
+       "checked": null
+      }
+     ]
+    }
+   ]
+  },
+  "hidden": {
+   "version": "hidden",
+   "chosenFirst": null,
+   "stops": 0,
+   "agree": true,
+   "reachedReviewBox": true,
+   "presses": 1,
+   "log": [
+    {
+     "tag": "button",
+     "id": "basket",
+     "star": null,
+     "type": "button",
+     "inWidget": false,
+     "checked": null
+    },
+    {
+     "tag": "textarea",
+     "id": "review-text",
+     "star": null,
+     "type": "textarea",
+     "inWidget": false,
+     "checked": null
+    }
+   ],
+   "focusRing": null,
+   "runs": [
+    {
+     "run": 1,
+     "stops": 0,
+     "presses": 1,
+     "log": [
+      {
+       "tag": "button",
+       "id": "basket",
+       "star": null,
+       "type": "button",
+       "inWidget": false,
+       "checked": null
+      },
+      {
+       "tag": "textarea",
+       "id": "review-text",
+       "star": null,
+       "type": "textarea",
+       "inWidget": false,
+       "checked": null
+      }
+     ]
+    },
+    {
+     "run": 2,
+     "stops": 0,
+     "presses": 1,
+     "log": [
+      {
+       "tag": "button",
+       "id": "basket",
+       "star": null,
+       "type": "button",
+       "inWidget": false,
+       "checked": null
+      },
+      {
+       "tag": "textarea",
+       "id": "review-text",
+       "star": null,
+       "type": "textarea",
+       "inWidget": false,
+       "checked": null
+      }
+     ]
+    },
+    {
+     "run": 3,
+     "stops": 0,
+     "presses": 1,
+     "log": [
+      {
+       "tag": "button",
+       "id": "basket",
+       "star": null,
+       "type": "button",
+       "inWidget": false,
+       "checked": null
+      },
+      {
+       "tag": "textarea",
+       "id": "review-text",
+       "star": null,
+       "type": "textarea",
+       "inWidget": false,
+       "checked": null
+      }
+     ]
+    },
+    {
+     "run": 4,
+     "stops": 0,
+     "presses": 1,
+     "log": [
+      {
+       "tag": "button",
+       "id": "basket",
+       "star": null,
+       "type": "button",
+       "inWidget": false,
+       "checked": null
+      },
+      {
+       "tag": "textarea",
+       "id": "review-text",
+       "star": null,
+       "type": "textarea",
+       "inWidget": false,
+       "checked": null
+      }
+     ]
+    },
+    {
+     "run": 5,
+     "stops": 0,
+     "presses": 1,
+     "log": [
+      {
+       "tag": "button",
+       "id": "basket",
+       "star": null,
+       "type": "button",
+       "inWidget": false,
+       "checked": null
+      },
+      {
+       "tag": "textarea",
+       "id": "review-text",
+       "star": null,
+       "type": "textarea",
+       "inWidget": false,
+       "checked": null
+      }
+     ]
+    }
+   ]
+  },
+  "radioChecked": {
+   "version": "radio",
+   "chosenFirst": "star 4 (trusted click)",
+   "stops": 1,
+   "agree": true,
+   "reachedReviewBox": true,
+   "presses": 2,
+   "log": [
+    {
+     "tag": "button",
+     "id": "basket",
+     "star": null,
+     "type": "button",
+     "inWidget": false,
+     "checked": null
+    },
+    {
+     "tag": "input",
+     "id": "rating-4",
+     "star": "4",
+     "type": "radio",
+     "inWidget": true,
+     "checked": true
+    },
+    {
+     "tag": "textarea",
+     "id": "review-text",
+     "star": null,
+     "type": "textarea",
+     "inWidget": false,
+     "checked": null
+    }
+   ],
+   "focusRing": "crops/focus-radioChecked.png",
+   "runs": [
+    {
+     "run": 1,
+     "stops": 1,
+     "presses": 2,
+     "log": [
+      {
+       "tag": "button",
+       "id": "basket",
+       "star": null,
+       "type": "button",
+       "inWidget": false,
+       "checked": null
+      },
+      {
+       "tag": "input",
+       "id": "rating-4",
+       "star": "4",
+       "type": "radio",
+       "inWidget": true,
+       "checked": true
+      },
+      {
+       "tag": "textarea",
+       "id": "review-text",
+       "star": null,
+       "type": "textarea",
+       "inWidget": false,
+       "checked": null
+      }
+     ]
+    },
+    {
+     "run": 2,
+     "stops": 1,
+     "presses": 2,
+     "log": [
+      {
+       "tag": "button",
+       "id": "basket",
+       "star": null,
+       "type": "button",
+       "inWidget": false,
+       "checked": null
+      },
+      {
+       "tag": "input",
+       "id": "rating-4",
+       "star": "4",
+       "type": "radio",
+       "inWidget": true,
+       "checked": true
+      },
+      {
+       "tag": "textarea",
+       "id": "review-text",
+       "star": null,
+       "type": "textarea",
+       "inWidget": false,
+       "checked": null
+      }
+     ]
+    },
+    {
+     "run": 3,
+     "stops": 1,
+     "presses": 2,
+     "log": [
+      {
+       "tag": "button",
+       "id": "basket",
+       "star": null,
+       "type": "button",
+       "inWidget": false,
+       "checked": null
+      },
+      {
+       "tag": "input",
+       "id": "rating-4",
+       "star": "4",
+       "type": "radio",
+       "inWidget": true,
+       "checked": true
+      },
+      {
+       "tag": "textarea",
+       "id": "review-text",
+       "star": null,
+       "type": "textarea",
+       "inWidget": false,
+       "checked": null
+      }
+     ]
+    },
+    {
+     "run": 4,
+     "stops": 1,
+     "presses": 2,
+     "log": [
+      {
+       "tag": "button",
+       "id": "basket",
+       "star": null,
+       "type": "button",
+       "inWidget": false,
+       "checked": null
+      },
+      {
+       "tag": "input",
+       "id": "rating-4",
+       "star": "4",
+       "type": "radio",
+       "inWidget": true,
+       "checked": true
+      },
+      {
+       "tag": "textarea",
+       "id": "review-text",
+       "star": null,
+       "type": "textarea",
+       "inWidget": false,
+       "checked": null
+      }
+     ]
+    },
+    {
+     "run": 5,
+     "stops": 1,
+     "presses": 2,
+     "log": [
+      {
+       "tag": "button",
+       "id": "basket",
+       "star": null,
+       "type": "button",
+       "inWidget": false,
+       "checked": null
+      },
+      {
+       "tag": "input",
+       "id": "rating-4",
+       "star": "4",
+       "type": "radio",
+       "inWidget": true,
+       "checked": true
+      },
+      {
+       "tag": "textarea",
+       "id": "review-text",
+       "star": null,
+       "type": "textarea",
+       "inWidget": false,
+       "checked": null
+      }
+     ]
+    }
+   ]
+  }
+ }
+}

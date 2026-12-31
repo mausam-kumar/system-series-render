@@ -1,0 +1,2058 @@
+{
+ "capturedAt": "2026-12-25T17:14:33.835Z",
+ "meta": {
+  "where": "local lab server (no CDN)",
+  "how": "Chrome over CDP",
+  "chrome": "Chrome/158.0.8127.110",
+  "protocol": "1.3",
+  "headless": true,
+  "flags": [
+   "--headless=new",
+   "--remote-debugging-port=9353",
+   "--no-first-run",
+   "--no-default-browser-check",
+   "--disable-extensions",
+   "--disable-background-networking",
+   "--disable-component-update",
+   "--hide-scrollbars",
+   "--disable-features=OptimizationGuideModelDownloading,OptimizationHintsFetching,OptimizationTargetPrediction,AutofillServerCommunication,MediaRouter",
+   "--disable-sync",
+   "--disable-domain-reliability",
+   "--no-pings",
+   "--metrics-recording-only"
+  ],
+  "gpu": {
+   "devices": [
+    "ANGLE (Apple, ANGLE Metal Renderer: Apple M4, Version 27.2.1 (Build 26B131))"
+   ],
+   "featureStatus": {
+    "2d_canvas": "enabled",
+    "direct_rendering_display_compositor": "disabled_off_ok",
+    "gpu_compositing": "enabled",
+    "multiple_raster_threads": "enabled_on",
+    "opengl": "enabled_on",
+    "rasterization": "enabled",
+    "skia_graphite": "enabled_on",
+    "trees_in_viz": "disabled_off",
+    "video_decode": "enabled",
+    "video_encode": "enabled",
+    "webgl": "enabled",
+    "webgpu": "enabled",
+    "webnn": "disabled_off"
+   }
+  },
+  "viewport": {
+   "width": 390,
+   "height": 844,
+   "deviceScaleFactor": 3,
+   "mobile": true
+  },
+  "colorScheme": "light (Emulation.setEmulatedMedia prefers-color-scheme)",
+  "throttle": {
+   "profile": "T1",
+   "latencyMs": 150,
+   "downMbps": 1.6,
+   "upMbps": 0.75,
+   "cpuSlowdown": 4,
+   "downloadThroughputBytesPerSec": 200000,
+   "uploadThroughputBytesPerSec": 93750,
+   "conversion": "Mbps × 1,000,000 ÷ 8 = bytes per second"
+  },
+  "build": "static files (no build step; build.mjs only generates them), served by our own node:http lab server",
+  "compression": "text files compressed like a real host (compress.mjs): brotli (quality 11) if the request offers it, else gzip (level 6). Chrome offers br to the local lab too (localhost counts as a secure context), so text files travel as brotli: see each request's contentEncoding and bodyBytesOnWire; the throttle applies to the compressed bytes",
+  "screencast": "Page.startScreencast (PNG) is on during every first-paint run, in both variants alike",
+  "cache": "every response Cache-Control: no-store; Network.setCacheDisabled; a new browser context per run",
+  "runsPerVariant": 5,
+  "order": "alternating blocking, defer",
+  "node": "v22.17.0",
+  "client": "this Mac (local lab)",
+  "startedAt": "2026-12-25T17:14:08.741Z",
+  "sizes": {
+   "index.html": {
+    "raw": 60920,
+    "gzip": 4818,
+    "br": 3695
+   },
+   "blocking.html": {
+    "raw": 60914,
+    "gzip": 4812,
+    "br": 3675
+   },
+   "styles.css": {
+    "raw": 2072,
+    "gzip": 886,
+    "br": 710
+   },
+   "print.css": {
+    "raw": 213,
+    "gzip": 187,
+    "br": 141
+   },
+   "js/deals.js": {
+    "raw": 293070,
+    "gzip": 39947,
+    "br": 29506
+   },
+   "img/hero.svg": {
+    "raw": 24353,
+    "gzip": 2671,
+    "br": 1456
+   }
+  },
+  "throttleMethod": "Network.emulateNetworkConditionsByRule (urlPattern \"\", global)"
+ },
+ "label": "Measured · local lab server · T1 150 ms, 1.6/0.75 Mbps, CPU 4× · median of 5",
+ "method": "PerformanceObserver({type: \"paint\", buffered: true}) injected with Page.addScriptToEvaluateOnNewDocument before navigation; read with Runtime.evaluate after load; times are ms after navigation start (performance.timeOrigin)",
+ "framesNote": "each run keeps its full screencast frame list (frames: afterNavMs, afterDocSentMs, ink %). Frames arrive only when the screen changes, so the list shows every change; a negative afterNavMs is the empty tab before navigation",
+ "summary": {
+  "blocking": {
+   "firstPaintMedianMs": 564,
+   "firstContentfulPaintMedianMs": 564,
+   "firstPaintRunsMs": [
+    580,
+    572,
+    564,
+    560,
+    556
+   ],
+   "firstContentfulPaintRunsMs": [
+    580,
+    572,
+    564,
+    560,
+    556
+   ],
+   "medianRun": 3,
+   "domContentLoadedMedianMs": 556.3
+  },
+  "defer": {
+   "firstPaintMedianMs": 384,
+   "firstContentfulPaintMedianMs": 384,
+   "firstPaintRunsMs": [
+    392,
+    392,
+    380,
+    384,
+    372
+   ],
+   "firstContentfulPaintRunsMs": [
+    392,
+    392,
+    380,
+    384,
+    372
+   ],
+   "medianRun": 4,
+   "domContentLoadedMedianMs": 508.1
+  },
+  "differenceMedianMs": 180
+ },
+ "runs": {
+  "blocking": [
+   {
+    "run": 1,
+    "variant": "blocking",
+    "url": "/blocking.html",
+    "firstPaintMs": 580,
+    "firstContentfulPaintMs": 580,
+    "domContentLoadedMs": 559.3,
+    "paintEntries": [
+     {
+      "name": "first-paint",
+      "startTime": 580
+     },
+     {
+      "name": "first-contentful-paint",
+      "startTime": 580
+     }
+    ],
+    "requests": [
+     {
+      "url": "/blocking.html",
+      "type": "Document",
+      "status": 200,
+      "protocol": "http/1.1",
+      "initialPriority": "VeryHigh",
+      "initiatorType": "other",
+      "sentMs": 0,
+      "responseMs": 161,
+      "finishedMs": 176.6,
+      "bytes": 3910,
+      "contentEncoding": "br",
+      "bodyBytesOnWire": 3675,
+      "decodedBytes": 60914,
+      "timing": {
+       "requestTimeMs": 0.2,
+       "sendStart": 0.086,
+       "sendEnd": 0.104,
+       "receiveHeadersStart": 150.104,
+       "receiveHeadersEnd": 160.517
+      },
+      "chunks": [
+       {
+        "atMs": 171,
+        "dataLength": 10753
+       },
+       {
+        "atMs": 177.4,
+        "dataLength": 50161
+       }
+      ]
+     },
+     {
+      "url": "/styles.css",
+      "type": "Stylesheet",
+      "status": 200,
+      "protocol": "http/1.1",
+      "initialPriority": "VeryHigh",
+      "initiatorType": "parser",
+      "sentMs": 171.6,
+      "responseMs": 334.2,
+      "finishedMs": 333.5,
+      "bytes": 943,
+      "contentEncoding": "br",
+      "bodyBytesOnWire": 710,
+      "decodedBytes": 2072,
+      "timing": {
+       "requestTimeMs": 172.3,
+       "sendStart": 0.42,
+       "sendEnd": 0.437,
+       "receiveHeadersStart": 150.437,
+       "receiveHeadersEnd": 161.031
+      }
+     },
+     {
+      "url": "/js/deals.js",
+      "type": "Script",
+      "status": 200,
+      "protocol": "http/1.1",
+      "initialPriority": "High",
+      "initiatorType": "parser",
+      "sentMs": 172.2,
+      "responseMs": 499.2,
+      "finishedMs": 498.3,
+      "bytes": 29748,
+      "contentEncoding": "br",
+      "bodyBytesOnWire": 29506,
+      "decodedBytes": 293070,
+      "timing": {
+       "requestTimeMs": 172.4,
+       "sendStart": 0.305,
+       "sendEnd": 0.315,
+       "receiveHeadersStart": 150.315,
+       "receiveHeadersEnd": 170.97
+      }
+     },
+     {
+      "url": "/img/hero.svg",
+      "type": "Image",
+      "status": 200,
+      "protocol": "http/1.1",
+      "initialPriority": "Medium",
+      "initiatorType": "parser",
+      "sentMs": 172.2,
+      "responseMs": 348.8,
+      "finishedMs": 365,
+      "bytes": 1680,
+      "contentEncoding": "br",
+      "bodyBytesOnWire": 1456,
+      "decodedBytes": 24353,
+      "timing": {
+       "requestTimeMs": 172.5,
+       "sendStart": 0.24,
+       "sendEnd": 0.248,
+       "receiveHeadersStart": 150.248,
+       "receiveHeadersEnd": 175.802
+      }
+     },
+     {
+      "url": "/print.css",
+      "type": "Stylesheet",
+      "status": 200,
+      "protocol": "http/1.1",
+      "initialPriority": "VeryLow",
+      "initiatorType": "parser",
+      "sentMs": 173.4,
+      "responseMs": 557,
+      "finishedMs": 520.9,
+      "bytes": 374,
+      "contentEncoding": "br",
+      "bodyBytesOnWire": 141,
+      "decodedBytes": 213,
+      "timing": {
+       "requestTimeMs": 365.2,
+       "sendStart": 0.085,
+       "sendEnd": 0.116,
+       "receiveHeadersStart": 150.116,
+       "receiveHeadersEnd": 155.582
+      }
+     }
+    ],
+    "resources": [
+     {
+      "name": "/styles.css",
+      "renderBlockingStatus": "blocking",
+      "startTime": 171.9,
+      "responseEnd": 333.7
+     },
+     {
+      "name": "/img/hero.svg",
+      "renderBlockingStatus": "non-blocking",
+      "startTime": 172.4,
+      "responseEnd": 365.4
+     },
+     {
+      "name": "/js/deals.js",
+      "renderBlockingStatus": "blocking",
+      "startTime": 172.4,
+      "responseEnd": 498.6
+     },
+     {
+      "name": "/print.css",
+      "renderBlockingStatus": "non-blocking",
+      "startTime": 173.8,
+      "responseEnd": 521.2
+     }
+    ],
+    "frames": [
+     {
+      "afterNavMs": -20.2,
+      "afterDocSentMs": -20.4,
+      "ink": 0
+     },
+     {
+      "afterNavMs": 579.8,
+      "afterDocSentMs": 579.6,
+      "ink": 58.260000000000005
+     },
+     {
+      "afterNavMs": 596.4,
+      "afterDocSentMs": 596.3,
+      "ink": 62.17
+     }
+    ]
+   },
+   {
+    "run": 2,
+    "variant": "blocking",
+    "url": "/blocking.html",
+    "firstPaintMs": 572,
+    "firstContentfulPaintMs": 572,
+    "domContentLoadedMs": 561.6,
+    "paintEntries": [
+     {
+      "name": "first-paint",
+      "startTime": 572
+     },
+     {
+      "name": "first-contentful-paint",
+      "startTime": 572
+     }
+    ],
+    "requests": [
+     {
+      "url": "/blocking.html",
+      "type": "Document",
+      "status": 200,
+      "protocol": "http/1.1",
+      "initialPriority": "VeryHigh",
+      "initiatorType": "other",
+      "sentMs": 0,
+      "responseMs": 163.3,
+      "finishedMs": 176,
+      "bytes": 3910,
+      "contentEncoding": "br",
+      "bodyBytesOnWire": 3675,
+      "decodedBytes": 60914,
+      "timing": {
+       "requestTimeMs": 0.2,
+       "sendStart": 0.081,
+       "sendEnd": 0.095,
+       "receiveHeadersStart": 150.095,
+       "receiveHeadersEnd": 162.836
+      },
+      "chunks": [
+       {
+        "atMs": 173.2,
+        "dataLength": 10753
+       },
+       {
+        "atMs": 176.1,
+        "dataLength": 50161
+       }
+      ]
+     },
+     {
+      "url": "/styles.css",
+      "type": "Stylesheet",
+      "status": 200,
+      "protocol": "http/1.1",
+      "initialPriority": "VeryHigh",
+      "initiatorType": "parser",
+      "sentMs": 173.8,
+      "responseMs": 335.8,
+      "finishedMs": 335,
+      "bytes": 943,
+      "contentEncoding": "br",
+      "bodyBytesOnWire": 710,
+      "decodedBytes": 2072,
+      "timing": {
+       "requestTimeMs": 174,
+       "sendStart": 0.301,
+       "sendEnd": 0.318,
+       "receiveHeadersStart": 150.318,
+       "receiveHeadersEnd": 160.876
+      }
+     },
+     {
+      "url": "/js/deals.js",
+      "type": "Script",
+      "status": 200,
+      "protocol": "http/1.1",
+      "initialPriority": "High",
+      "initiatorType": "parser",
+      "sentMs": 173.9,
+      "responseMs": 500.7,
+      "finishedMs": 499.9,
+      "bytes": 29748,
+      "contentEncoding": "br",
+      "bodyBytesOnWire": 29506,
+      "decodedBytes": 293070,
+      "timing": {
+       "requestTimeMs": 174.5,
+       "sendStart": 0.268,
+       "sendEnd": 0.282,
+       "receiveHeadersStart": 150.282,
+       "receiveHeadersEnd": 169.317
+      }
+     },
+     {
+      "url": "/img/hero.svg",
+      "type": "Image",
+      "status": 200,
+      "protocol": "http/1.1",
+      "initialPriority": "Medium",
+      "initiatorType": "parser",
+      "sentMs": 174.4,
+      "responseMs": 350.5,
+      "finishedMs": 363.6,
+      "bytes": 1680,
+      "contentEncoding": "br",
+      "bodyBytesOnWire": 1456,
+      "decodedBytes": 24353,
+      "timing": {
+       "requestTimeMs": 174.6,
+       "sendStart": 0.198,
+       "sendEnd": 0.207,
+       "receiveHeadersStart": 150.207,
+       "receiveHeadersEnd": 175.294
+      }
+     },
+     {
+      "url": "/print.css",
+      "type": "Stylesheet",
+      "status": 200,
+      "protocol": "http/1.1",
+      "initialPriority": "VeryLow",
+      "initiatorType": "parser",
+      "sentMs": 175,
+      "responseMs": 559,
+      "finishedMs": 521.2,
+      "bytes": 374,
+      "contentEncoding": "br",
+      "bodyBytesOnWire": 141,
+      "decodedBytes": 213,
+      "timing": {
+       "requestTimeMs": 363.7,
+       "sendStart": 0.066,
+       "sendEnd": 0.08,
+       "receiveHeadersStart": 150.08,
+       "receiveHeadersEnd": 157.414
+      }
+     }
+    ],
+    "resources": [
+     {
+      "name": "/styles.css",
+      "renderBlockingStatus": "blocking",
+      "startTime": 174.1,
+      "responseEnd": 335.3
+     },
+     {
+      "name": "/img/hero.svg",
+      "renderBlockingStatus": "non-blocking",
+      "startTime": 174.6,
+      "responseEnd": 363.9
+     },
+     {
+      "name": "/js/deals.js",
+      "renderBlockingStatus": "blocking",
+      "startTime": 174.6,
+      "responseEnd": 500.2
+     },
+     {
+      "name": "/print.css",
+      "renderBlockingStatus": "non-blocking",
+      "startTime": 175.3,
+      "responseEnd": 521.5
+     }
+    ],
+    "frames": [
+     {
+      "afterNavMs": 1.6,
+      "afterDocSentMs": 1.4,
+      "ink": 0
+     },
+     {
+      "afterNavMs": 584.9,
+      "afterDocSentMs": 584.8,
+      "ink": 58.260000000000005
+     },
+     {
+      "afterNavMs": 601.6,
+      "afterDocSentMs": 601.4,
+      "ink": 62.17
+     }
+    ]
+   },
+   {
+    "run": 3,
+    "variant": "blocking",
+    "url": "/blocking.html",
+    "firstPaintMs": 564,
+    "firstContentfulPaintMs": 564,
+    "domContentLoadedMs": 556.3,
+    "paintEntries": [
+     {
+      "name": "first-paint",
+      "startTime": 564
+     },
+     {
+      "name": "first-contentful-paint",
+      "startTime": 564
+     }
+    ],
+    "requests": [
+     {
+      "url": "/blocking.html",
+      "type": "Document",
+      "status": 200,
+      "protocol": "http/1.1",
+      "initialPriority": "VeryHigh",
+      "initiatorType": "other",
+      "sentMs": 0,
+      "responseMs": 157.3,
+      "finishedMs": 172.1,
+      "bytes": 3910,
+      "contentEncoding": "br",
+      "bodyBytesOnWire": 3675,
+      "decodedBytes": 60914,
+      "timing": {
+       "requestTimeMs": 0.2,
+       "sendStart": 0.054,
+       "sendEnd": 0.07,
+       "receiveHeadersStart": 150.07,
+       "receiveHeadersEnd": 156.791
+      },
+      "chunks": [
+       {
+        "atMs": 167.4,
+        "dataLength": 10753
+       },
+       {
+        "atMs": 172.5,
+        "dataLength": 50161
+       }
+      ]
+     },
+     {
+      "url": "/styles.css",
+      "type": "Stylesheet",
+      "status": 200,
+      "protocol": "http/1.1",
+      "initialPriority": "VeryHigh",
+      "initiatorType": "parser",
+      "sentMs": 168.3,
+      "responseMs": 330.4,
+      "finishedMs": 330.4,
+      "bytes": 943,
+      "contentEncoding": "br",
+      "bodyBytesOnWire": 710,
+      "decodedBytes": 2072,
+      "timing": {
+       "requestTimeMs": 168.5,
+       "sendStart": 0.232,
+       "sendEnd": 0.249,
+       "receiveHeadersStart": 150.249,
+       "receiveHeadersEnd": 161.761
+      }
+     },
+     {
+      "url": "/js/deals.js",
+      "type": "Script",
+      "status": 200,
+      "protocol": "http/1.1",
+      "initialPriority": "High",
+      "initiatorType": "parser",
+      "sentMs": 168.4,
+      "responseMs": 496.8,
+      "finishedMs": 496.1,
+      "bytes": 29748,
+      "contentEncoding": "br",
+      "bodyBytesOnWire": 29506,
+      "decodedBytes": 293070,
+      "timing": {
+       "requestTimeMs": 168.9,
+       "sendStart": 0.223,
+       "sendEnd": 0.234,
+       "receiveHeadersStart": 150.234,
+       "receiveHeadersEnd": 170.158
+      }
+     },
+     {
+      "url": "/img/hero.svg",
+      "type": "Image",
+      "status": 200,
+      "protocol": "http/1.1",
+      "initialPriority": "Medium",
+      "initiatorType": "parser",
+      "sentMs": 168.8,
+      "responseMs": 345.6,
+      "finishedMs": 360.5,
+      "bytes": 1680,
+      "contentEncoding": "br",
+      "bodyBytesOnWire": 1456,
+      "decodedBytes": 24353,
+      "timing": {
+       "requestTimeMs": 169,
+       "sendStart": 0.165,
+       "sendEnd": 0.174,
+       "receiveHeadersStart": 150.174,
+       "receiveHeadersEnd": 176.255
+      }
+     },
+     {
+      "url": "/print.css",
+      "type": "Stylesheet",
+      "status": 200,
+      "protocol": "http/1.1",
+      "initialPriority": "VeryLow",
+      "initiatorType": "parser",
+      "sentMs": 169.8,
+      "responseMs": 554.4,
+      "finishedMs": 516.9,
+      "bytes": 374,
+      "contentEncoding": "br",
+      "bodyBytesOnWire": 141,
+      "decodedBytes": 213,
+      "timing": {
+       "requestTimeMs": 361.7,
+       "sendStart": 0.059,
+       "sendEnd": 0.074,
+       "receiveHeadersStart": 150.074,
+       "receiveHeadersEnd": 155.047
+      }
+     }
+    ],
+    "resources": [
+     {
+      "name": "/styles.css",
+      "renderBlockingStatus": "blocking",
+      "startTime": 168.5,
+      "responseEnd": 330.5
+     },
+     {
+      "name": "/js/deals.js",
+      "renderBlockingStatus": "blocking",
+      "startTime": 168.6,
+      "responseEnd": 496.3
+     },
+     {
+      "name": "/img/hero.svg",
+      "renderBlockingStatus": "non-blocking",
+      "startTime": 169,
+      "responseEnd": 360.7
+     },
+     {
+      "name": "/print.css",
+      "renderBlockingStatus": "non-blocking",
+      "startTime": 170,
+      "responseEnd": 517.1
+     }
+    ],
+    "frames": [
+     {
+      "afterNavMs": -41.6,
+      "afterDocSentMs": -41.8,
+      "ink": 0
+     },
+     {
+      "afterNavMs": 571.1,
+      "afterDocSentMs": 571,
+      "ink": 58.260000000000005
+     },
+     {
+      "afterNavMs": 587.8,
+      "afterDocSentMs": 587.6,
+      "ink": 62.17
+     }
+    ]
+   },
+   {
+    "run": 4,
+    "variant": "blocking",
+    "url": "/blocking.html",
+    "firstPaintMs": 560,
+    "firstContentfulPaintMs": 560,
+    "domContentLoadedMs": 548.3,
+    "paintEntries": [
+     {
+      "name": "first-paint",
+      "startTime": 560
+     },
+     {
+      "name": "first-contentful-paint",
+      "startTime": 560
+     }
+    ],
+    "requests": [
+     {
+      "url": "/blocking.html",
+      "type": "Document",
+      "status": 200,
+      "protocol": "http/1.1",
+      "initialPriority": "VeryHigh",
+      "initiatorType": "other",
+      "sentMs": 0,
+      "responseMs": 155.3,
+      "finishedMs": 171,
+      "bytes": 3910,
+      "contentEncoding": "br",
+      "bodyBytesOnWire": 3675,
+      "decodedBytes": 60914,
+      "timing": {
+       "requestTimeMs": 0.2,
+       "sendStart": 0.078,
+       "sendEnd": 0.096,
+       "receiveHeadersStart": 150.096,
+       "receiveHeadersEnd": 154.753
+      },
+      "chunks": [
+       {
+        "atMs": 163.9,
+        "dataLength": 10753
+       },
+       {
+        "atMs": 171.2,
+        "dataLength": 50161
+       }
+      ]
+     },
+     {
+      "url": "/styles.css",
+      "type": "Stylesheet",
+      "status": 200,
+      "protocol": "http/1.1",
+      "initialPriority": "VeryHigh",
+      "initiatorType": "parser",
+      "sentMs": 165,
+      "responseMs": 322.2,
+      "finishedMs": 322.1,
+      "bytes": 943,
+      "contentEncoding": "br",
+      "bodyBytesOnWire": 710,
+      "decodedBytes": 2072,
+      "timing": {
+       "requestTimeMs": 165.2,
+       "sendStart": 0.366,
+       "sendEnd": 0.383,
+       "receiveHeadersStart": 150.383,
+       "receiveHeadersEnd": 156.704
+      }
+     },
+     {
+      "url": "/js/deals.js",
+      "type": "Script",
+      "status": 200,
+      "protocol": "http/1.1",
+      "initialPriority": "High",
+      "initiatorType": "parser",
+      "sentMs": 165.1,
+      "responseMs": 486.7,
+      "finishedMs": 485.9,
+      "bytes": 29748,
+      "contentEncoding": "br",
+      "bodyBytesOnWire": 29506,
+      "decodedBytes": 293070,
+      "timing": {
+       "requestTimeMs": 165.4,
+       "sendStart": 0.259,
+       "sendEnd": 0.268,
+       "receiveHeadersStart": 150.268,
+       "receiveHeadersEnd": 162.21
+      }
+     },
+     {
+      "url": "/img/hero.svg",
+      "type": "Image",
+      "status": 200,
+      "protocol": "http/1.1",
+      "initialPriority": "Medium",
+      "initiatorType": "parser",
+      "sentMs": 165.2,
+      "responseMs": 336.5,
+      "finishedMs": 352.6,
+      "bytes": 1680,
+      "contentEncoding": "br",
+      "bodyBytesOnWire": 1456,
+      "decodedBytes": 24353,
+      "timing": {
+       "requestTimeMs": 165.4,
+       "sendStart": 0.207,
+       "sendEnd": 0.217,
+       "receiveHeadersStart": 150.217,
+       "receiveHeadersEnd": 170.946
+      }
+     },
+     {
+      "url": "/print.css",
+      "type": "Stylesheet",
+      "status": 200,
+      "protocol": "http/1.1",
+      "initialPriority": "VeryLow",
+      "initiatorType": "parser",
+      "sentMs": 165.9,
+      "responseMs": 546.1,
+      "finishedMs": 509.1,
+      "bytes": 374,
+      "contentEncoding": "br",
+      "bodyBytesOnWire": 141,
+      "decodedBytes": 213,
+      "timing": {
+       "requestTimeMs": 352.8,
+       "sendStart": 0.067,
+       "sendEnd": 0.084,
+       "receiveHeadersStart": 150.084,
+       "receiveHeadersEnd": 156.246
+      }
+     }
+    ],
+    "resources": [
+     {
+      "name": "/styles.css",
+      "renderBlockingStatus": "blocking",
+      "startTime": 165.3,
+      "responseEnd": 322.3
+     },
+     {
+      "name": "/img/hero.svg",
+      "renderBlockingStatus": "non-blocking",
+      "startTime": 165.4,
+      "responseEnd": 352.8
+     },
+     {
+      "name": "/js/deals.js",
+      "renderBlockingStatus": "blocking",
+      "startTime": 165.4,
+      "responseEnd": 486.2
+     },
+     {
+      "name": "/print.css",
+      "renderBlockingStatus": "non-blocking",
+      "startTime": 166.2,
+      "responseEnd": 509.3
+     }
+    ],
+    "frames": [
+     {
+      "afterNavMs": 6.9,
+      "afterDocSentMs": 6.7,
+      "ink": 0
+     },
+     {
+      "afterNavMs": 573.5,
+      "afterDocSentMs": 573.4,
+      "ink": 58.260000000000005
+     },
+     {
+      "afterNavMs": 590.2,
+      "afterDocSentMs": 590,
+      "ink": 62.17
+     }
+    ]
+   },
+   {
+    "run": 5,
+    "variant": "blocking",
+    "url": "/blocking.html",
+    "firstPaintMs": 556,
+    "firstContentfulPaintMs": 556,
+    "domContentLoadedMs": 547.3,
+    "paintEntries": [
+     {
+      "name": "first-paint",
+      "startTime": 556
+     },
+     {
+      "name": "first-contentful-paint",
+      "startTime": 556
+     }
+    ],
+    "requests": [
+     {
+      "url": "/blocking.html",
+      "type": "Document",
+      "status": 200,
+      "protocol": "http/1.1",
+      "initialPriority": "VeryHigh",
+      "initiatorType": "other",
+      "sentMs": 0,
+      "responseMs": 155.8,
+      "finishedMs": 172,
+      "bytes": 3910,
+      "contentEncoding": "br",
+      "bodyBytesOnWire": 3675,
+      "decodedBytes": 60914,
+      "timing": {
+       "requestTimeMs": 0.3,
+       "sendStart": 0.077,
+       "sendEnd": 0.092,
+       "receiveHeadersStart": 150.092,
+       "receiveHeadersEnd": 155.159
+      },
+      "chunks": [
+       {
+        "atMs": 165.2,
+        "dataLength": 10753
+       },
+       {
+        "atMs": 172.8,
+        "dataLength": 50161
+       }
+      ]
+     },
+     {
+      "url": "/styles.css",
+      "type": "Stylesheet",
+      "status": 200,
+      "protocol": "http/1.1",
+      "initialPriority": "VeryHigh",
+      "initiatorType": "parser",
+      "sentMs": 166.1,
+      "responseMs": 322.3,
+      "finishedMs": 322.1,
+      "bytes": 943,
+      "contentEncoding": "br",
+      "bodyBytesOnWire": 710,
+      "decodedBytes": 2072,
+      "timing": {
+       "requestTimeMs": 166.3,
+       "sendStart": 0.417,
+       "sendEnd": 0.433,
+       "receiveHeadersStart": 150.433,
+       "receiveHeadersEnd": 155.731
+      }
+     },
+     {
+      "url": "/js/deals.js",
+      "type": "Script",
+      "status": 200,
+      "protocol": "http/1.1",
+      "initialPriority": "High",
+      "initiatorType": "parser",
+      "sentMs": 166.2,
+      "responseMs": 487.4,
+      "finishedMs": 486.2,
+      "bytes": 29748,
+      "contentEncoding": "br",
+      "bodyBytesOnWire": 29506,
+      "decodedBytes": 293070,
+      "timing": {
+       "requestTimeMs": 166.4,
+       "sendStart": 0.298,
+       "sendEnd": 0.308,
+       "receiveHeadersStart": 150.308,
+       "receiveHeadersEnd": 161.941
+      }
+     },
+     {
+      "url": "/img/hero.svg",
+      "type": "Image",
+      "status": 200,
+      "protocol": "http/1.1",
+      "initialPriority": "Medium",
+      "initiatorType": "parser",
+      "sentMs": 166.2,
+      "responseMs": 336.5,
+      "finishedMs": 352,
+      "bytes": 1680,
+      "contentEncoding": "br",
+      "bodyBytesOnWire": 1456,
+      "decodedBytes": 24353,
+      "timing": {
+       "requestTimeMs": 166.5,
+       "sendStart": 0.225,
+       "sendEnd": 0.233,
+       "receiveHeadersStart": 150.233,
+       "receiveHeadersEnd": 169.852
+      }
+     },
+     {
+      "url": "/print.css",
+      "type": "Stylesheet",
+      "status": 200,
+      "protocol": "http/1.1",
+      "initialPriority": "VeryLow",
+      "initiatorType": "parser",
+      "sentMs": 167.1,
+      "responseMs": 545.5,
+      "finishedMs": 508.1,
+      "bytes": 374,
+      "contentEncoding": "br",
+      "bodyBytesOnWire": 141,
+      "decodedBytes": 213,
+      "timing": {
+       "requestTimeMs": 352.4,
+       "sendStart": 0.078,
+       "sendEnd": 0.096,
+       "receiveHeadersStart": 150.096,
+       "receiveHeadersEnd": 155.544
+      }
+     }
+    ],
+    "resources": [
+     {
+      "name": "/styles.css",
+      "renderBlockingStatus": "blocking",
+      "startTime": 166.3,
+      "responseEnd": 322.2
+     },
+     {
+      "name": "/img/hero.svg",
+      "renderBlockingStatus": "non-blocking",
+      "startTime": 166.3,
+      "responseEnd": 352.1
+     },
+     {
+      "name": "/js/deals.js",
+      "renderBlockingStatus": "blocking",
+      "startTime": 166.3,
+      "responseEnd": 486.4
+     },
+     {
+      "name": "/print.css",
+      "renderBlockingStatus": "non-blocking",
+      "startTime": 167.3,
+      "responseEnd": 508.3
+     }
+    ],
+    "frames": [
+     {
+      "afterNavMs": 3.6,
+      "afterDocSentMs": 3.4,
+      "ink": 0
+     },
+     {
+      "afterNavMs": 570.2,
+      "afterDocSentMs": 570,
+      "ink": 58.260000000000005
+     },
+     {
+      "afterNavMs": 586.9,
+      "afterDocSentMs": 586.7,
+      "ink": 62.17
+     }
+    ]
+   }
+  ],
+  "defer": [
+   {
+    "run": 1,
+    "variant": "defer",
+    "url": "/index.html",
+    "firstPaintMs": 392,
+    "firstContentfulPaintMs": 392,
+    "domContentLoadedMs": 516.5,
+    "paintEntries": [
+     {
+      "name": "first-paint",
+      "startTime": 392
+     },
+     {
+      "name": "first-contentful-paint",
+      "startTime": 392
+     }
+    ],
+    "requests": [
+     {
+      "url": "/index.html",
+      "type": "Document",
+      "status": 200,
+      "protocol": "http/1.1",
+      "initialPriority": "VeryHigh",
+      "initiatorType": "other",
+      "sentMs": 0,
+      "responseMs": 162.1,
+      "finishedMs": 176.5,
+      "bytes": 3930,
+      "contentEncoding": "br",
+      "bodyBytesOnWire": 3695,
+      "decodedBytes": 60920,
+      "timing": {
+       "requestTimeMs": 0.2,
+       "sendStart": 0.075,
+       "sendEnd": 0.09,
+       "receiveHeadersStart": 150.09,
+       "receiveHeadersEnd": 161.543
+      },
+      "chunks": [
+       {
+        "atMs": 171.3,
+        "dataLength": 10449
+       },
+       {
+        "atMs": 176.5,
+        "dataLength": 34101
+       },
+       {
+        "atMs": 176.6,
+        "dataLength": 16370
+       }
+      ]
+     },
+     {
+      "url": "/styles.css",
+      "type": "Stylesheet",
+      "status": 200,
+      "protocol": "http/1.1",
+      "initialPriority": "VeryHigh",
+      "initiatorType": "parser",
+      "sentMs": 171.5,
+      "responseMs": 335.3,
+      "finishedMs": 334.7,
+      "bytes": 943,
+      "contentEncoding": "br",
+      "bodyBytesOnWire": 710,
+      "decodedBytes": 2072,
+      "timing": {
+       "requestTimeMs": 172.6,
+       "sendStart": 0.402,
+       "sendEnd": 0.42,
+       "receiveHeadersStart": 150.42,
+       "receiveHeadersEnd": 161.954
+      }
+     },
+     {
+      "url": "/js/deals.js",
+      "type": "Script",
+      "status": 200,
+      "protocol": "http/1.1",
+      "initialPriority": "Low",
+      "initiatorType": "parser",
+      "sentMs": 172.6,
+      "responseMs": 508.5,
+      "finishedMs": 507.1,
+      "bytes": 29748,
+      "contentEncoding": "br",
+      "bodyBytesOnWire": 29506,
+      "decodedBytes": 293070,
+      "timing": {
+       "requestTimeMs": 172.7,
+       "sendStart": 0.298,
+       "sendEnd": 0.306,
+       "receiveHeadersStart": 150.306,
+       "receiveHeadersEnd": 177.964
+      }
+     },
+     {
+      "url": "/img/hero.svg",
+      "type": "Image",
+      "status": 200,
+      "protocol": "http/1.1",
+      "initialPriority": "Medium",
+      "changedPriority": [
+       {
+        "to": "High",
+        "atMs": 371.9
+       }
+      ],
+      "initiatorType": "parser",
+      "sentMs": 172.6,
+      "responseMs": 382.2,
+      "finishedMs": 366,
+      "bytes": 1680,
+      "contentEncoding": "br",
+      "bodyBytesOnWire": 1456,
+      "decodedBytes": 24353,
+      "timing": {
+       "requestTimeMs": 172.8,
+       "sendStart": 0.197,
+       "sendEnd": 0.207,
+       "receiveHeadersStart": 150.207,
+       "receiveHeadersEnd": 170.724
+      }
+     },
+     {
+      "url": "/print.css",
+      "type": "Stylesheet",
+      "status": 200,
+      "protocol": "http/1.1",
+      "initialPriority": "VeryLow",
+      "initiatorType": "parser",
+      "sentMs": 173.4,
+      "responseMs": 389.8,
+      "finishedMs": 356.2,
+      "bytes": 374,
+      "contentEncoding": "br",
+      "bodyBytesOnWire": 141,
+      "decodedBytes": 213,
+      "timing": {
+       "requestTimeMs": 173.5,
+       "sendStart": 0.156,
+       "sendEnd": 0.169,
+       "receiveHeadersStart": 150.169,
+       "receiveHeadersEnd": 182.601
+      }
+     }
+    ],
+    "resources": [
+     {
+      "name": "/styles.css",
+      "renderBlockingStatus": "blocking",
+      "startTime": 171.7,
+      "responseEnd": 334.9
+     },
+     {
+      "name": "/img/hero.svg",
+      "renderBlockingStatus": "non-blocking",
+      "startTime": 172.7,
+      "responseEnd": 366.2
+     },
+     {
+      "name": "/js/deals.js",
+      "renderBlockingStatus": "non-blocking",
+      "startTime": 172.7,
+      "responseEnd": 507.3
+     },
+     {
+      "name": "/print.css",
+      "renderBlockingStatus": "non-blocking",
+      "startTime": 173.6,
+      "responseEnd": 356.4
+     }
+    ],
+    "frames": [
+     {
+      "afterNavMs": -4.9,
+      "afterDocSentMs": -5.1,
+      "ink": 0
+     },
+     {
+      "afterNavMs": 395.1,
+      "afterDocSentMs": 394.9,
+      "ink": 58.220000000000006
+     },
+     {
+      "afterNavMs": 411.8,
+      "afterDocSentMs": 411.6,
+      "ink": 58.260000000000005
+     },
+     {
+      "afterNavMs": 545.1,
+      "afterDocSentMs": 544.9,
+      "ink": 62.17
+     }
+    ]
+   },
+   {
+    "run": 2,
+    "variant": "defer",
+    "url": "/index.html",
+    "firstPaintMs": 392,
+    "firstContentfulPaintMs": 392,
+    "domContentLoadedMs": 518.8,
+    "paintEntries": [
+     {
+      "name": "first-paint",
+      "startTime": 392
+     },
+     {
+      "name": "first-contentful-paint",
+      "startTime": 392
+     }
+    ],
+    "requests": [
+     {
+      "url": "/index.html",
+      "type": "Document",
+      "status": 200,
+      "protocol": "http/1.1",
+      "initialPriority": "VeryHigh",
+      "initiatorType": "other",
+      "sentMs": 0,
+      "responseMs": 163.9,
+      "finishedMs": 176.8,
+      "bytes": 3930,
+      "contentEncoding": "br",
+      "bodyBytesOnWire": 3695,
+      "decodedBytes": 60920,
+      "timing": {
+       "requestTimeMs": 0.2,
+       "sendStart": 0.08,
+       "sendEnd": 0.097,
+       "receiveHeadersStart": 150.097,
+       "receiveHeadersEnd": 163.384
+      },
+      "chunks": [
+       {
+        "atMs": 173.2,
+        "dataLength": 10449
+       },
+       {
+        "atMs": 176.8,
+        "dataLength": 34101
+       },
+       {
+        "atMs": 176.8,
+        "dataLength": 16370
+       }
+      ]
+     },
+     {
+      "url": "/styles.css",
+      "type": "Stylesheet",
+      "status": 200,
+      "protocol": "http/1.1",
+      "initialPriority": "VeryHigh",
+      "initiatorType": "parser",
+      "sentMs": 173.9,
+      "responseMs": 337.3,
+      "finishedMs": 337,
+      "bytes": 943,
+      "contentEncoding": "br",
+      "bodyBytesOnWire": 710,
+      "decodedBytes": 2072,
+      "timing": {
+       "requestTimeMs": 174.3,
+       "sendStart": 0.381,
+       "sendEnd": 0.4,
+       "receiveHeadersStart": 150.4,
+       "receiveHeadersEnd": 162.616
+      }
+     },
+     {
+      "url": "/js/deals.js",
+      "type": "Script",
+      "status": 200,
+      "protocol": "http/1.1",
+      "initialPriority": "Low",
+      "initiatorType": "parser",
+      "sentMs": 174.2,
+      "responseMs": 511.1,
+      "finishedMs": 510.1,
+      "bytes": 29748,
+      "contentEncoding": "br",
+      "bodyBytesOnWire": 29506,
+      "decodedBytes": 293070,
+      "timing": {
+       "requestTimeMs": 174.4,
+       "sendStart": 0.356,
+       "sendEnd": 0.372,
+       "receiveHeadersStart": 150.372,
+       "receiveHeadersEnd": 177.137
+      }
+     },
+     {
+      "url": "/img/hero.svg",
+      "type": "Image",
+      "status": 200,
+      "protocol": "http/1.1",
+      "initialPriority": "Medium",
+      "changedPriority": [
+       {
+        "to": "High",
+        "atMs": 374.3
+       }
+      ],
+      "initiatorType": "parser",
+      "sentMs": 174.2,
+      "responseMs": 383.8,
+      "finishedMs": 364.5,
+      "bytes": 1680,
+      "contentEncoding": "br",
+      "bodyBytesOnWire": 1456,
+      "decodedBytes": 24353,
+      "timing": {
+       "requestTimeMs": 174.6,
+       "sendStart": 0.179,
+       "sendEnd": 0.19,
+       "receiveHeadersStart": 150.19,
+       "receiveHeadersEnd": 168.614
+      }
+     },
+     {
+      "url": "/print.css",
+      "type": "Stylesheet",
+      "status": 200,
+      "protocol": "http/1.1",
+      "initialPriority": "VeryLow",
+      "initiatorType": "parser",
+      "sentMs": 175.3,
+      "responseMs": 391.7,
+      "finishedMs": 356.9,
+      "bytes": 374,
+      "contentEncoding": "br",
+      "bodyBytesOnWire": 141,
+      "decodedBytes": 213,
+      "timing": {
+       "requestTimeMs": 175.4,
+       "sendStart": 0.711,
+       "sendEnd": 0.722,
+       "receiveHeadersStart": 150.722,
+       "receiveHeadersEnd": 181.496
+      }
+     }
+    ],
+    "resources": [
+     {
+      "name": "/styles.css",
+      "renderBlockingStatus": "blocking",
+      "startTime": 174.1,
+      "responseEnd": 337.2
+     },
+     {
+      "name": "/img/hero.svg",
+      "renderBlockingStatus": "non-blocking",
+      "startTime": 174.4,
+      "responseEnd": 364.7
+     },
+     {
+      "name": "/js/deals.js",
+      "renderBlockingStatus": "non-blocking",
+      "startTime": 174.4,
+      "responseEnd": 510.3
+     },
+     {
+      "name": "/print.css",
+      "renderBlockingStatus": "non-blocking",
+      "startTime": 175.4,
+      "responseEnd": 357.1
+     }
+    ],
+    "frames": [
+     {
+      "afterNavMs": 0.8,
+      "afterDocSentMs": 0.6,
+      "ink": 0
+     },
+     {
+      "afterNavMs": 400.7,
+      "afterDocSentMs": 400.6,
+      "ink": 58.220000000000006
+     },
+     {
+      "afterNavMs": 417.4,
+      "afterDocSentMs": 417.2,
+      "ink": 58.260000000000005
+     },
+     {
+      "afterNavMs": 550.7,
+      "afterDocSentMs": 550.6,
+      "ink": 62.17
+     }
+    ]
+   },
+   {
+    "run": 3,
+    "variant": "defer",
+    "url": "/index.html",
+    "firstPaintMs": 380,
+    "firstContentfulPaintMs": 380,
+    "domContentLoadedMs": 508.1,
+    "paintEntries": [
+     {
+      "name": "first-paint",
+      "startTime": 380
+     },
+     {
+      "name": "first-contentful-paint",
+      "startTime": 380
+     }
+    ],
+    "requests": [
+     {
+      "url": "/index.html",
+      "type": "Document",
+      "status": 200,
+      "protocol": "http/1.1",
+      "initialPriority": "VeryHigh",
+      "initiatorType": "other",
+      "sentMs": 0,
+      "responseMs": 152.4,
+      "finishedMs": 167,
+      "bytes": 3930,
+      "contentEncoding": "br",
+      "bodyBytesOnWire": 3695,
+      "decodedBytes": 60920,
+      "timing": {
+       "requestTimeMs": 0.2,
+       "sendStart": 0.078,
+       "sendEnd": 0.101,
+       "receiveHeadersStart": 150.101,
+       "receiveHeadersEnd": 151.843
+      },
+      "chunks": [
+       {
+        "atMs": 162.5,
+        "dataLength": 10449
+       },
+       {
+        "atMs": 167.1,
+        "dataLength": 50471
+       }
+      ]
+     },
+     {
+      "url": "/styles.css",
+      "type": "Stylesheet",
+      "status": 200,
+      "protocol": "http/1.1",
+      "initialPriority": "VeryHigh",
+      "initiatorType": "parser",
+      "sentMs": 163.3,
+      "responseMs": 325.6,
+      "finishedMs": 325.3,
+      "bytes": 943,
+      "contentEncoding": "br",
+      "bodyBytesOnWire": 710,
+      "decodedBytes": 2072,
+      "timing": {
+       "requestTimeMs": 163.5,
+       "sendStart": 0.497,
+       "sendEnd": 0.515,
+       "receiveHeadersStart": 150.515,
+       "receiveHeadersEnd": 161.718
+      }
+     },
+     {
+      "url": "/js/deals.js",
+      "type": "Script",
+      "status": 200,
+      "protocol": "http/1.1",
+      "initialPriority": "Low",
+      "initiatorType": "parser",
+      "sentMs": 163.4,
+      "responseMs": 499,
+      "finishedMs": 498.3,
+      "bytes": 29748,
+      "contentEncoding": "br",
+      "bodyBytesOnWire": 29506,
+      "decodedBytes": 293070,
+      "timing": {
+       "requestTimeMs": 163.6,
+       "sendStart": 0.409,
+       "sendEnd": 0.417,
+       "receiveHeadersStart": 150.417,
+       "receiveHeadersEnd": 175.906
+      }
+     },
+     {
+      "url": "/img/hero.svg",
+      "type": "Image",
+      "status": 200,
+      "protocol": "http/1.1",
+      "initialPriority": "Medium",
+      "changedPriority": [
+       {
+        "to": "High",
+        "atMs": 362.5
+       }
+      ],
+      "initiatorType": "parser",
+      "sentMs": 163.4,
+      "responseMs": 372.2,
+      "finishedMs": 355.2,
+      "bytes": 1680,
+      "contentEncoding": "br",
+      "bodyBytesOnWire": 1456,
+      "decodedBytes": 24353,
+      "timing": {
+       "requestTimeMs": 163.8,
+       "sendStart": 0.203,
+       "sendEnd": 0.213,
+       "receiveHeadersStart": 150.213,
+       "receiveHeadersEnd": 168.349
+      }
+     },
+     {
+      "url": "/print.css",
+      "type": "Stylesheet",
+      "status": 200,
+      "protocol": "http/1.1",
+      "initialPriority": "VeryLow",
+      "initiatorType": "parser",
+      "sentMs": 164.5,
+      "responseMs": 380.1,
+      "finishedMs": 350.6,
+      "bytes": 374,
+      "contentEncoding": "br",
+      "bodyBytesOnWire": 141,
+      "decodedBytes": 213,
+      "timing": {
+       "requestTimeMs": 164.6,
+       "sendStart": 0.129,
+       "sendEnd": 0.139,
+       "receiveHeadersStart": 150.139,
+       "receiveHeadersEnd": 185.927
+      }
+     }
+    ],
+    "resources": [
+     {
+      "name": "/styles.css",
+      "renderBlockingStatus": "blocking",
+      "startTime": 163.5,
+      "responseEnd": 325.5
+     },
+     {
+      "name": "/img/hero.svg",
+      "renderBlockingStatus": "non-blocking",
+      "startTime": 163.6,
+      "responseEnd": 355.5
+     },
+     {
+      "name": "/js/deals.js",
+      "renderBlockingStatus": "non-blocking",
+      "startTime": 163.6,
+      "responseEnd": 498.5
+     },
+     {
+      "name": "/print.css",
+      "renderBlockingStatus": "non-blocking",
+      "startTime": 164.7,
+      "responseEnd": 350.9
+     }
+    ],
+    "frames": [
+     {
+      "afterNavMs": 8.9,
+      "afterDocSentMs": 8.7,
+      "ink": 0
+     },
+     {
+      "afterNavMs": 392.3,
+      "afterDocSentMs": 392,
+      "ink": 58.220000000000006
+     },
+     {
+      "afterNavMs": 408.9,
+      "afterDocSentMs": 408.7,
+      "ink": 58.260000000000005
+     },
+     {
+      "afterNavMs": 525.6,
+      "afterDocSentMs": 525.4,
+      "ink": 62.17
+     }
+    ]
+   },
+   {
+    "run": 4,
+    "variant": "defer",
+    "url": "/index.html",
+    "firstPaintMs": 384,
+    "firstContentfulPaintMs": 384,
+    "domContentLoadedMs": 500.4,
+    "paintEntries": [
+     {
+      "name": "first-paint",
+      "startTime": 384
+     },
+     {
+      "name": "first-contentful-paint",
+      "startTime": 384
+     }
+    ],
+    "requests": [
+     {
+      "url": "/index.html",
+      "type": "Document",
+      "status": 200,
+      "protocol": "http/1.1",
+      "initialPriority": "VeryHigh",
+      "initiatorType": "other",
+      "sentMs": 0,
+      "responseMs": 153.9,
+      "finishedMs": 169,
+      "bytes": 3930,
+      "contentEncoding": "br",
+      "bodyBytesOnWire": 3695,
+      "decodedBytes": 60920,
+      "timing": {
+       "requestTimeMs": 0.3,
+       "sendStart": 0.078,
+       "sendEnd": 0.096,
+       "receiveHeadersStart": 150.096,
+       "receiveHeadersEnd": 153.38
+      },
+      "chunks": [
+       {
+        "atMs": 163.4,
+        "dataLength": 10449
+       },
+       {
+        "atMs": 169.3,
+        "dataLength": 50471
+       }
+      ]
+     },
+     {
+      "url": "/styles.css",
+      "type": "Stylesheet",
+      "status": 200,
+      "protocol": "http/1.1",
+      "initialPriority": "VeryHigh",
+      "initiatorType": "parser",
+      "sentMs": 164.3,
+      "responseMs": 319.7,
+      "finishedMs": 319.5,
+      "bytes": 943,
+      "contentEncoding": "br",
+      "bodyBytesOnWire": 710,
+      "decodedBytes": 2072,
+      "timing": {
+       "requestTimeMs": 164.5,
+       "sendStart": 0.382,
+       "sendEnd": 0.399,
+       "receiveHeadersStart": 150.399,
+       "receiveHeadersEnd": 154.865
+      }
+     },
+     {
+      "url": "/js/deals.js",
+      "type": "Script",
+      "status": 200,
+      "protocol": "http/1.1",
+      "initialPriority": "Low",
+      "initiatorType": "parser",
+      "sentMs": 164.4,
+      "responseMs": 491.7,
+      "finishedMs": 490.9,
+      "bytes": 29748,
+      "contentEncoding": "br",
+      "bodyBytesOnWire": 29506,
+      "decodedBytes": 293070,
+      "timing": {
+       "requestTimeMs": 164.6,
+       "sendStart": 0.275,
+       "sendEnd": 0.284,
+       "receiveHeadersStart": 150.284,
+       "receiveHeadersEnd": 168.692
+      }
+     },
+     {
+      "url": "/img/hero.svg",
+      "type": "Image",
+      "status": 200,
+      "protocol": "http/1.1",
+      "initialPriority": "Medium",
+      "changedPriority": [
+       {
+        "to": "High",
+        "atMs": 356.2
+       }
+      ],
+      "initiatorType": "parser",
+      "sentMs": 164.4,
+      "responseMs": 366.3,
+      "finishedMs": 350.1,
+      "bytes": 1680,
+      "contentEncoding": "br",
+      "bodyBytesOnWire": 1456,
+      "decodedBytes": 24353,
+      "timing": {
+       "requestTimeMs": 164.7,
+       "sendStart": 0.185,
+       "sendEnd": 0.194,
+       "receiveHeadersStart": 150.194,
+       "receiveHeadersEnd": 161.413
+      }
+     },
+     {
+      "url": "/print.css",
+      "type": "Stylesheet",
+      "status": 200,
+      "protocol": "http/1.1",
+      "initialPriority": "VeryLow",
+      "initiatorType": "parser",
+      "sentMs": 165.7,
+      "responseMs": 373.6,
+      "finishedMs": 340.9,
+      "bytes": 374,
+      "contentEncoding": "br",
+      "bodyBytesOnWire": 141,
+      "decodedBytes": 213,
+      "timing": {
+       "requestTimeMs": 165.9,
+       "sendStart": 0.14,
+       "sendEnd": 0.155,
+       "receiveHeadersStart": 150.155,
+       "receiveHeadersEnd": 174.998
+      }
+     }
+    ],
+    "resources": [
+     {
+      "name": "/styles.css",
+      "renderBlockingStatus": "blocking",
+      "startTime": 164.6,
+      "responseEnd": 319.8
+     },
+     {
+      "name": "/js/deals.js",
+      "renderBlockingStatus": "non-blocking",
+      "startTime": 164.6,
+      "responseEnd": 491.2
+     },
+     {
+      "name": "/img/hero.svg",
+      "renderBlockingStatus": "non-blocking",
+      "startTime": 164.7,
+      "responseEnd": 350.4
+     },
+     {
+      "name": "/print.css",
+      "renderBlockingStatus": "non-blocking",
+      "startTime": 166,
+      "responseEnd": 341.2
+     }
+    ],
+    "frames": [
+     {
+      "afterNavMs": -3.5,
+      "afterDocSentMs": -3.7,
+      "ink": 0
+     },
+     {
+      "afterNavMs": 13.1,
+      "afterDocSentMs": 13,
+      "ink": 0
+     },
+     {
+      "afterNavMs": 396.5,
+      "afterDocSentMs": 396.3,
+      "ink": 58.220000000000006
+     },
+     {
+      "afterNavMs": 413.1,
+      "afterDocSentMs": 412.9,
+      "ink": 58.260000000000005
+     },
+     {
+      "afterNavMs": 529.8,
+      "afterDocSentMs": 529.6,
+      "ink": 62.17
+     }
+    ]
+   },
+   {
+    "run": 5,
+    "variant": "defer",
+    "url": "/index.html",
+    "firstPaintMs": 372,
+    "firstContentfulPaintMs": 372,
+    "domContentLoadedMs": 500.7,
+    "paintEntries": [
+     {
+      "name": "first-paint",
+      "startTime": 372
+     },
+     {
+      "name": "first-contentful-paint",
+      "startTime": 372
+     }
+    ],
+    "requests": [
+     {
+      "url": "/index.html",
+      "type": "Document",
+      "status": 200,
+      "protocol": "http/1.1",
+      "initialPriority": "VeryHigh",
+      "initiatorType": "other",
+      "sentMs": 0,
+      "responseMs": 152.9,
+      "finishedMs": 168.5,
+      "bytes": 3930,
+      "contentEncoding": "br",
+      "bodyBytesOnWire": 3695,
+      "decodedBytes": 60920,
+      "timing": {
+       "requestTimeMs": 0.2,
+       "sendStart": 0.078,
+       "sendEnd": 0.095,
+       "receiveHeadersStart": 150.095,
+       "receiveHeadersEnd": 152.283
+      },
+      "chunks": [
+       {
+        "atMs": 162.7,
+        "dataLength": 10449
+       },
+       {
+        "atMs": 168.5,
+        "dataLength": 34101
+       },
+       {
+        "atMs": 168.6,
+        "dataLength": 16370
+       }
+      ]
+     },
+     {
+      "url": "/styles.css",
+      "type": "Stylesheet",
+      "status": 200,
+      "protocol": "http/1.1",
+      "initialPriority": "VeryHigh",
+      "initiatorType": "parser",
+      "sentMs": 163.6,
+      "responseMs": 318.8,
+      "finishedMs": 318.2,
+      "bytes": 943,
+      "contentEncoding": "br",
+      "bodyBytesOnWire": 710,
+      "decodedBytes": 2072,
+      "timing": {
+       "requestTimeMs": 164.2,
+       "sendStart": 0.43,
+       "sendEnd": 0.446,
+       "receiveHeadersStart": 150.446,
+       "receiveHeadersEnd": 153.89
+      }
+     },
+     {
+      "url": "/js/deals.js",
+      "type": "Script",
+      "status": 200,
+      "protocol": "http/1.1",
+      "initialPriority": "Low",
+      "initiatorType": "parser",
+      "sentMs": 164.1,
+      "responseMs": 491.2,
+      "finishedMs": 489.9,
+      "bytes": 29748,
+      "contentEncoding": "br",
+      "bodyBytesOnWire": 29506,
+      "decodedBytes": 293070,
+      "timing": {
+       "requestTimeMs": 164.4,
+       "sendStart": 0.306,
+       "sendEnd": 0.314,
+       "receiveHeadersStart": 150.314,
+       "receiveHeadersEnd": 170.852
+      }
+     },
+     {
+      "url": "/img/hero.svg",
+      "type": "Image",
+      "status": 200,
+      "protocol": "http/1.1",
+      "initialPriority": "Medium",
+      "changedPriority": [
+       {
+        "to": "High",
+        "atMs": 355.2
+       }
+      ],
+      "initiatorType": "parser",
+      "sentMs": 164.1,
+      "responseMs": 365.3,
+      "finishedMs": 348.1,
+      "bytes": 1680,
+      "contentEncoding": "br",
+      "bodyBytesOnWire": 1456,
+      "decodedBytes": 24353,
+      "timing": {
+       "requestTimeMs": 164.4,
+       "sendStart": 0.209,
+       "sendEnd": 0.219,
+       "receiveHeadersStart": 150.219,
+       "receiveHeadersEnd": 162.06
+      }
+     },
+     {
+      "url": "/print.css",
+      "type": "Stylesheet",
+      "status": 200,
+      "protocol": "http/1.1",
+      "initialPriority": "VeryLow",
+      "initiatorType": "parser",
+      "sentMs": 165.1,
+      "responseMs": 374,
+      "finishedMs": 340.3,
+      "bytes": 374,
+      "contentEncoding": "br",
+      "bodyBytesOnWire": 141,
+      "decodedBytes": 213,
+      "timing": {
+       "requestTimeMs": 165.2,
+       "sendStart": 0.148,
+       "sendEnd": 0.16,
+       "receiveHeadersStart": 150.16,
+       "receiveHeadersEnd": 174.985
+      }
+     }
+    ],
+    "resources": [
+     {
+      "name": "/styles.css",
+      "renderBlockingStatus": "blocking",
+      "startTime": 163.9,
+      "responseEnd": 318.4
+     },
+     {
+      "name": "/js/deals.js",
+      "renderBlockingStatus": "non-blocking",
+      "startTime": 164.3,
+      "responseEnd": 490.1
+     },
+     {
+      "name": "/img/hero.svg",
+      "renderBlockingStatus": "non-blocking",
+      "startTime": 164.4,
+      "responseEnd": 348.3
+     },
+     {
+      "name": "/print.css",
+      "renderBlockingStatus": "non-blocking",
+      "startTime": 165.4,
+      "responseEnd": 340.5
+     }
+    ],
+    "frames": [
+     {
+      "afterNavMs": -10,
+      "afterDocSentMs": -10.2,
+      "ink": 0
+     },
+     {
+      "afterNavMs": 373.3,
+      "afterDocSentMs": 373.1,
+      "ink": 58.220000000000006
+     },
+     {
+      "afterNavMs": 389.9,
+      "afterDocSentMs": 389.8,
+      "ink": 58.260000000000005
+     },
+     {
+      "afterNavMs": 523.3,
+      "afterDocSentMs": 523.1,
+      "ink": 62.17
+     }
+    ]
+   }
+  ]
+ }
+}

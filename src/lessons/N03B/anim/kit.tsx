@@ -312,30 +312,36 @@ export const PhoneFile: React.FC<{f: number; at: number; dlAt: number}> = ({f, a
   );
 };
 
-/* ── Part 8: fix · helps when · costs ───────────────────────────────────────────────────────── */
-export const FIX_TABLE: [string, string, string][] = [
-  ['01 top 50', 'people read only the first results', 'a ranking rule, a “see all” page'],
-  ['02 virtual list', 'people must browse a long list', 'more code, heights, Ctrl+F, screen readers, focus'],
-  ['03 debounce / throttle', 'people type fast', 'results later, still one long task'],
-  ['04 yield', 'long JavaScript work', 'harder code, list fills in pieces'],
-  ['05 cheaper search', 'the search itself is slow', 'more code to keep correct (not measured)'],
-  ['06 Web Worker', 'heavy JavaScript work', 'cannot touch the page, copy time'],
-  ['later: server search', 'millions of items', 'network wait, order, errors'],
+/* ── Part 8: fix · helps when · costs · worst key (worst key = the board value from each recording) ── */
+export const FIX_TABLE: [string, string, string, string, number][] = [
+  ['slow page', '—', '—', '1.75 s', 1754],
+  ['01 top 50', 'people read only the first results', 'a ranking rule, a “see all” page', '66 ms', 66],
+  ['02 virtual list', 'people must browse a long list', 'more code, heights, Ctrl+F, screen readers, focus', '63 ms', 63],
+  ['03 debounce / throttle', 'people type fast', 'results later, still long tasks', '19 ms', 19],
+  ['04 useDeferredValue', 'the letter must show while a big list updates', 'React only, needs memo, older list for a moment, commit + layout still long', '433 ms', 433],
+  ['05 cheaper search', 'the search itself is slow', 'more code to keep correct', 'not measured', -1],
+  ['06 Web Worker', 'heavy JavaScript work', 'cannot touch the page, copy time', '1.60 s', 1596],
+  ['02 + 06', 'big list and heavy search', 'both costs', '17 ms', 17],
+  ['later: server search', 'millions of items', 'network wait, order, errors', '—', -1],
 ];
-export const FixTable: React.FC<{f: number; at: number; focus?: [number, number, number][]}> = ({f, at, focus = []}) => {
+export const FixTable: React.FC<{f: number; at: number; focus?: [number, number, number][]; col?: [number, number]}> = ({f, at, focus = [], col}) => {
   const o = up(f, at);
   if (o <= 0) return null;
-  const cols = [0, 420, 960];
+  const cols = [0, 330, 820, 1500], RH = 88;
+  const cg = col ? fw(f, col[0], col[1]) : 0;
   return (
-    <div style={{position: 'absolute', left: 90, top: 70, width: 1740, height: 880, opacity: o, ...glass(undefined), padding: '34px 44px'}}>
-      {['fix', 'helps when', 'costs'].map((h, i) => <Txt key={h} x={44 + cols[i]} y={30} text={h} size={30} color={SYS.dim} />)}
+    <div style={{position: 'absolute', left: 50, top: 40, width: 1820, height: 1000, opacity: o, ...glass(undefined), padding: '26px 34px'}}>
+      {['fix', 'helps when', 'costs', 'worst key'].map((h, i) => <Txt key={h} x={44 + cols[i]} y={26} text={h} size={30} color={i === 3 && cg > 0.05 ? '#ECFEFF' : SYS.dim} />)}
+      {cg > 0.02 ? <div style={{position: 'absolute', left: 24 + cols[3], top: 14, width: 290, height: 80 + FIX_TABLE.length * RH, borderRadius: 18, border: `3px solid rgba(125,211,252,${cg})`,
+        boxShadow: `0 0 30px rgba(56,189,248,${0.45 * cg})`}} /> : null}
       {FIX_TABLE.map((r, i) => {
-        const q = up(f, at + 8 + i * 6), fc = focus.reduce((m, [k, a, b]) => (k === i ? Math.max(m, fw(f, a, b)) : m), 0);
+        const q = up(f, at + 6 + i * 5), fc = focus.reduce((m, [k, a, b]) => (k === i ? Math.max(m, fw(f, a, b)) : m), 0);
+        const ms = r[4], vc = ms < 0 ? SYS.dim : ms <= 200 ? C.ok : ms <= 500 ? C.wait : C.slow;
         return q > 0 ? (
-          <div key={i} style={{position: 'absolute', left: 30, right: 30, top: 96 + i * 108, height: 94, borderRadius: 16, opacity: q, transform: `translateX(${(1 - q) * -20}px)`,
-            background: i === 6 ? 'rgba(129,140,248,0.08)' : i % 2 ? 'rgba(255,255,255,0.03)' : 'rgba(255,255,255,0.06)', boxShadow: ring(fc), border: i === 6 ? '2px dashed rgba(129,140,248,0.4)' : undefined}}>
-            {r.map((t, k) => <div key={k} style={{position: 'absolute', left: 14 + cols[k], top: 0, height: 94, width: k === 2 ? 740 : 520, display: 'flex', alignItems: 'center',
-              fontFamily: FONT, fontSize: k === 0 ? 32 : 28, fontWeight: k === 0 ? 800 : 600, color: k === 0 ? SYS.text : k === 1 ? C.ok : '#FDA4AF', lineHeight: 1.15}}>{t}</div>)}
+          <div key={i} style={{position: 'absolute', left: 26, right: 26, top: 84 + i * RH, height: RH - 10, borderRadius: 14, opacity: q, transform: `translateX(${(1 - q) * -20}px)`,
+            background: fc > 0.05 ? 'rgba(56,189,248,0.14)' : i === 8 ? 'rgba(129,140,248,0.08)' : i % 2 ? 'rgba(255,255,255,0.03)' : 'rgba(255,255,255,0.06)', boxShadow: ring(fc), border: i === 8 ? '2px dashed rgba(129,140,248,0.4)' : undefined}}>
+            {r.slice(0, 4).map((t, k) => <div key={k} style={{position: 'absolute', left: 16 + cols[k], top: 0, height: RH - 10, width: [310, 470, 660, 260][k], display: 'flex', alignItems: 'center',
+              fontFamily: k === 3 ? MONO : FONT, fontSize: k === 0 ? 29 : k === 3 ? 32 : 25, fontWeight: k === 0 || k === 3 ? 800 : 600, color: k === 0 ? SYS.text : k === 1 ? C.ok : k === 2 ? '#FDA4AF' : vc, lineHeight: 1.12}}>{t}</div>)}
           </div>
         ) : null;
       })}

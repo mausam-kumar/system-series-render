@@ -1,0 +1,80 @@
+{
+ "capturedAt": "2026-12-25T16:57:28.668Z",
+ "meta": {
+  "where": "local lab server (no CDN)",
+  "how": "Chrome over CDP",
+  "chrome": "Chrome/158.0.8127.110",
+  "protocol": "1.3",
+  "headless": true,
+  "flags": [
+   "--headless=new",
+   "--remote-debugging-port=9352",
+   "--no-first-run",
+   "--no-default-browser-check",
+   "--disable-extensions",
+   "--disable-background-networking",
+   "--disable-component-update"
+  ],
+  "gpu": {
+   "devices": [
+    "ANGLE (Apple, ANGLE Metal Renderer: Apple M4, Version 27.2.1 (Build 26B131))"
+   ],
+   "featureStatus": {
+    "2d_canvas": "enabled",
+    "direct_rendering_display_compositor": "disabled_off_ok",
+    "gpu_compositing": "enabled",
+    "multiple_raster_threads": "enabled_on",
+    "opengl": "enabled_on",
+    "rasterization": "enabled",
+    "skia_graphite": "enabled_on",
+    "trees_in_viz": "disabled_off",
+    "video_decode": "enabled",
+    "video_encode": "enabled",
+    "webgl": "enabled",
+    "webgpu": "enabled",
+    "webnn": "disabled_off"
+   }
+  },
+  "viewport": {
+   "width": 1280,
+   "height": 800,
+   "deviceScaleFactor": 2,
+   "mobile": false
+  },
+  "throttle": "none (nothing is timed)",
+  "build": "static files, no build step",
+  "cache": "every response Cache-Control: no-store; each run in a new browser context",
+  "input": "trusted CDP input: Input.dispatchMouseEvent, Input.dispatchKeyEvent (rawKeyDown + keyUp)",
+  "node": "v22.17.0",
+  "client": "this Mac (local lab)",
+  "startedAt": "2026-12-25T16:57:00.733Z"
+ },
+ "label": "Traced · local lab server (no CDN)",
+ "buttontype_off": {
+  "mode": {
+   "command": "curl -s -X POST localhost:8612/__lab/mode -d 'buttontype=off'",
+   "output": "{\"buttontype\":\"off\"}"
+  },
+  "typeAttribute": null,
+  "posts": [
+   {
+    "url": "/review",
+    "method": "POST",
+    "type": "Document",
+    "postData": "text="
+   }
+  ],
+  "serverLog": [
+   "POST /review 204 form body \"text=\""
+  ]
+ },
+ "buttontype_on": {
+  "mode": {
+   "command": "curl -s -X POST localhost:8612/__lab/mode -d 'buttontype=on'",
+   "output": "{\"buttontype\":\"on\"}"
+  },
+  "typeAttribute": "button",
+  "posts": [],
+  "serverLog": []
+ }
+}

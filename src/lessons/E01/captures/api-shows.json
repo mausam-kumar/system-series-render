@@ -1,0 +1,8 @@
+{
+ "capturedAt": "2026-12-23T17:59:08.577Z",
+ "where": "local lab server (no CDN)",
+ "tool": "curl 8.7.1",
+ "command": "curl -s 'localhost:8611/api/shows?day=today&lang=all'",
+ "output": "{\"day\":\"today\",\"shows\":[{\"id\":\"kites\",\"title\":\"Kites Over Kestrel Bay\",\"lang\":\"english\",\"poster\":\"/posters/kites.svg\",\"showtimes\":[\"18:30\",\"21:15\"]},{\"id\":\"lantern\",\"title\":\"The Lantern Cartographer\",\"lang\":\"hindi\",\"poster\":\"/posters/lantern.svg\",\"showtimes\":[\"18:30\",\"21:15\"]},{\"id\":\"orbit\",\"title\":\"Orbit of Glass\",\"lang\":\"english\",\"poster\":\"/posters/orbit.svg\",\"showtimes\":[\"18:30\",\"21:15\"]},{\"id\":\"relay\",\"title\":\"Monsoon Relay\",\"lang\":\"tamil\",\"poster\":\"/posters/relay.svg\",\"showtimes\":[\"18:30\",\"21:15\"]},{\"id\":\"rooms\",\"title\":\"Seven Quiet Rooms\",\"lang\":\"hindi\",\"poster\":\"/posters/rooms.svg\",\"showtimes\":[\"18:30\",\"21:15\"]},{\"id\":\"marble\",\"title\":\"The Marble Echo\",\"lang\":\"tamil\",\"poster\":\"/posters/marble.svg\",\"showtimes\":[\"18:30\",\"21:15\"]},{\"id\":\"northbound\",\"title\":\"Northbound Ninth\",\"lang\":\"english\",\"poster\":\"/posters/northbound.svg\",\"showtimes\":[\"18:30\",\"21:15\"]},{\"id\":\"tide\",\"title\":\"Paper Tide\",\"lang\":\"hindi\",\"poster\":\"/posters/tide.svg\",\"showtimes\":[\"18:30\",\"21:15\"]}]}",
+ "label": "Traced · local lab server (no CDN)"
+}

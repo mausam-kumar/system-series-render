@@ -1,0 +1,136 @@
+{
+ "capturedAt": "2026-12-23T17:58:57.688Z",
+ "meta": {
+  "where": "local lab server (no CDN)",
+  "how": "Chrome over CDP",
+  "chrome": "Chrome/158.0.8127.110",
+  "protocol": "1.3",
+  "headless": true,
+  "flags": [
+   "--headless=new",
+   "--remote-debugging-port=9351",
+   "--no-first-run",
+   "--no-default-browser-check",
+   "--disable-extensions",
+   "--disable-background-networking",
+   "--disable-component-update"
+  ],
+  "gpu": {
+   "devices": [
+    "ANGLE (Apple, ANGLE Metal Renderer: Apple M4, Version 27.2.1 (Build 26B131))"
+   ],
+   "featureStatus": {
+    "2d_canvas": "enabled",
+    "direct_rendering_display_compositor": "disabled_off_ok",
+    "gpu_compositing": "enabled",
+    "multiple_raster_threads": "enabled_on",
+    "opengl": "enabled_on",
+    "rasterization": "enabled",
+    "skia_graphite": "enabled_on",
+    "trees_in_viz": "disabled_off",
+    "video_decode": "enabled",
+    "video_encode": "enabled",
+    "webgl": "enabled",
+    "webgpu": "enabled",
+    "webnn": "disabled_off"
+   }
+  },
+  "viewport": {
+   "width": 390,
+   "height": 844,
+   "deviceScaleFactor": 3,
+   "mobile": true
+  },
+  "throttle": "none (nothing is timed)",
+  "cache": "every response Cache-Control: no-store; each run in a new browser context",
+  "asyncCallStackDepth": 32,
+  "node": "v22.17.0",
+  "client": "this Mac (local lab)",
+  "startedAt": "2026-12-23T17:58:44.439Z"
+ },
+ "label": "Traced · local lab server (no CDN)",
+ "loading": {
+  "mode": {
+   "command": "curl -s -X POST localhost:8611/__lab/mode -d 'shows=slow'",
+   "output": "{\"shows\":\"slow\",\"urlstate\":\"on\"}"
+  },
+  "pendingWhenShot": true,
+  "domState": "loading",
+  "screenshot": "state-loading.png",
+  "finally": {
+   "status": 200,
+   "bodyBytes": 984,
+   "shows": 8,
+   "domState": "ready",
+   "cards": 8
+  }
+ },
+ "empty": {
+  "mode": {
+   "command": "curl -s -X POST localhost:8611/__lab/mode -d 'shows=empty'",
+   "output": "{\"shows\":\"empty\",\"urlstate\":\"on\"}"
+  },
+  "request": {
+   "url": "/api/shows?day=today&lang=all",
+   "status": 200,
+   "bodyBytes": 26,
+   "shows": 0
+  },
+  "domState": "empty",
+  "cards": 0,
+  "screenshot": "state-empty.png"
+ },
+ "error": {
+  "mode": {
+   "command": "curl -s -X POST localhost:8611/__lab/mode -d 'shows=error'",
+   "output": "{\"shows\":\"error\",\"urlstate\":\"on\"}"
+  },
+  "request": {
+   "url": "/api/shows?day=today&lang=all",
+   "status": 500,
+   "bodyBytes": 32,
+   "shows": null
+  },
+  "domState": "error",
+  "cards": 0,
+  "screenshot": "state-error.png"
+ },
+ "retry": {
+  "mode": {
+   "command": "curl -s -X POST localhost:8611/__lab/mode -d 'shows=slow'",
+   "output": "{\"shows\":\"slow\",\"urlstate\":\"on\"}"
+  },
+  "whilePending": {
+   "pending": true,
+   "domState": "loading",
+   "screenshot": "state-retry-loading.png"
+  },
+  "newRequest": {
+   "url": "/api/shows?day=today&lang=all",
+   "status": 200,
+   "bodyBytes": 984,
+   "shows": 8,
+   "stack": [
+    "getShows @ api.js",
+    "loadShows @ components.js"
+   ],
+   "note": "loadShows is the function inside ShowList (components.js); the trace names loadShows, not ShowList"
+  },
+  "domState": "ready",
+  "cards": 8,
+  "cardsVisibleNote": "the screenshot shows only the cards above the fold; \"cards\" is the DOM count",
+  "screenshot": "state-ready.png",
+  "serverLog": [
+   "POST /__lab/mode 200 mode now shows=slow urlstate=on",
+   "GET /api/shows?day=today&lang=all 200 (lab mode slow, held 3000 ms)",
+   "GET /posters/kites.svg 200",
+   "GET /posters/lantern.svg 200",
+   "GET /posters/orbit.svg 200",
+   "GET /posters/relay.svg 200",
+   "GET /posters/rooms.svg 200",
+   "GET /posters/marble.svg 200",
+   "GET /posters/northbound.svg 200",
+   "GET /posters/tide.svg 200"
+  ]
+ }
+}

@@ -1,0 +1,30 @@
+{
+ "capturedAt": "2026-12-23T16:56:11.747Z",
+ "where": "local lab server (no CDN)",
+ "tool": "curl 8.7.1",
+ "full": {
+  "command": "curl -sI localhost:8601/bookshop.js",
+  "output": [
+   "HTTP/1.1 200 OK",
+   "Content-Type: text/javascript; charset=utf-8",
+   "Content-Length: 368568",
+   "ETag: \"K9fTuFL4-C5sQnu5\"",
+   "Cache-Control: no-cache",
+   "Date: Wed, 23 Dec 2026 16:56:11 GMT",
+   "Connection: keep-alive",
+   "Keep-Alive: timeout=5"
+  ]
+ },
+ "revalidate": {
+  "command": "curl -sI -H 'If-None-Match: \"K9fTuFL4-C5sQnu5\"' localhost:8601/bookshop.js",
+  "output": [
+   "HTTP/1.1 304 Not Modified",
+   "ETag: \"K9fTuFL4-C5sQnu5\"",
+   "Cache-Control: no-cache",
+   "Date: Wed, 23 Dec 2026 16:56:11 GMT",
+   "Connection: keep-alive",
+   "Keep-Alive: timeout=5"
+  ]
+ },
+ "etag": "\"K9fTuFL4-C5sQnu5\""
+}

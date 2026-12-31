@@ -1,0 +1,659 @@
+{
+ "lesson": "E04",
+ "series_line": "System series · Episode 4",
+ "title": "Why pages stutter: layout, paint and the event loop",
+ "points": [
+  "Why some changes cost more",
+  "How a loop can force layout",
+  "What the event loop runs, when"
+ ],
+ "scenes": [
+  {
+   "id": "S01",
+   "screens": [
+    "[LAYOUT title] Title card (kit TitleCard): \"System series · Episode 4\", the title \"Why pages stutter: layout, paint and the event loop\", then \"In this video you'll learn:\".",
+    "Point 1 appears with the first clause: \"Why some changes cost more\".",
+    "Point 2 appears: \"How a loop can force layout\".",
+    "Point 3 appears: \"What the event loop runs, when\".",
+    "The three points stay; the card holds to the end of the beat."
+   ],
+   "pause": [
+    false,
+    false,
+    false,
+    false,
+    false
+   ]
+  },
+  {
+   "id": "S02",
+   "screens": [
+    "[LAYOUT lab] [LABEL Traced · local lab server (no CDN) · headed Chrome] The card cross-fades into the real headed-Chrome screenshot `captures/sheet.png` (the phone column, body text ≥ 16 px): the lab's now-playing sheet, open. All tracks and artists are made up.",
+    "Focus band on the sheet's handle and title [ACT @0.6 focus band moves to the album art].",
+    "Two small kit tags appear beside the screenshot, one per sentence: \"top\", \"transform\" [ACT @0.6 the second tag]."
+   ],
+   "pause": [
+    false,
+    false,
+    false
+   ]
+  },
+  {
+   "id": "S02b",
+   "screens": [
+    "Focus band on the empty space below the controls (where lyrics would go).",
+    "[/LABEL] [LABEL Counted · local lab server · CPU 4× · median of 5 · headed Chrome] [SD13 NUMBER-PANEL] A two-row panel (≥ 56 px) right of the screenshot: \"top · 23\", \"transform · 0\", headed \"frames where the sheet didn't move (busy page)\" [DATA captures/frames.json#busy.top.median] [DATA captures/frames.json#busy.transform.median] [ACT @0.6 the transform row]. Under each row, the kit-drawn frame strip that S34 brings back: top's frozen stretches in yellow; transform's strip with thin ticks, one per new picture drawn (8–9 per busy stretch, not one per 16.7 ms) [DATA captures/frames.json#busy.top.drawFramesDuringLyricsTasks] [DATA captures/frames.json#busy.transform.drawFramesDuringLyricsTasks].",
+    "[PLANT PL-a] Focus on the two rows of the panel; nothing new appears."
+   ],
+   "pause": [
+    false,
+    false,
+    false
+   ]
+  },
+  {
+   "id": "S03",
+   "screens": [
+    "[LAYOUT diagram] [/LABEL] [SD4 MAIN-THREAD] [SHOW] The screenshot and panel cross-fade out; SD4 starts as a time axis with evenly spaced frame ticks only (schematic: constant spacing, no numbers on the axis).",
+    "[TERM frame] Focus on one tick; a small screen icon above it flashes once.",
+    "The gap between two ticks is marked \"≈ 16.7 ms\". [SOURCE] One-beat overlay, upper middle: \"rendering opportunities occur at a maximum of every 60th of a second (about 16.7ms)\" · \"HTML Standard · Event loops\".",
+    "[TERM frame budget] The gap between ticks fills with a light band labelled \"budget\" [ACT @0.6 the ticks move a little closer, then back]."
+   ],
+   "pause": [
+    false,
+    false,
+    false,
+    false
+   ]
+  },
+  {
+   "id": "S04",
+   "screens": [
+    "A single long lane appears under the ticks.",
+    "[TERM main thread] The lane's name \"main thread\" appears at its left end.",
+    "Inside each budget band, a small grey block at the end, \"browser\".",
+    "[WHY] One work block grows past its band; the next tick is skipped (drawn hollow) [ACT @0.6 the hollow tick pulses once].",
+    "[RULE] All blocks shrink back inside their bands."
+   ],
+   "pause": [
+    false,
+    false,
+    false,
+    false,
+    false
+   ]
+  },
+  {
+   "id": "S05",
+   "screens": [
+    "[SD5 RENDER-PATH] SD4 slides up and dims; SD5 comes back as Episode 3 left it.",
+    "SD5 trims to the per-frame stages; each box lights as it is named: JavaScript · Style · Layout · Paint · Composite [ACT @0.3 Style] [ACT @0.5 Layout] [ACT @0.7 Paint] [ACT @0.9 Composite].",
+    "Focus on Style.",
+    "[Q] All five boxes lit, no focus.",
+    "The only label: \"⏸ Pause and think\"; nothing new is revealed · hold 1.5s"
+   ],
+   "pause": [
+    false,
+    false,
+    false,
+    false,
+    true
+   ]
+  },
+  {
+   "id": "S06",
+   "screens": [
+    "[SHOW] Row 1 appears under SD5, tagged \"top, width\": Style, Layout, Paint, Composite lit (JavaScript greyed).",
+    "[TERM reflow] Focus on Layout in row 1.",
+    "Row 2, tagged \"colour, shadow\": Style, Paint, Composite lit; Layout greyed.",
+    "[TERM repaint] Focus on Paint in row 2.",
+    "Row 3, tagged \"transform, opacity\": Style and Composite lit; Layout and Paint greyed. Style stays lit in every row."
+   ],
+   "pause": [
+    false,
+    false,
+    false,
+    false,
+    false
+   ]
+  },
+  {
+   "id": "S07",
+   "screens": [
+    "[TERM compositor] Focus on Composite in row 3; a small stack of painted rectangles appears beside it.",
+    "[TERM layer] One rectangle of the stack lifts and slides sideways.",
+    "[SOURCE] One-beat overlay, right third: \"typically handled on a thread known as the compositor thread\" · \"web.dev · Why are some animations slow?\".",
+    "The overlay fades; the lifted rectangle slides back, drawn on its own small lane beside the main thread lane."
+   ],
+   "pause": [
+    false,
+    false,
+    false,
+    false
+   ]
+  },
+  {
+   "id": "S08",
+   "screens": [
+    "[WHY] Focus on Layout in row 1; three small boxes nudge each other.",
+    "Focus moves to Paint in row 2.",
+    "Focus moves to row 3. [SOURCE] One-beat overlay: \"only two properties … transforms and opacity\" · \"web.dev · Stick to compositor-only properties\".",
+    "[RULE] Row 3 stays lit; rows 1 and 2 dim."
+   ],
+   "pause": [
+    false,
+    false,
+    false,
+    false
+   ]
+  },
+  {
+   "id": "S09",
+   "screens": [
+    "[LAYOUT lab] [LABEL Traced · local lab server · CPU 4× · headed Chrome] [Q] SD5 cross-fades out; the lab layout shows a kit-drawn trace lane (SD4 style) for the quiet-page top run [DATA captures/frames.json#idle.top.layoutInWindow].",
+    "[SD4 MAIN-THREAD #2] [SHOW] [IGNORE] The trace lane fills from left to right with frame blocks; Layout and Paint blocks carry their words (palette colours, no purple) [ACT @0.6 focus on one frame's Layout block].",
+    "Layout and Paint blocks pulse once across the whole slide window [DATA captures/frames.json#idle.top.paintInWindow].",
+    "A second lane below, for the quiet-page transform run: no Layout blocks [DATA captures/frames.json#idle.transform.layoutInWindow].",
+    "[/LABEL] [LABEL Counted · local lab server · CPU 4× · median of 5 · headed Chrome] [SD13 NUMBER-PANEL #2] Panel: \"top · 0\", \"transform · 0\", headed \"frames where the sheet didn't move (quiet page)\" [DATA captures/frames.json#idle.top.median] [DATA captures/frames.json#idle.transform.median]."
+   ],
+   "pause": [
+    false,
+    false,
+    false,
+    false,
+    false
+   ]
+  },
+  {
+   "id": "S10",
+   "screens": [
+    "Focus on the two trace lanes [ACT @0.6 focus moves to the 0 · 0 panel] [DATA captures/frames.json#idle.top.layoutInWindow] [DATA captures/frames.json#idle.top.median].",
+    "A small \"CPU 4×\" tag pulses beside the label [DATA captures/frames.json#meta.cpuThrottle].",
+    "The panel stays; focus on its heading (the CPU 4× in the label).",
+    "Focus moves back to the two trace lanes."
+   ],
+   "pause": [
+    false,
+    false,
+    false,
+    false
+   ]
+  },
+  {
+   "id": "S10b",
+   "screens": [
+    "[PAYOFF PL-a] [WHY] Focus on the top lane's Layout and Paint blocks.",
+    "Focus moves to the transform lane [ACT @0.6 the transform lane's blocks pulse once].",
+    "[RULE] Both lanes visible, no focus.",
+    "[MISTAKE] The top lane's Layout blocks outline in red for one beat."
+   ],
+   "pause": [
+    false,
+    false,
+    false,
+    false
+   ]
+  },
+  {
+   "id": "S11",
+   "screens": [
+    "[LAYOUT diagram] [/LABEL] [OPTIONAL] SD5 returns with row 3 only; a small extra layer rectangle appears beside Composite with the words \"will-change: transform\".",
+    "[SOURCE] One-beat overlay: \"every layer you create requires memory and management\" · \"web.dev · Stick to compositor-only properties\" [ACT @0.6 two more rectangles appear, then fade]."
+   ],
+   "pause": [
+    false,
+    false
+   ]
+  },
+  {
+   "id": "S11b",
+   "screens": [
+    "[TRY ⌘⇧P · Ctrl+Shift+P] The try-it label appears; a small kit sketch of the Command Menu opening.",
+    "The sketch shows \"rendering\" typed, the \"Show Rendering\" item picked, then the Paint flashing checkbox ticked [ACT @0.4 Show Rendering] [ACT @0.75 the checkbox].",
+    "[SOURCE] One-beat overlay: \"Chrome flashes the screen green whenever repainting happens\" · \"Chrome DevTools · Rendering tab\".",
+    "[PLANT PL-b] The try-it label fades; SD5 dims."
+   ],
+   "pause": [
+    false,
+    false,
+    false,
+    false
+   ]
+  },
+  {
+   "id": "S12",
+   "screens": [
+    "[SD4 MAIN-THREAD #3] SD5 fades; a fresh SD4 lane, empty.",
+    "A small sketch of the sheet's \"Up next\" rows appears above the lane [DATA captures/thrash.json#bad.taskMsMedian].",
+    "[SHOW] One block on the lane with small amber ticks inside (style writes) (schematic, no times).",
+    "One Layout block appears after the block, before the next frame tick.",
+    "[WHY] Focus on the amber ticks.",
+    "[RULE] Focus moves to the single Layout block."
+   ],
+   "pause": [
+    false,
+    false,
+    false,
+    false,
+    false,
+    false
+   ]
+  },
+  {
+   "id": "S13",
+   "screens": [
+    "[LAYOUT code] [CODE lab/e04-nowplaying/site/queue.js#L5-L11] The panel is typed at about 14 characters a second; focus band on L5.",
+    "Focus band moves L7 → L8 → L9 [ACT @0.4 focus on L8] [ACT @0.75 focus on L9].",
+    "Focus band on L6 (the loop).",
+    "[Q] Focus band on L8 (the read).",
+    "The only label: \"⏸ Pause and think\"; nothing new is revealed · hold 1.5s"
+   ],
+   "pause": [
+    false,
+    false,
+    false,
+    false,
+    true
+   ]
+  },
+  {
+   "id": "S14",
+   "screens": [
+    "[SHOW] Focus band on L8; the comment \"read: forces layout now\" brightens.",
+    "[TERM forced layout] Focus stays on L8. [SOURCE] One-beat overlay: \"forced synchronous layout (or sometimes forced reflow)\" · \"web.dev · Avoid large, complex layouts and layout thrashing\".",
+    "Three small kit tags beside L8: \"getBoundingClientRect()\", \"scrollTop\", \"clientWidth\" [ACT @0.5 the second tag] [ACT @0.8 the third]. Focus stays on L8. [SOURCE] One-beat overlay: \"there are many properties to be aware of\" · \"web.dev · Avoid large, complex layouts and layout thrashing\" (the article links its list of layout-forcing reads; plan S20).",
+    "Focus band moves L9 → L7 → L8 [ACT @0.5 focus on L7] [ACT @0.8 focus on L8].",
+    "Focus band on L6 (the loop)."
+   ],
+   "pause": [
+    false,
+    false,
+    false,
+    false,
+    false
+   ]
+  },
+  {
+   "id": "S15",
+   "screens": [
+    "[LAYOUT lab] [LABEL Traced · local lab server · CPU 4× · headed Chrome] [SD4 MAIN-THREAD #4] The code panel cross-fades to a kit-drawn trace from `traces/thrash-bad-1.json.gz`.",
+    "One block holding a dense run of thin Layout blocks fills in [DATA captures/thrash.json#bad.layoutCount].",
+    "A count (≥ 56 px) \"300\" with the words \"forced layouts\" appears above the block [DATA captures/thrash.json#bad.layoutCountMedian].",
+    "A small callout from the first Layout block: \"queue.js line 8\" [DATA captures/thrash.json#bad.firstLayoutStack].",
+    "A small kit sketch of a Performance-panel insight row reading \"Forced reflow\" (documented pointer, not our capture). [SOURCE] One-beat overlay: \"Forced reflow\" · \"Chrome DevTools · Forced reflow insight\".",
+    "[TERM layout thrashing] The quote \"layout thrashing\" from the same Chrome DevTools source stays on screen."
+   ],
+   "pause": [
+    false,
+    false,
+    false,
+    false,
+    false,
+    false
+   ]
+  },
+  {
+   "id": "S15b",
+   "screens": [
+    "[WHY] Focus on two neighbouring Layout blocks [ACT @0.6 focus on the next two].",
+    "[RULE] The whole run of Layout blocks lit.",
+    "[MISTAKE] The run of Layout blocks outlines in red for one beat."
+   ],
+   "pause": [
+    false,
+    false,
+    false
+   ]
+  },
+  {
+   "id": "S16",
+   "screens": [
+    "[LAYOUT code] [/LABEL] [CODE lab/e04-nowplaying/site/queue.js#L13-L19] The panel is typed; focus band on L13.",
+    "Focus band on L14.",
+    "Focus band on L15 [ACT @0.6 focus band moves to L16–L18].",
+    "[Q] Focus band on L15 (the reads).",
+    "The only label: \"⏸ Pause and think\"; nothing new is revealed · hold 1.5s"
+   ],
+   "pause": [
+    false,
+    false,
+    false,
+    false,
+    true
+   ]
+  },
+  {
+   "id": "S17",
+   "screens": [
+    "[LAYOUT lab] [LABEL Traced · local lab server · CPU 4× · headed Chrome] [SD4 MAIN-THREAD #5] [SHOW] Kit-drawn from `traces/thrash-batched-1.json.gz`: one short block with 1 Layout block inside it, at the first read [DATA captures/thrash.json#batched.layoutCount].",
+    "[WHY] Focus on the one Layout block, then along the rest of the block (no more Layout) [ACT @0.6 focus moves along the block] [DATA captures/thrash.json#batched.firstLayoutStack].",
+    "[RULE] The single Layout block lit. [SOURCE] One-beat overlay: \"always batch your style reads and do them first\" · \"web.dev · Avoid layout thrashing\"."
+   ],
+   "pause": [
+    false,
+    false,
+    false
+   ]
+  },
+  {
+   "id": "S17b",
+   "screens": [
+    "[/LABEL] [LABEL Measured · local lab server · CPU 4× · median of 5 · headed Chrome] [SD13 NUMBER-PANEL #3] Panel: \"thrashing · 90 ms\", \"batched · 9 ms\" [DATA captures/thrash.json#bad.taskMsMedian] [DATA captures/thrash.json#batched.taskMsMedian].",
+    "Focus on both rows of the panel.",
+    "[PLANT PL-c] Focus off; the panel stays."
+   ],
+   "pause": [
+    false,
+    false,
+    false
+   ]
+  },
+  {
+   "id": "S18",
+   "screens": [
+    "[/LABEL] [LABEL Traced · local lab server (no CDN) · headed Chrome] The panel fades; `captures/sheet.png` returns in the lab layout, focus band on the Next track button.",
+    "Three small kit tags appear beside the button, one per item: \"click\", \"promise\", \"timer\" [ACT @0.4 \"promise\"] [ACT @0.7 \"timer\"].",
+    "[PLANT PL-d] Focus band on the Next track button."
+   ],
+   "pause": [
+    false,
+    false,
+    false
+   ]
+  },
+  {
+   "id": "S19",
+   "screens": [
+    "[LAYOUT diagram] [/LABEL] [SD8 QUEUE] [SHOW] The screenshot cross-fades out; SD8 (a queue) feeds a fresh SD4 lane [SD4 MAIN-THREAD #6]. An amber click dot enters the queue and waits while one block runs on the lane.",
+    "[TERM task] Focus on the running block; then on the waiting click.",
+    "A timer dot joins the queue. [SOURCE] One-beat overlay: a click and a timer each create a task · \"MDN · Using microtasks\".",
+    "The running block ends; the click dot moves onto the lane [ACT @0.7 the timer dot moves up the queue].",
+    "[TERM event loop] A loop arrow appears around queue and lane. [SOURCE] One-beat overlay: \"Set oldestTask to the first runnable task in taskQueue\" · \"HTML Standard · Event loops\"."
+   ],
+   "pause": [
+    false,
+    false,
+    false,
+    false,
+    false
+   ]
+  },
+  {
+   "id": "S19b",
+   "screens": [
+    "[WHY] One block grows long; the queue fills behind it.",
+    "[RULE] The long block shrinks; the queue drains one by one."
+   ],
+   "pause": [
+    false,
+    false
+   ]
+  },
+  {
+   "id": "S20",
+   "screens": [
+    "[LAYOUT code] [CODE lab/e04-nowplaying/site/order.js#L3-L8] The panel is typed; focus band on L3.",
+    "Focus band moves L4 → L5 → L6 → L7 [ACT @0.3 L5] [ACT @0.6 L6] [ACT @0.85 L7].",
+    "[Q] Focus band on the whole function.",
+    "The only label: \"⏸ Pause and think\"; nothing new is revealed · hold 1.5s"
+   ],
+   "pause": [
+    false,
+    false,
+    false,
+    true
+   ]
+  },
+  {
+   "id": "S21",
+   "screens": [
+    "[SHOW] Focus band on L4 and L7 together.",
+    "[TERM microtask] Focus band on L6.",
+    "Focus stays on L6 [ACT @0.6 focus band moves to L5].",
+    "Focus band on L5."
+   ],
+   "pause": [
+    false,
+    false,
+    false,
+    false
+   ]
+  },
+  {
+   "id": "S22",
+   "screens": [
+    "[LAYOUT diagram] [WHY] SD8 returns with a second, smaller queue labelled \"microtasks\" beside the task queue.",
+    "A task block ends; three microtask dots run one after another [ACT @0.6 a new microtask dot joins and runs]. [SOURCE] One-beat overlay: \"While the event loop's microtask queue is not empty\" · \"HTML Standard · Microtask checkpoint\".",
+    "A microtask dot adds another, again and again; the next frame tick stays grey (schematic). [SOURCE] One-beat overlay: \"a real risk of getting the event loop endlessly processing microtasks\" · \"MDN · Using microtasks\".",
+    "The timer dot sits in the task queue, behind the empty microtask queue."
+   ],
+   "pause": [
+    false,
+    false,
+    false,
+    false
+   ]
+  },
+  {
+   "id": "S23",
+   "screens": [
+    "[LAYOUT lab] [LABEL Traced · local lab server (no CDN) · headed Chrome] A kit-drawn console panel from `Runtime.consoleAPICalled`, lines appearing in order [DATA captures/order.json#demo1].",
+    "The four lines appear one per letter [ACT @0.25 D] [ACT @0.5 C] [ACT @0.75 B] [DATA captures/order.json#order1Agree].",
+    "[RULE] Focus on the C line, then the B line [ACT @0.6 focus on B].",
+    "Focus off; the console stays."
+   ],
+   "pause": [
+    false,
+    false,
+    false,
+    false
+   ]
+  },
+  {
+   "id": "S24",
+   "screens": [
+    "[LAYOUT code] [/LABEL] [CODE lab/e04-nowplaying/site/order.js#L9-L15] The panel is typed; focus band on L9.",
+    "Focus band moves L10 → L11 → L12 [ACT @0.35 L11] [ACT @0.7 L12].",
+    "Focus band on L13 [ACT @0.8 focus band moves to L14].",
+    "[Q] Focus band on L13.",
+    "The only label: \"⏸ Pause and think\"; nothing new is revealed · hold 1.5s"
+   ],
+   "pause": [
+    false,
+    false,
+    false,
+    false,
+    true
+   ]
+  },
+  {
+   "id": "S25",
+   "screens": [
+    "[SHOW] Focus band on L13, first on `log('4')`, then on `await null` [ACT @0.6 focus on `log('5')`]. [SOURCE] One-beat overlay: \"another microtask that continues the paused code gets scheduled\" · \"MDN · await\".",
+    "Focus band on L12 and L13 together.",
+    "Focus band on L11."
+   ],
+   "pause": [
+    false,
+    false,
+    false
+   ]
+  },
+  {
+   "id": "S26",
+   "screens": [
+    "[LABEL Traced · local lab server (no CDN) · headed Chrome] The code panel (L9–L15) moves up and dims; the kit-drawn console arrives under it, six lines appearing in order [DATA captures/order.json#demo2] [ACT @0.5 the 3, 5, 2 lines].",
+    "A small tag \"3 of 3 loads\" under the console; focus on the console [DATA captures/order.json#order2Agree].",
+    "[WHY] Focus on the lines 3 and 5.",
+    "[RULE] Focus on the 4 and 5 lines."
+   ],
+   "pause": [
+    false,
+    false,
+    false,
+    false
+   ]
+  },
+  {
+   "id": "S27",
+   "screens": [
+    "[LAYOUT diagram] [/LABEL] [Q] SD8 and a fresh SD4 lane [SD4 MAIN-THREAD #7]: task blocks with microtask dots after each.",
+    "[SHOW] A frame tick arrives; a frame block appears between two tasks.",
+    "SD5's five boxes flash once, small, above the frame block: JavaScript, Style, Layout and Paint lit, Composite greyed.",
+    "The frame block splits into three named parts, one per step: \"animation callbacks\", \"style and layout\", \"paint\" [ACT @0.35 \"style and layout\"] [ACT @0.7 \"paint\"]. [SOURCE] One-beat overlay: \"run the animation frame callbacks\" comes before \"Recalculate styles and update layout\" · \"HTML Standard · Update the rendering\".",
+    "[TERM request animation frame] Focus on \"animation callbacks\". [SOURCE] One-beat overlay: \"before the next repaint\" · \"MDN · requestAnimationFrame\".",
+    "Focus stays on the frame block."
+   ],
+   "pause": [
+    false,
+    false,
+    false,
+    false,
+    false,
+    false
+   ]
+  },
+  {
+   "id": "S28",
+   "screens": [
+    "A zero-delay timer dot joins the task queue, behind other tasks. [SOURCE] One-beat overlay: the delay is a minimum · \"MDN · setTimeout\".",
+    "[MISTAKE] The timer dot outlines red; the frame block runs before it.",
+    "[PAYOFF PL-c] [WHY] Focus on the gap between two task blocks, where the frame block sits.",
+    "[RULE] Focus on \"animation callbacks\"."
+   ],
+   "pause": [
+    false,
+    false,
+    false,
+    false
+   ]
+  },
+  {
+   "id": "S29",
+   "screens": [
+    "[SD4 MAIN-THREAD #8] SD8 dims; a fresh SD4 lane.",
+    "A small sheet sketch above the lane; one wide block starts on the lane.",
+    "[SHOW] The block's part beyond 50 ms turns red with hatching and the words \"over 50 ms\".",
+    "[TERM long task] [SOURCE] One-beat overlay: \"Any task that takes longer than 50 milliseconds is a long task.\" · \"web.dev · Optimize long tasks\"."
+   ],
+   "pause": [
+    false,
+    false,
+    false,
+    false
+   ]
+  },
+  {
+   "id": "S30",
+   "screens": [
+    "[LAYOUT lab] [LABEL Traced · local lab server · CPU 4× · headed Chrome] [SD4 MAIN-THREAD #9] Kit-drawn from `traces/tap-busy-sd4-traced.json.gz`: the lyrics task, red-hatched past 50 ms [DATA captures/longtask.json#busy.longtasks].",
+    "A small range tag \"152–170 ms · 5 runs\" above the block [DATA captures/longtask.json#busy.longtasks].",
+    "[WHY] Focus on the red-hatched part [ACT @0.6 focus widens to the whole block].",
+    "[RULE] Focus off; the block stays."
+   ],
+   "pause": [
+    false,
+    false,
+    false,
+    false
+   ]
+  },
+  {
+   "id": "S31",
+   "screens": [
+    "[LAYOUT diagram] [/LABEL] [SD4 MAIN-THREAD #10] A fresh SD4 lane with the red-hatched long block (schematic, no times); a small sheet sketch above.",
+    "[Q] An amber tap dot hovers above the queue; a \"?\" beside two small tags, \"top\" and \"transform\".",
+    "The only label: \"⏸ Pause and think\"; nothing new is revealed · hold 1.5s"
+   ],
+   "pause": [
+    false,
+    false,
+    true
+   ]
+  },
+  {
+   "id": "S32",
+   "screens": [
+    "[SHOW] The amber tap dot enters the queue during the red-hatched block and moves onto the lane only when the block ends.",
+    "[TERM input delay] A bracket from the dot's arrival to its start, labelled \"input delay\". [SOURCE] One-beat overlay: \"excessive main thread work that blocks the main thread during interactions, that will add to the input delay\" · \"web.dev · Optimize input delay\".",
+    "[PAYOFF PL-d] Focus on the long block, then on the waiting dot [ACT @0.6 focus on the dot]."
+   ],
+   "pause": [
+    false,
+    false,
+    false
+   ]
+  },
+  {
+   "id": "S33",
+   "screens": [
+    "[DATA captures/longtask.json#method] [LAYOUT lab] [LABEL Measured · local lab server · CPU 4× · median of 5 · headed Chrome] [SD13 NUMBER-PANEL #4] Panel: \"busy page · 101 ms\", \"quiet page · under 1 ms\", headed \"input delay\" [DATA captures/longtask.json#busy.inputDelayMedian] [DATA captures/longtask.json#idle.inputDelayMedian].",
+    "Focus on the busy row [DATA captures/longtask.json#busy.processingStartAfterTaskEndMs].",
+    "Focus moves to the quiet row [ACT @0.6 focus on both rows].",
+    "A small tag \"0 requests\" under the panel (each run's requestsAfterTap is 0) [DATA captures/longtask.json#runs]."
+   ],
+   "pause": [
+    false,
+    false,
+    false,
+    false
+   ]
+  },
+  {
+   "id": "S34",
+   "screens": [
+    "[/LABEL] [LABEL Counted · local lab server · CPU 4× · median of 5 · headed Chrome] [SD13 NUMBER-PANEL #5] The input-delay panel dims (kept for reference; its label gives way, so one condition label is on screen); the hook's panel returns: \"top · 23\", \"transform · 0\" [DATA captures/frames.json#busy.top.median] [DATA captures/frames.json#busy.top.chromeReporterDropped].",
+    "Beside the top row, a kit-drawn strip of frame boxes, the frozen stretch in yellow [DATA captures/frames.json#busy.top.drawFramesDuringLyricsTasks].",
+    "Beside the transform row, the same strip with one long box over the busy stretch (not drawn as a freeze) [ACT @0.6 the long box outlines].",
+    "Inside the long box, thin ticks appear, one per new picture drawn (8–9 per stretch; the first refresh of each stretch has none) [DATA captures/frames.json#busy.transform.drawFramesDuringLyricsTasks]."
+   ],
+   "pause": [
+    false,
+    false,
+    false,
+    false
+   ]
+  },
+  {
+   "id": "S35",
+   "screens": [
+    "[SOURCE] One-beat overlay: \"typically handled on a thread known as the compositor thread\" · \"web.dev · Why are some animations slow?\" [DATA captures/frames.json#busy.top.compositeFailedProps].",
+    "[PAYOFF PL-b] [WHY] Focus on the input-delay row, then the top row, then the transform row [ACT @0.4 top row] [ACT @0.75 transform row].",
+    "[RULE] Focus on the whole panel.",
+    "[MISTAKE] The \"0 requests\" tag outlines red for one beat."
+   ],
+   "pause": [
+    false,
+    false,
+    false,
+    false
+   ]
+  },
+  {
+   "id": "S36",
+   "screens": [
+    "[/LABEL] [SHOW] [RULE] The panel fades. Three short lines (≥ 34 px) appear one per clause, each with a thumbnail: SD5 row 1, the S15 run of Layout blocks, the S30 red block [ACT @0.4 the second line] [ACT @0.75 the third line].",
+    "The three lines shrink to the top; the lyrics block from S30 returns on its own (kit-drawn)."
+   ],
+   "pause": [
+    false,
+    false
+   ]
+  },
+  {
+   "id": "S37",
+   "screens": [
+    "[RECAP ← S10b] [RECAP ← S34] Focus on the transform row of a small reprise of the hook panel.",
+    "[RECAP ← S15] [RECAP ← S17] A small reprise of the two loop traces.",
+    "[RECAP ← S22] [RECAP ← S28] [RECAP ← S33] A small reprise of SD8 and the long block [ACT @0.6 the tap dot waits, then runs].",
+    "Focus off; the frame stays to the end."
+   ],
+   "pause": [
+    false,
+    false,
+    false,
+    false
+   ]
+  }
+ ]
+}

@@ -1,0 +1,163 @@
+{
+ "capturedAt": "2026-12-23T16:56:30.939Z",
+ "meta": {
+  "where": "local lab server (no CDN)",
+  "how": "Chrome over CDP",
+  "chrome": "Chrome/158.0.8127.110",
+  "headless": true,
+  "gpu": {
+   "devices": [
+    "ANGLE (Apple, ANGLE Metal Renderer: Apple M4, Version 27.2.1 (Build 26B131))"
+   ],
+   "featureStatus": {
+    "2d_canvas": "enabled",
+    "direct_rendering_display_compositor": "disabled_off_ok",
+    "gpu_compositing": "enabled",
+    "multiple_raster_threads": "enabled_on",
+    "opengl": "enabled_on",
+    "rasterization": "enabled",
+    "skia_graphite": "enabled_on",
+    "trees_in_viz": "disabled_off",
+    "video_decode": "enabled",
+    "video_encode": "enabled",
+    "webgl": "enabled",
+    "webgpu": "enabled",
+    "webnn": "disabled_off"
+   }
+  },
+  "throttle": {
+   "profile": "T1",
+   "latencyMs": 150,
+   "downMbps": 1.6,
+   "upMbps": 0.75,
+   "cpu": 4,
+   "cdp": {
+    "offline": false,
+    "latency": 150,
+    "downloadThroughput": 200000,
+    "uploadThroughput": 93750
+   }
+  },
+  "runs": 5,
+  "file": "/bookshop.js",
+  "fileBytes": 368568,
+  "build": "static file (no build step)",
+  "node": "v22.17.0",
+  "measure": "Network.requestWillBeSent → Network.loadingFinished timestamps of /bookshop.js; full = cache cleared first; revalidate = the next load with the copy cached"
+ },
+ "full": {
+  "runs": [
+   {
+    "run": 1,
+    "status": 200,
+    "ifNoneMatchSent": false,
+    "transferredBytes": 368792,
+    "ms": 1999.6,
+    "protocol": "http/1.1"
+   },
+   {
+    "run": 2,
+    "status": 200,
+    "ifNoneMatchSent": false,
+    "transferredBytes": 368792,
+    "ms": 1996.9,
+    "protocol": "http/1.1"
+   },
+   {
+    "run": 3,
+    "status": 200,
+    "ifNoneMatchSent": false,
+    "transferredBytes": 368792,
+    "ms": 2007.8,
+    "protocol": "http/1.1"
+   },
+   {
+    "run": 4,
+    "status": 200,
+    "ifNoneMatchSent": false,
+    "transferredBytes": 368792,
+    "ms": 1998.8,
+    "protocol": "http/1.1"
+   },
+   {
+    "run": 5,
+    "status": 200,
+    "ifNoneMatchSent": false,
+    "transferredBytes": 368792,
+    "ms": 2005.4,
+    "protocol": "http/1.1"
+   }
+  ],
+  "medianMs": 1999.6,
+  "medianBytes": 368792
+ },
+ "revalidate": {
+  "runs": [
+   {
+    "run": 1,
+    "status": 304,
+    "ifNoneMatchSent": true,
+    "transferredBytes": 164,
+    "ms": 167,
+    "protocol": "http/1.1"
+   },
+   {
+    "run": 2,
+    "status": 304,
+    "ifNoneMatchSent": true,
+    "transferredBytes": 164,
+    "ms": 165.4,
+    "protocol": "http/1.1"
+   },
+   {
+    "run": 3,
+    "status": 304,
+    "ifNoneMatchSent": true,
+    "transferredBytes": 164,
+    "ms": 165.8,
+    "protocol": "http/1.1"
+   },
+   {
+    "run": 4,
+    "status": 304,
+    "ifNoneMatchSent": true,
+    "transferredBytes": 164,
+    "ms": 165.6,
+    "protocol": "http/1.1"
+   },
+   {
+    "run": 5,
+    "status": 304,
+    "ifNoneMatchSent": true,
+    "transferredBytes": 164,
+    "ms": 159.5,
+    "protocol": "http/1.1"
+   }
+  ],
+  "medianMs": 165.6,
+  "medianBytes": 164
+ },
+ "printed": [
+  "T1: 150 ms, 1.6/0.75 Mbps, CPU 4× · 5 runs each · Chrome/158.0.8127.110",
+  "run 1   200  2000 ms  368792 B   304  167 ms  164 B",
+  "run 2   200  1997 ms  368792 B   304  165 ms  164 B",
+  "run 3   200  2008 ms  368792 B   304  166 ms  164 B",
+  "run 4   200  1999 ms  368792 B   304  166 ms  164 B",
+  "run 5   200  2005 ms  368792 B   304  160 ms  164 B",
+  "median  200  2000 ms  368792 B   304  166 ms  164 B"
+ ],
+ "serverLog": [
+  "HEAD /bookshop.js 200",
+  "HEAD /bookshop.js 304 (If-None-Match sent)",
+  "GET /bookshop.js 200",
+  "GET /bookshop.js 304 (If-None-Match sent)",
+  "GET /bookshop.js 200",
+  "GET /bookshop.js 304 (If-None-Match sent)",
+  "GET /bookshop.js 200",
+  "GET /bookshop.js 304 (If-None-Match sent)",
+  "GET /bookshop.js 200",
+  "GET /bookshop.js 304 (If-None-Match sent)",
+  "GET /bookshop.js 200",
+  "GET /bookshop.js 304 (If-None-Match sent)"
+ ]
+}
