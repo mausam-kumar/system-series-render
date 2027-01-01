@@ -61,7 +61,8 @@ const VS = {
   name: R(1113, 646, 517, 30), price: R(283, 676, 217, 30), button: R(252, 706, 313, 30), reviews: R(1520, 706, 219, 30), product: R(127, 320, 454, 30), root: R(127, 586, 1700, 160), json: R(127, 320, 1770, 380),
 };
 const CE = {createRoot: R(490, 341, 1030, 43), renderToString: R(520, 256, 965, 43), ifProduct: R(490, 384, 1290, 42), getProduct: R(490, 426, 1075, 42), fetchApi: R(490, 129, 1360, 85)};
-const CS = {getProduct: R(110, 315, 1760, 42), waits: R(110, 44, 520, 166), render: R(110, 655, 735, 43), data: R(110, 698, 1545, 42), send: R(110, 741, 1020, 42), checked1: R(1478, 400, 385, 41), checked2: R(215, 442, 470, 42)};
+const CS = {getProduct: R(124, 315, 1746, 42), waits: R(124, 44, 506, 166), render: R(124, 655, 721, 43), data: R(124, 698, 1531, 42), send: R(124, 741, 1006, 42), // x from the code column, not the gutter
+  checked1: R(1478, 400, 385, 41), checked2: R(215, 442, 470, 42)};
 const CC = {ready: R(110, 196, 768, 42), effect: R(110, 239, 1530, 42), disabled: R(110, 324, 1430, 84), form: R(110, 504, 1016, 42), prevent: R(110, 291, 420, 42)};
 const NET = { // dt-network-csr
   throttle: R(491, 42, 222, 36), cache: R(365, 49, 119, 23),
@@ -128,11 +129,14 @@ const SCENES: SceneDef[] = [
     const t = (n: number) => b('S03', n), c = 'dt-lcp-peek-csr';
     const dsegs = track([[from - 14, M(c, 'cpu4x') - 0.6], [t(0) + 30, M(c, 'cpu4x') + 0.3], [t(1) + 10, M(c, 'network') - 0.4, 'cut'], [t(1) + 50, M(c, 'network') + 0.5]], t(2) + 20);
     const fin = (clip: string): Seg[] => [hd(t(2) - 14, to + 20, lastT(clip) + 0.5)];
+    // zoom 2 on x 0–960, window cropped to clip y 0–204: the CPU and Network rows only (the Live-metrics cards stay out)
+    const r3: Ring[] = [{r: R(0, 87, 470, 36), a: t(0) + 24, label: 'CPU: 4× slowdown'}, {r: R(0, 129, 470, 36), a: t(1) + 56, label: 'Network: Lighthouse mobile'}];
     return (
       <>
         <div style={{position: 'absolute', inset: 0, opacity: 1 - up(f, t(2), 14)}}>
-          <Clip f={f} lesson={ID} clip={c} segs={dsegs} x={160} y={40} w={1600} title="Chrome DevTools · Performance · capture settings" kind="devtools"
-            zoom={[[0, 2.1, 520, 120]]} rings={[{r: R(58, 87, 560, 36), a: t(0) + 24, label: 'CPU: 4× slowdown', side: 'below', size: 40}, {r: R(91, 129, 530, 36), a: t(1) + 30, label: 'Network: Lighthouse mobile', side: 'below', size: 40, dy: 60}]} />
+          <Clip f={f} lesson={ID} clip={c} segs={dsegs} x={40} y={200} w={1840} wh={391} title="Chrome DevTools · Performance · capture settings" kind="devtools"
+            zoom={[[0, 2, 480, 100]]} rings={bare(r3)} />
+          <Notes f={f} rings={r3} x={40} y={680} w={1840} size={44} />
           <Pill f={f} in={t(1) + 60} x={960} y={930} cx text="Lighthouse mobile = 150 ms latency · 1.6 Mbit/s" color={C.timer} size={34} strong />
         </div>
         <div style={{position: 'absolute', inset: 0, opacity: up(f, t(2), 14) * (1 - 0.75 * up(f, t(3), 14))}}>
@@ -185,11 +189,12 @@ const SCENES: SceneDef[] = [
       {r: VS.price, a: t(0) + 50, b: t(1) + 10, label: 'price', size: 34},
       {r: VS.button, a: t(0) + 90, b: t(1) + 10, label: 'button', size: 34},
       {r: VS.reviews, a: t(0) + 130, b: t(1) + 10, label: '40 reviews', size: 34},
+      {r: R(60, 736, 112, 30), a: t(0) + 130, b: t(1) + 10, size: 34}, // "reviews" wraps to the next line
       {r: VS.product, a: t(1) + 130, label: 'the same product again, as JSON', size: 34},
     ];
     return (
       <>
-        <Clip f={f} lesson={ID} clip={c} segs={segs} x={60} y={30} w={1800} wh={800} title="page B · view-source:localhost:8614/ssr" zoom={[[0, 1.25, 960, 650], [t(1) + 20, 1.25, 960, 480]]} rings={bare(r6)} />
+        <Clip f={f} lesson={ID} clip={c} segs={segs} x={60} y={30} w={1800} wh={800} title="page B · view-source:localhost:8614/ssr" zoom={[[0, 1.25, 960, 650], [t(0) + 104, 1, 960, 650], [t(1) + 20, 1.25, 960, 480]]} rings={bare(r6)} />
         <Notes f={f} rings={r6} x={60} y={852} w={1800} size={32} />
         <Pill f={f} in={t(0) + 20} x={960} y={930} cx text="page B's HTML: the product is already inside" color={G.ssr} size={34} strong />
       </>
@@ -197,7 +202,7 @@ const SCENES: SceneDef[] = [
   }},
   {ids: ['S07'], draw: ({f, b, from, to}) => {
     const t = (n: number) => b('S07', n), c = 'code-entries';
-    const segs = track([[from - 14, 2.3], [t(0) + 50, 3.1], [t(0) + 120, 5.4], [t(1) + 40, 9.6], [t(3) + 20, 14.5, 'cut'], [t(3) + 110, 18.9], [t(5) + 10, 23.9, 'cut'], [t(5) + 90, 28.2], [t(5) + 170, 32.3],
+    const segs = track([[from - 14, M(c, 'fileClicked-entry-client.jsx') - 0.5], [t(0) + 20, M(c, 'fileClicked-entry-client.jsx') - 0.2], [t(0) + 60, 5.5], [t(1) + 40, 9.6], [t(3) + 20, 14.5, 'cut'], [t(3) + 110, 18.9], [t(5) + 10, 23.9, 'cut'], [t(5) + 90, 28.2], [t(5) + 170, 32.3],
       [t(6) + 10, 37.7, 'cut'], [t(6) + 110, 46.9, 'cut']], to + 20);
     const rs: Ring[] = [
       {r: CE.createRoot, a: t(1) + 40, b: t(3) + 15, label: 'createRoot → React builds the page in the browser', size: 30},
@@ -239,7 +244,7 @@ const SCENES: SceneDef[] = [
           rings={[
             {r: NET.throttle, a: t(0) + 30, b: t(0) + 120, label: 'Lighthouse mobile', side: 'below', size: 30},
             {r: NET.cache, a: t(0) + 60, b: t(0) + 120, label: 'Disable cache', side: 'below', size: 30, dy: 60},
-            {r: NET.html, a: t(1) + 10, b: t(2), label: 'csr (the HTML) · 162 ms', side: 'below', size: 30, dy: 160},
+            {r: NET.html, a: t(1) + 10, b: t(2), size: 30},
             {r: NET.reactSize, a: t(2) + 20, b: t(5), label: 'React 69.2 kB', side: 'left', size: 30},
             {r: NET.restSize, a: t(2) + 110, b: t(5), label: 'rest-of-app 472 kB', side: 'left', size: 30},
             {r: NET.restTime, a: t(5) + 20, b: t(7), size: 30},
@@ -247,6 +252,7 @@ const SCENES: SceneDef[] = [
             {r: NET.product, a: t(5) + 180, b: t(7), label: 'product (API call)', side: 'right', size: 28, dx: -300, dy: 50},
             {r: NET.shoe, a: t(8), label: 'shoe.jpg: last', side: 'right', size: 30, dx: -300, dy: 50, color: C.bad},
           ]} />
+        <Notes f={f} rings={[{a: t(1) + 10, b: t(2), label: 'csr (the HTML) · 162 ms'}]} x={40} y={650} w={1840} size={32} />
         <Card f={f} in={t(3)} out={t(4)} x={330} y={660} w={1260} color={C.timer} title="rest-of-app.js: made-up stand-in" size={34}>
           <div style={{fontFamily: FONT, fontSize: 34, fontWeight: 700, color: SYS.text}}>router · state library · analytics …</div>
         </Card>
@@ -266,7 +272,7 @@ const SCENES: SceneDef[] = [
   {ids: ['S09'], draw: ({f, b, from, to}) => {
     const t = (n: number) => b('S09', n), c = 'dt-perf-csr', m = (k: string) => M(c, k);
     const anchors: Anchor[] = [
-      [from - 14, m('recordReload') - 0.4], [t(0) + 24, m('recordReload') + 0.2], [t(0) + 110, m('loaded'), 'fit'], [t(0) + 130, m('winLoad') + 0.2, 'cut'],
+      [from - 14, m('recordReload') + 0.32], [t(0) + 24, m('recordReload') + 0.4], [t(0) + 110, m('loaded'), 'fit'], [t(0) + 130, m('winLoad') + 0.2, 'cut'],
       [t(1) + 30, m('hoverFCP') + 0.3], [t(2) + 10, m('strip-3000') + 0.4, 'cut'], [t(2) + 110, m('strip-3300') + 0.4, 'cut'], [t(3), m('hoverFCP') + 0.3, 'cut'],
       [t(4) + 8, m('hoverLCP') + 0.2, 'cut'], [t(4) + 150, m('strip-4000') + 0.3, 'cut'], [t(5), m('hoverLCP') + 0.2, 'cut'],
       [t(7), m('emptyStretch') + 0.3, 'cut'], [t(8), m('hoverEvaluate') + 0.4, 'cut'],
@@ -342,7 +348,6 @@ const SCENES: SceneDef[] = [
         <Card f={f} in={t(2) + 160} x={RC} y={280} w={420} color={C.timer} title="300 ms" size={44}>
           <div style={{fontFamily: FONT, fontSize: 28, fontWeight: 700, color: SYS.text, lineHeight: 1.25}}>same "database" wait as page A's API call</div>
         </Card>
-        <Chips f={f} x={RC} y={560} items={[['data', t(2) + 50, C.timer]]} size={30} />
         <Chips f={f} x={RC} y={640} items={[['render(data) → HTML', t(3) + 20, G.ssr]]} size={30} />
         <Chips f={f} x={RC} y={720} items={[['+ window.__PRODUCT__', t(3) + 130, G.ssr]]} size={30} />
         <Chips f={f} x={RC} y={800} items={[['→ send one file', t(4) + 20, G.vis]]} size={30} />
@@ -380,9 +385,10 @@ const SCENES: SceneDef[] = [
   }},
   {ids: ['S13'], draw: ({f, b, from, to}) => {
     const t = (n: number) => b('S13', n), c = 'dt-perf-ssr', m = (k: string) => M(c, k);
-    const segs = track([[from - 14, m('winLoad') + 0.2], [t(1) + 30, m('hoverFCP') + 0.3], [t(1) + 170, m('strip-700') + 0.3, 'cut'], [t(2) + 8, m('hoverLCP') + 0.2, 'cut']], to + 20);
-    const zoom: Zoom[] = [[0, 1, 960, 480], [t(1) + 20, 1.55, 1000, 600], [t(1) + 166, 1.25, 650, 420], [t(2) + 4, 1.55, 760, 600]];
-    const swap = t(2) + 130;
+    // b2: the Network waterfall first (photo next to the JS), then back to Performance for "LCP just after one second" (last ≈ 3.3 s)
+    const swap = t(2), back = to - 100;
+    const segs = track([[from - 14, m('winLoad') + 0.2], [t(1) + 30, m('hoverFCP') + 0.3], [t(1) + 170, m('strip-700') + 0.3, 'cut'], [back - 14, m('hoverLCP') + 0.2, 'cut']], to + 20);
+    const zoom: Zoom[] = [[0, 1, 960, 480], [t(1) + 20, 1.55, 1000, 600], [t(1) + 166, 1.25, 650, 420], [back - 30, 1.55, 760, 600]];
     const lbl = (toS: (x: number, y: number) => [number, number]) => {
       const o = vis(f, t(1) + 180, t(2));
       if (o <= 0) return null;
@@ -391,12 +397,13 @@ const SCENES: SceneDef[] = [
     };
     return (
       <>
-        <Clip f={f} lesson={ID} clip={c} segs={segs} {...DEV} wh={760} title="page B · DevTools · Performance" kind="devtools" zoom={zoom} masks={PERF_MASKS} o={1 - up(f, swap, 12)} over={lbl}
-          rings={[{r: PS.fcp, a: t(1) + 34, b: t(1) + 166, label: 'FCP 539 ms', side: 'above', size: 36}, {r: PS.lcp, a: t(2) + 12, label: 'LCP 1.11 s', side: 'above', size: 36}]} />
-        <Still f={f} clip="dt-network-ssr" t={M('dt-network-ssr', 'row-shoe') + 0.4} from={swap} to={to} {...DEV} wh={600} title="page B · DevTools · Network" o={up(f, swap, 12)} zoom={[[0, 1, 960, 380]]}
-          rings={[{r: NSSR.shoeBar, a: swap + 16, label: 'shoe.jpg starts at 0.32 s', side: 'below', size: 32, dy: 40}, {r: NSSR.js, a: swap + 60, label: 'the JavaScript files, at the same time', side: 'above', size: 30, dx: 200}]} />
+        <Clip f={f} lesson={ID} clip={c} segs={segs} {...DEV} wh={760} title="page B · DevTools · Performance" kind="devtools" zoom={zoom} masks={PERF_MASKS} o={1 - vis(f, swap, back)} over={lbl}
+          rings={[{r: PS.fcp, a: t(1) + 34, b: t(1) + 166, label: 'FCP 539 ms', side: 'above', size: 36}, {r: PS.lcp, a: back + 10, label: 'LCP 1.11 s', side: 'above', size: 36}]} />
+        <Still f={f} clip="dt-network-ssr" t={M('dt-network-ssr', 'row-shoe') + 0.4} from={swap} to={back} {...DEV} wh={600} title="page B · DevTools · Network" o={vis(f, swap, back)} zoom={[[0, 1, 960, 380]]}
+          rings={[{r: NSSR.shoeBar, a: swap + 20, b: back, label: 'shoe.jpg starts at 0.32 s', side: 'below', size: 32, dy: 40}, {r: NSSR.js, a: swap + 90, b: back, label: 'the JavaScript files, at the same time', side: 'above', size: 30, dx: 200}]} />
         <Pill f={f} in={t(1) + 60} out={t(2)} x={960} y={850} cx text="before any of our JavaScript runs" color={G.vis} size={34} strong />
-        <Pill f={f} in={t(2) + 20} x={960} y={850} cx text="the photo tag is in the first HTML" color={G.vis} size={34} strong />
+        <Pill f={f} in={t(2) + 20} out={back} x={960} y={850} cx text="the photo tag is in the first HTML" color={G.vis} size={34} strong />
+        <Pill f={f} in={back + 20} x={960} y={850} cx text="LCP: the photo, just after 1 s" color={G.vis} size={34} strong />
       </>
     );
   }},
@@ -412,7 +419,7 @@ const SCENES: SceneDef[] = [
             {cells: ['LCP', '3.9 s', '1.1–1.3 s'], at: t(0) + 90, colors: [undefined, undefined, C.ok], focus: [t(1) + 130, t(2)]},
           ]} />
         <Pill f={f} in={t(0) + 100} x={960} y={440} cx text="same page · CPU 4× · 150 ms · 1.6 Mbit/s · median of 5 · two test runs" color={C.dim} size={26} />
-        <Chips f={f} x={960} y={520} cx out={t(2)} items={[['SSR: first byte +0.15 s', t(1) + 20, C.bad], ['SSR: product ≈ 2.7 s sooner', t(1) + 140, C.ok]]} size={34} />
+        <Chips f={f} x={960} y={520} cx out={t(2)} items={[['SSR: first byte +0.15 s', t(1) + 20, C.bad], ['SSR: product ≈ 2.8 s sooner', t(1) + 140, C.ok]]} size={34} />
         <Still f={f} clip="dt-perf-ssr" t={M('dt-perf-ssr', 'hoverProductReady') + 0.4} from={t(2)} to={to} x={310} y={540} w={1300} wh={340} title="page B · Performance · Timings" zoom={zoom} masks={PERF_MASKS}
           o={up(f, t(2), 12)} rings={[{r: PS.ready, a: t(2) + 30, label: 'product-ready 3.58 s', side: 'left', size: 36}]} />
       </>
@@ -422,22 +429,23 @@ const SCENES: SceneDef[] = [
   {ids: ['S15'], draw: ({f, b, from, to}) => {
     const t = (n: number) => b('S15', n), c = 'dead-clicks', clicks = clicksOf(c);
     const c29 = M(c, 'click29'), fs = t(1) + 38 - Math.round((M(c, 'click') - 1.0) * 30), fz = fs + Math.round((c29 - 1.0) * 30);
-    const segs: Seg[] = [hd(from - 14, fs, 1.0), {from: fs, to: fz, t0: 1.0, t1: c29}, hd(fz, t(3) + 8, c29), rt(t(3) + 8, c29, 5.4), hd(t(3) + 8 + Math.round((5.4 - c29) * 30), to + 20, 5.4)];
+    const segs: Seg[] = [hd(from - 14, fs, 1.0), {from: fs, to: fz, t0: 1.0, t1: c29}, hd(fz, to + 20, c29)]; // frozen at click 29 (cart empty) through the question; the working click plays in S16 b5
     return (
       <>
         <Clip f={f} lesson={ID} clip={c} segs={segs} x={40} y={40} w={1400} title="page B" badge="real time" zoom={[[0, 1.2, 960, 470]]} over={clickChip(f, segs, clicks, BTN)} />
-        <ClickCounter f={f} in={t(0) + 20} segs={segs} clicks={clicks} cartAt={M(c, 'in-cart-shown')} x={RC + 40} y={60} hiIgnored={[t(2), t(3)]} />
+        <ClickCounter f={f} in={t(0) + 20} segs={segs} clicks={clicks} cartAt={M(c, 'in-cart-shown')} x={RC + 40} y={60} hiIgnored={[t(2), to + 20]} />
         <LoadTimer f={f} in={t(0) + 20} segs={segs} nav={M(c, 'nav')} end={M(c, 'in-cart-shown')} stages={[st(c, 'button-shown', 'button on screen', G.vis), st(c, 'in-cart-shown', 'In cart: 1', C.ok)]} x={RC + 40} y={340} w={380} name="SINCE PAGE START" color={G.ssr} stack />
         <Pill f={f} in={t(1) + 10} out={t(2)} x={740} y={905} cx text="a test clicks every 100 ms" color={C.dim} size={32} />
-        <Pill f={f} in={t(2)} out={t(3)} x={740} y={905} cx text="29 clicks ignored · 3.4 s" color={C.bad} size={38} strong />
-        <Pill f={f} in={t(3) + 20} x={740} y={905} cx text="button ready ≈ 3.5 s" color={C.ok} size={38} strong />
+        <Pill f={f} in={t(2)} x={740} y={905} cx text="29 clicks ignored · 3.4 s" color={C.bad} size={38} strong />
       </>
     );
   }},
   {ids: ['S16'], draw: ({f, b, from, to}) => {
     const t = (n: number) => b('S16', n);
     const hs = track([[t(2) - 14, 6.4], [t(2) + 70, 8.9]], to + 20);
-    const sA = t(1), sB = t(2), sD = t(5);
+    const sA = t(1), sB = t(2), sD = t(5), sE = sD + 120;
+    const dc = 'dead-clicks', c29 = M(dc, 'click29'), dclicks = clicksOf(dc);
+    const dsegs: Seg[] = [hd(sD - 14, sD + 12, c29), rt(sD + 12, c29, 5.4), hd(sD + 12 + Math.round((5.4 - c29) * 30), sE + 20, 5.4)];
     const rv: Ring[] = [{r: VS.button, a: t(0) + 30, label: 'a plain <button>: no onClick in the HTML', size: 34}];
     const rh: Ring[] = [{r: R(110, 299, 1530, 42), a: sB + 70, label: 'hydrateRoot, not createRoot', size: 32}, {r: R(1215, 304, 298, 31), a: sB + 190, label: 'the data from the HTML', size: 30, color: G.ssr}];
     return (
@@ -455,11 +463,19 @@ const SCENES: SceneDef[] = [
             <div key={i} style={{fontFamily: FONT, fontSize: 32, fontWeight: 800, color: col, marginTop: 8, opacity: up(f, t(4) + 20 + i * 24)}}>{s}</div>
           ))}
         </Card>
-        <Still f={f} clip="dt-perf-csr" t={M('dt-perf-csr', 'hoverProductReady') + 0.4} from={sD} to={to} x={160} y={40} w={1600} wh={330} title="page A · Performance" o={up(f, sD, 12)} zoom={[[0, 1.6, 1500, 360]]} masks={PERF_MASKS}
-          rings={[{r: PC.ready, a: sD + 24, label: 'page A · product-ready 3.51 s', side: 'left', size: 34}]} />
-        <Still f={f} clip="dt-perf-ssr" t={M('dt-perf-ssr', 'hoverProductReady') + 0.4} from={sD} to={to} x={160} y={470} w={1600} wh={330} title="page B · Performance" o={up(f, sD, 12)} zoom={[[0, 1.6, 1500, 330]]} masks={PERF_MASKS}
-          rings={[{r: PS.ready, a: sD + 60, label: 'page B · product-ready 3.58 s', side: 'left', size: 34}]} />
-        <Pill f={f} in={sD + 110} x={960} y={900} cx text="seen sooner ≠ usable sooner" color="#C4B5FD" size={36} strong />
+        {f >= sD - 14 && f < sE + 20 ? (
+          <div style={{position: 'absolute', inset: 0, opacity: vis(f, sD, sE)}}>
+            <Clip f={f} lesson={ID} clip={dc} segs={dsegs} x={40} y={40} w={1400} title="page B · the click test" badge="real time" zoom={[[0, 1.2, 960, 470]]} over={clickChip(f, dsegs, dclicks, BTN)} />
+            <ClickCounter f={f} in={sD - 14} segs={dsegs} clicks={dclicks} cartAt={M(dc, 'in-cart-shown')} x={RC + 40} y={60} />
+            <LoadTimer f={f} in={sD - 14} segs={dsegs} nav={M(dc, 'nav')} end={M(dc, 'in-cart-shown')} stages={[st(dc, 'button-shown', 'button on screen', G.vis), st(dc, 'in-cart-shown', 'In cart: 1', C.ok)]} x={RC + 40} y={340} w={380} name="SINCE PAGE START" color={G.ssr} stack />
+            <Pill f={f} in={sD + 40} x={740} y={905} cx text="button ready ≈ 3.5 s" color={C.ok} size={38} strong />
+          </div>
+        ) : null}
+        <Still f={f} clip="dt-perf-csr" t={M('dt-perf-csr', 'hoverProductReady') + 0.4} from={sE} to={to} x={160} y={40} w={1600} wh={330} title="page A · Performance" o={up(f, sE, 12)} zoom={[[0, 1.6, 1500, 360]]} masks={PERF_MASKS}
+          rings={[{r: PC.ready, a: sE + 16, label: 'page A · product-ready 3.51 s', side: 'left', size: 34}]} />
+        <Still f={f} clip="dt-perf-ssr" t={M('dt-perf-ssr', 'hoverProductReady') + 0.4} from={sE} to={to} x={160} y={470} w={1600} wh={330} title="page B · Performance" o={up(f, sE, 12)} zoom={[[0, 1.6, 1500, 330]]} masks={PERF_MASKS}
+          rings={[{r: PS.ready, a: sE + 40, label: 'page B · product-ready 3.58 s', side: 'left', size: 34}]} />
+        <Pill f={f} in={sE + 80} x={960} y={900} cx text="seen sooner ≠ usable sooner" color="#C4B5FD" size={36} strong />
       </>
     );
   }},
@@ -592,11 +608,16 @@ const SCENES: SceneDef[] = [
   // ── Part 5 ──────────────────────────────────────────────────────────────────────────────────────────────────────
   {ids: ['S21'], draw: ({f, b, from, to}) => {
     const t = (n: number) => b('S21', n), A = 'load-csr-api1500', B = 'load-ssr-api1500';
-    const seq = (c: string) => playNav(c, t(1) + 40, 0.9, lastT(c) + 0.6, from - 14, to + 20);
+    // b0: the setup card; both loads start at the b1 start
+    const seq = (c: string) => playNav(c, t(1) + 10, 0.9, lastT(c) + 0.6, from - 14, to + 20);
     return (
       <>
-        <Pair f={f} a={A} b={B} sa={seq(A)} sb={seq(B)} tin={t(0) + 60} badge="real time" hiB={[[0, t(1) + 90, t(2)]]} hiA={[[2, t(2) + 10, to]]} />
-        <Pill f={f} in={t(0) + 20} x={960} y={14} cx text="database: 1.5 s (API_MS=1500)" color={C.timer} size={30} strong />
+        <Card f={f} in={t(0) + 10} out={t(1) - 14} x={410} y={370} w={1100} color={C.timer} title="the database wait (API_MS)" size={38}>
+          <div style={{fontFamily: FONT, fontSize: 84, fontWeight: 800, color: SYS.text, lineHeight: 1.15}}>300 ms → 1500 ms</div>
+          <div style={{fontFamily: FONT, fontSize: 36, fontWeight: 700, color: SYS.dim, marginTop: 18}}>same slow API for page A and page B</div>
+        </Card>
+        <Pair f={f} a={A} b={B} sa={seq(A)} sb={seq(B)} tin={t(1) - 10} o={up(f, t(1) - 16, 14)} badge="real time" hiB={[[0, t(1) + 70, t(2)]]} hiA={[[2, t(2) + 10, to]]} />
+        <Pill f={f} in={t(1) - 10} x={960} y={14} cx text="database: 1.5 s (API_MS=1500)" color={C.timer} size={30} strong />
         <Pill f={f} in={t(1) + 100} out={t(2)} x={PX[1] + PW / 2} y={905} cx text="white until 1.75 s" color={G.ssr} size={32} strong />
         <Pill f={f} in={t(2) + 20} out={t(3)} x={PX[0] + PW / 2} y={905} cx text="photo at 5.09 s" color={G.csr} size={32} strong />
         <Pill f={f} in={t(3) + 10} x={960} y={905} cx text="big JavaScript: SSR still first" color={C.ok} size={32} strong />
@@ -605,11 +626,21 @@ const SCENES: SceneDef[] = [
   }},
   {ids: ['S22'], draw: ({f, b, from, to}) => {
     const t = (n: number) => b('S22', n), A = 'load-csr-api1500-light', B = 'load-ssr-api1500-light';
-    const seq = (c: string) => playNav(c, t(1) + 20, 0.9, lastT(c) + 0.6, from - 14, to + 20);
+    // b0: what is in the small bundle; both loads start exactly at the b1 start (skeleton 0.77 s lines up with the voice)
+    const seq = (c: string) => playNav(c, t(1), 0.9, lastT(c) + 0.6, from - 14, to + 20);
+    const row = (a: string, v: string, at: number, col: string = SYS.text) => (
+      <div style={{display: 'flex', justifyContent: 'space-between', fontFamily: FONT, fontSize: 44, fontWeight: 800, color: col, marginTop: 14, opacity: up(f, at)}}><span>{a}</span><span>{v}</span></div>
+    );
     return (
       <>
-        <Pair f={f} a={A} b={B} sa={seq(A)} sb={seq(B)} tin={t(0) + 60} tout={t(2)} badge="real time" hiA={[[0, t(1) + 40, t(2)]]} />
-        <Pill f={f} in={t(0) + 20} x={960} y={14} cx text="small JavaScript ≈ 71 KB · database 1.5 s" color={C.timer} size={30} strong />
+        <Card f={f} in={t(0) + 10} out={t(1) - 14} x={460} y={300} w={1000} color={C.timer} title="small JavaScript ≈ 71 KB" size={40}>
+          {row('React', '69 KB', t(0) + 30)}
+          {row('the page', '1.3 KB', t(0) + 50)}
+          {row('rest-of-app.js', 'removed', t(0) + 70, C.bad)}
+          {row('database wait', 'still 1.5 s', t(0) + 100, SYS.dim)}
+        </Card>
+        <Pair f={f} a={A} b={B} sa={seq(A)} sb={seq(B)} tin={t(1) - 10} tout={t(2)} o={up(f, t(1) - 16, 14)} badge="real time" hiA={[[0, t(1) + 30, t(2)]]} />
+        <Pill f={f} in={t(1) - 10} x={960} y={14} cx text="small JavaScript ≈ 71 KB · database 1.5 s" color={C.timer} size={30} strong />
         <Table f={f} in={t(2)} x={330} y={650} cols={[200, 360, 700]} head={['', 'page A · CSR', 'page B · SSR']} headColors={[SYS.dim, G.csr, G.ssr]} size={32} rowH={62}
           rows={[{cells: ['FCP', '0.75 s', '1.74 s'], at: t(2) + 10, colors: [undefined, C.ok, C.bad]}, {cells: ['LCP', '2.6 s', '2.1–2.3 s'], at: t(2) + 40, colors: [undefined, undefined, C.ok]}]} />
         <Pill f={f} in={t(3) + 20} x={960} y={930} cx text="SSR: the server's whole wait comes before the first paint" color="#C4B5FD" size={30} strong />
@@ -654,11 +685,11 @@ const SCENES: SceneDef[] = [
   {ids: ['S24'], draw: ({f, b, from, to}) => {
     const t = (n: number) => b('S24', n), sC = t(3), sW = t(4), sT = t(5);
     const r24: Ring[] = [
-      {r: R(110, 384, 930, 42), a: sC + 60, b: sC + 130, label: 'preload: the photo starts now', size: 30},
+      {r: R(110, 384, 930, 42), a: sC + 14, b: sC + 130, label: 'preload: the photo starts now', size: 30},
       {r: R(110, 426, 1610, 42), a: sC + 134, b: sC + 230, label: 'the API request starts now', size: 30},
       {r: R(652, 91, 431, 31), a: sC + 234, label: 'the App reuses that request', size: 30},
     ];
-    const cs = track([[sC - 14, 7.2], [sC + 60, 8.5], [sC + 130, 12.6, 'cut'], [sC + 230, 21.9, 'cut']], to + 20);
+    const cs = track([[sC - 14, M('code-csr-fast', 'preload') - 0.74], [sC + 14, M('code-csr-fast', 'preload') + 0.2], [sC + 130, 12.6, 'cut'], [sC + 230, 21.9, 'cut']], to + 20);
     return (
       <>
         <Still f={f} clip="dt-network-csr" t={29.9} from={from} to={sC} {...DEV} wh={560} title="page A · DevTools · Network (before)" zoom={[[0, 1, 960, 300]]} o={1 - up(f, sC, 12)}
@@ -686,7 +717,9 @@ const SCENES: SceneDef[] = [
   // ── Part 7 ──────────────────────────────────────────────────────────────────────────────────────────────────────
   {ids: ['S25'], draw: ({f, b, from, to}) => {
     const t = (n: number) => b('S25', n), sC = t(2), sP = t(5);
-    const cs = track([[sC - 14, 1.0], [sC + 20, 1.2], [sC + 100, 3.9, 'fit'], [t(3) + 4, 7.6], [t(3) + 90, 10.3, 'fit']], to + 20);
+    // b2–b3: only the first command is typed (held just before its output); b4: out1, then the second command and out2
+    const o1 = M('curl-both', 'out1'), c2 = M('curl-both', 'cmd2');
+    const cs = track([[sC - 14, 1.0], [sC + 20, 1.2], [sC + 100, o1 - 0.1, 'fit'], [t(4), o1 - 0.09], [t(4) + 10, o1 + 0.25], [t(4) + 50, c2, 'cut'], [t(4) + 100, 10.4, 'fit']], to + 20);
     const oC = vis(f, sC, sP);
     return (
       <>
@@ -701,7 +734,7 @@ const SCENES: SceneDef[] = [
           <Pill f={f} in={t(1) + 110} x={1240} y={690} cx text="link-preview bot fetches it" color={C.timer} size={30} />
         </div>
         <Clip f={f} lesson={ID} clip="curl-both" segs={cs} x={160} y={40} w={1600} wh={560} title="terminal" kind="code" o={oC} zoom={[[0, 1.35, 711, 300]]}
-          rings={[{r: R(140, 169, 343, 36), a: t(4) + 10, label: 'page A: only “Shop”', side: 'right', size: 32, color: G.csr}, {r: R(140, 304, 1084, 126), a: t(4) + 90, label: 'page B: name + og: tags', side: 'below', size: 32, color: G.ssr}]} />
+          rings={[{r: R(140, 169, 343, 36), a: t(4) + 14, label: 'page A: only “Shop”', side: 'right', size: 32, color: G.csr}, {r: R(140, 304, 1084, 126), a: t(4) + 102, label: 'page B: name + og: tags', side: 'below', size: 32, color: G.ssr}]} />
         <Pill f={f} in={sC + 30} out={sP} x={960} y={700} cx text="curl runs no JavaScript, like most preview bots" color={C.timer} size={32} strong />
         <div style={{position: 'absolute', inset: 0, opacity: vis(f, sP, t(8))}}>
           <Term f={f} in={sP} x={960} y={50} cx term="Open Graph tags" sub="og:title · og:image → the preview card" color={G.ssr} />
@@ -713,7 +746,7 @@ const SCENES: SceneDef[] = [
               <div style={{position: 'absolute', left: 28, top: 378, fontFamily: FONT, fontSize: 24, fontWeight: 600, color: '#64748B'}}>localhost:8614/{i === 0 ? 'csr' : 'ssr'}</div>
             </div>
           ))}
-          <Clip f={f} lesson={ID} clip="load-ssr" segs={[hd(sP - 14, to + 20, 7.0)]} x={1010} y={300} w={660} wh={300} zoom={[[0, 2.0, 520, 330]]} o={up(f, sP + 70)} />
+          <Clip f={f} lesson={ID} clip="load-ssr" segs={[hd(sP - 14, to + 20, 7.0)]} x={1010} y={300} w={660} wh={300} zoom={[[0, 2.3, 528, 520]]} o={up(f, sP + 70)} />
           <Pill f={f} in={sP + 30} x={580} y={770} cx text="page A (CSR)" color={G.csr} size={30} />
           <Pill f={f} in={sP + 70} x={1340} y={770} cx text="page B (SSR)" color={G.ssr} size={30} />
           <Chips f={f} x={960} y={860} cx items={[['some apps guess from page text: not reliable', t(6) + 10, C.timer]]} out={t(7)} size={30} />
@@ -795,8 +828,9 @@ const SCENES: SceneDef[] = [
 
 export const N04: React.FC = () => (
   <Lesson L={L} lesson={ID} title="CSR vs SSR" scenes={SCENES}
-    parts={[{from: 'S05', to: 'S07', text: 'What does the browser get?'}, {from: 'S08', to: 'S10', text: 'Where does CSR spend its time?'}, {from: 'S11', to: 'S14', text: 'What does the SSR server do?'},
-      {from: 'S15', to: 'S20', text: 'Why doesn’t the button work yet?'}, {from: 'S21', to: 'S23', text: 'When is SSR slower?'}, {from: 'S24', to: 'S24', text: 'Make CSR faster?'},
+    parts={[{from: 'S05', to: 'S06', text: 'What does the browser get?'}, {from: 'S07', to: 'S07', text: 'Who builds the page?'}, {from: 'S08', to: 'S10', text: 'Where does CSR spend its time?'},
+      {from: 'S11', to: 'S12', text: 'What does the SSR server do?'}, {from: 'S13', to: 'S14', text: 'What does SSR change?'},
+      {from: 'S15', to: 'S18', text: 'Why doesn’t the button work yet?'}, {from: 'S19', to: 'S20', text: 'Why send the data twice?'}, {from: 'S21', to: 'S23', text: 'When is SSR slower?'}, {from: 'S24', to: 'S24', text: 'Make CSR faster?'},
       {from: 'S25', to: 'S25', text: 'Who else reads your HTML?'}, {from: 'S26', to: 'S27', text: 'How do you choose?'}]}
     close={{id: 'S29', lines: ['Code: link in the description', 'try: network speed · database delay']}}
   />
